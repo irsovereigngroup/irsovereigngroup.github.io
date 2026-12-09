@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Unslop v10.3 — 歐陸植物光影 × 韓系留白實時 AI Token 審計改寫室</title>
+  <title>Atelier Unslop v10.5 — 歐陸植物光影 × 韓系留白實時 AI Token 審計改寫室</title>
   <style>
     :root {
       --linen: #f7f5ef;
@@ -901,7 +901,7 @@
           <path d="M13 11 C15 8, 18 8, 20 10 C18 13, 15 13, 13 11 Z" fill="#e8ede4"/>
         </svg>
         <span>ATELIER UNSLOP</span>
-        <span class="atelier-sub" id="topSub">Live AI Token &amp; Botanical Design-Token Engine v10.3</span>
+        <span class="atelier-sub" id="topSub">Live AI Token &amp; Botanical Design-Token Engine v10.5</span>
       </div>
       <div class="lang-group">
         <button type="button" class="lang-tab active" id="btnHk">粵語雅集</button>
@@ -928,6 +928,7 @@
       <button type="button" class="mode-btn active" id="tabModeUnslop">🌿 歐陸韓系美學審計 × 真實 AI Token 改寫室</button>
       <button type="button" class="mode-btn" id="tabModeDiet">📉 CLAUDE.md Token 燃燒與慳 62% 計算機</button>
       <button type="button" class="mode-btn" id="tabModeLockin">🛡️ 多模型防鎖喉 Router 實時 Token 壓測</button>
+      <button type="button" class="mode-btn" id="tabModeHook">🔒 PostToolUse 防膠味硬攔截 Hook</button>
     </div>
 
     <!-- MODE 1: UNSLOP STUDIO + LIVE AI TOKEN REWRITER + DESIGN TOKENS -->
@@ -1248,6 +1249,62 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         except Exception:
             continue
     raise RuntimeError("All upstream LLM providers exhausted")</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 4: DETERMINISTIC POSTTOOLUSE EXIT-CODE-2 BOTANICAL LINT HOOK (#hook) -->
+    <div class="mode-pane" id="paneHook">
+      <div class="diet-grid">
+        <div class="card-quiet">
+          <div class="card-head">
+            <span class="card-title">Claude Code / Cursor <code>PostToolUse</code> 機械級攔截模擬器</span>
+            <span class="card-meta">EXIT CODE 2 HARD LINT GATE</span>
+          </div>
+          <p style="font-size:13px;color:var(--olive-mid);margin-bottom:12px;line-height:1.68;">
+            單靠 Prompt 叮囑「唔好寫 AI 膠味」，大模型去到第 10 輪照樣偷寫 <code>bg-zinc-950</code> 黑盒、紫粉漸變或破折號 <code>—</code>。掛載 <code>.claude/settings.json</code> <strong>PostToolUse Hook</strong> 後，只要寫出違規碼即回傳 <code>exit code 2</code> 硬鎖並餵回歐陸韓系 Token 處方強制重寫：
+          </p>
+          <div class="sample-nav" style="margin-bottom:12px;">
+            <button type="button" class="s-chip active" data-hooksample="dark">測試黑盒撞款 (Exit 2)</button>
+            <button type="button" class="s-chip" data-hooksample="neon">測試紫粉霓虹 (Exit 2)</button>
+            <button type="button" class="s-chip" data-hooksample="prose">測試破折號吹水 (Exit 2)</button>
+            <button type="button" class="s-chip" data-hooksample="clean">歐陸韓系合規稿 (Exit 0)</button>
+          </div>
+          <textarea id="hookDiffInput" spellcheck="false" style="min-height:135px;"></textarea>
+          <div class="diet-kpis" style="margin-top:12px;margin-bottom:10px;">
+            <div class="diet-kpi">
+              <span>Hook 攔截退出碼 (Exit Status)</span>
+              <b id="hookExitBadge" style="font-size:18px;font-family:'SFMono-Regular',Menlo,monospace;color:var(--terracotta);">EXIT CODE 2 (BLOCKED)</b>
+            </div>
+            <div class="diet-kpi">
+              <span>命中膠味違規項</span>
+              <b id="hookViolationCnt" style="font-size:20px;color:var(--terracotta);">3 項違規</b>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;">即時回傳俾 Claude Code 嘅 <code>stderr</code> 強制執藥處方：</div>
+          <pre class="dt-pre" id="hookStderrPre" style="background:var(--linen);border:1px solid var(--sand-line);padding:10px;border-radius:4px;max-height:130px;"></pre>
+          <div class="controls-row">
+            <button type="button" class="btn-olive" id="btnHookAiAutofix">⚡ 消耗真實 AI Token 自動執藥重寫 (Exit 2 → Exit 0)</button>
+            <button type="button" class="btn-linen" id="btnRunHookAudit">重新執行 Hook 檢查</button>
+          </div>
+        </div>
+
+        <div class="card-quiet">
+          <div class="card-head">
+            <span class="card-title">一鍵安裝 <code>.claude/settings.json</code> + Python 零依賴攔截器</span>
+            <span class="card-meta">1-CLICK REPO CONTRACT</span>
+          </div>
+          <div style="font-size:12px;color:var(--olive-ink);font-weight:600;margin-bottom:6px;">1. 儲存至專案根目錄 <code>.claude/settings.json</code>：</div>
+          <pre class="dt-pre" id="hookJsonPre" style="background:var(--linen);border:1px solid var(--sand-line);padding:10px;border-radius:4px;max-height:145px;margin-bottom:10px;"></pre>
+          <div class="controls-row" style="margin-top:0;margin-bottom:14px;">
+            <button type="button" class="btn-linen" id="btnCopyHookJson">複製 .claude/settings.json</button>
+          </div>
+
+          <div style="font-size:12px;color:var(--olive-ink);font-weight:600;margin-bottom:6px;">2. 儲存至 <code>.claude/hooks/botanical_unslop_hook.py</code>（0 外網依賴）：</div>
+          <textarea id="hookPyBox" spellcheck="false" readonly style="min-height:175px;"></textarea>
+          <div class="controls-row">
+            <button type="button" class="btn-olive" id="btnCopyHookPy">複製 botanical_unslop_hook.py 完整攔截器</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1717,7 +1774,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
       document.getElementById('btnShareCard').addEventListener('click', function() {
         var r = evaluateHarmony(codeInput.value);
-        var txt = 'Tested our SaaS UI & copy on Atelier Unslop v10.3 (Botanical & Seoul Live AI Token Engine — ' + r.score + '/100, ' + sessionTokens + ' tokens used): https://irsovereigngroup.github.io/#unslop';
+        var txt = 'Tested our SaaS UI & copy on Atelier Unslop v10.5 (Botanical & Seoul Live AI Token Engine — ' + r.score + '/100, ' + sessionTokens + ' tokens used): https://irsovereigngroup.github.io/#unslop';
         copyToClip(txt, curLang === 'hk' ? '已複製氣質診斷分享句' : 'Copied diagnostic share text');
       });
 
@@ -1734,26 +1791,115 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         flashToast(k ? '已儲存自訂 API Token 金鑰' : '已切換回雲端預設免費 Token 池');
       });
 
-      // 3-Mode Tabs + Hash Deep-Link Routing (#unslop | #tokendiet | #lockin)
+      // 4-Mode Tabs + Hash Deep-Link Routing (#unslop | #tokendiet | #lockin | #hook)
       function switchMode(mode) {
-        var m = (mode === 'diet' || mode === 'tokendiet') ? 'diet' : (mode === 'lockin' ? 'lockin' : 'unslop');
+        var m = (mode === 'diet' || mode === 'tokendiet') ? 'diet' : (mode === 'lockin' ? 'lockin' : (mode === 'hook' ? 'hook' : 'unslop'));
         document.getElementById('tabModeUnslop').classList.toggle('active', m === 'unslop');
         document.getElementById('tabModeDiet').classList.toggle('active', m === 'diet');
         document.getElementById('tabModeLockin').classList.toggle('active', m === 'lockin');
+        document.getElementById('tabModeHook').classList.toggle('active', m === 'hook');
         document.getElementById('paneUnslop').classList.toggle('active', m === 'unslop');
         document.getElementById('paneDiet').classList.toggle('active', m === 'diet');
         document.getElementById('paneLockin').classList.toggle('active', m === 'lockin');
+        document.getElementById('paneHook').classList.toggle('active', m === 'hook');
       }
       function syncHashRoute() {
         var h = String(window.location.hash || '').toLowerCase();
         if (h.indexOf('tokendiet') !== -1 || h.indexOf('diet') !== -1) switchMode('diet');
         else if (h.indexOf('lockin') !== -1) switchMode('lockin');
+        else if (h.indexOf('hook') !== -1) switchMode('hook');
         else if (h.indexOf('unslop') !== -1) switchMode('unslop');
       }
       document.getElementById('tabModeUnslop').addEventListener('click', function() { switchMode('unslop'); });
       document.getElementById('tabModeDiet').addEventListener('click', function() { switchMode('diet'); });
       document.getElementById('tabModeLockin').addEventListener('click', function() { switchMode('lockin'); });
+      document.getElementById('tabModeHook').addEventListener('click', function() { switchMode('hook'); });
       window.addEventListener('hashchange', syncHashRoute);
+
+      // Mode 4: Deterministic PostToolUse Botanical Lint Hook Simulator & Exporter
+      var HOOK_SETTINGS_STR = "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write|Edit|MultiEdit\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 .claude/hooks/botanical_unslop_hook.py\"\n          }\n        ]\n      }\n    ]\n  }\n}";
+      var HOOK_PYTHON_STR = "#!/usr/bin/env python3\n\"\"\"\nIR Sovereign Botanical & Seoul PostToolUse Lint Hook (v10.5)\nDeterministic exit-code-2 interceptor for Claude Code (.claude/settings.json)\nand Cursor / pre-commit workflows.\n\nWhenever an agent writes Gen-1 neon-purple gradients, Gen-2 pitch-black\nzinc-950 shadcn Bento clones, or mechanical em-dash hype prose, this hook\nexits with code 2 and feeds exact Oat-Linen & Deep-Olive Semantic Token\nprescriptions back via stderr so the agent rewrites before finishing.\n\"\"\"\nimport json\nimport pathlib\nimport re\nimport sys\n\nWATCH_EXTS = {\".html\", \".htm\", \".tsx\", \".jsx\", \".vue\", \".svelte\", \".css\", \".scss\", \".md\", \".mdx\"}\n\nRULES = [\n    (\n        \"GEN2_DARK_SHADCN_CLONE\",\n        r\"bg-zinc-950|bg-slate-950|#09090b\\b|border-zinc-800|emerald-500/10\",\n        \"Replace sterile pitch-black zinc-950/09090b containers with warm Oat Linen (#F7F5EF) or Ivory (#FCFBF8), 1px Sand-Stone borders (#DCD6C8), and Deep Olive Ink (#2A3326).\",\n    ),\n    (\n        \"GEN1_NEON_GRADIENT_SLOP\",\n        r\"from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\\b|#ec4899\\b|blur-xl\",\n        \"Remove synthetic purple/pink/indigo neon gradients and blur blobs. Use calm botanical surfaces (#F7F5EF / #EFEAE0) with Eucalyptus Sage (#7E8F75) or Terracotta (#9E6752) accents.\",\n    ),\n    (\n        \"SYNTHETIC_PILL_OR_FONT\",\n        r\"rounded-full[^>]{0,60}(?:emerald|purple|indigo)|font-inter\\b\",\n        \"Replace glowing rounded-full status pills and generic Inter display headers with classical serif display type (Baskerville / Cormorant / Noto Serif, font-weight 400) and subtle 4px (rounded-sm) corners.\",\n    ),\n    (\n        \"MECHANICAL_EM_DASH_OR_HYPE\",\n        r\"\\u2014|\\u2014\\u2014|It['\\u2019]s not just\\b|holistic\\s+synergy|supercharge\\b|unleash\\b|[\\U0001F680\\U00002728]\",\n        \"Strip mechanical em-dashes, 'It is not just X, it is Y' cadence, rocket/sparkle emojis, and hype verbs. Write crisp sentences separated by periods or commas.\",\n    ),\n]\n\n\ndef extract_target_text():\n    if len(sys.argv) > 1:\n        p = pathlib.Path(sys.argv[1])\n        if p.exists() and p.is_file():\n            return str(p), p.read_text(encoding=\"utf-8\", errors=\"ignore\")\n    raw_stdin = \"\"\n    if not sys.stdin.isatty():\n        raw_stdin = sys.stdin.read()\n    if not raw_stdin.strip():\n        return \"\", \"\"\n    try:\n        payload = json.loads(raw_stdin)\n    except Exception:\n        return \"stdin.txt\", raw_stdin\n    ti = payload.get(\"tool_input\") or payload.get(\"input\") or {}\n    fpath = ti.get(\"file_path\") or ti.get(\"path\") or ti.get(\"TargetFile\") or \"\"\n    if fpath:\n        ext = pathlib.Path(fpath).suffix.lower()\n        if ext and ext not in WATCH_EXTS:\n            return fpath, \"\"\n    chunks = []\n    for k in (\"content\", \"new_string\", \"new_str\", \"CodeContent\", \"replacement\"):\n        if isinstance(ti.get(k), str):\n            chunks.append(ti[k])\n    if isinstance(ti.get(\"edits\"), list):\n        for ed in ti[\"edits\"]:\n            if isinstance(ed, dict) and isinstance(ed.get(\"new_string\"), str):\n                chunks.append(ed[\"new_string\"])\n    if not chunks and fpath and pathlib.Path(fpath).exists():\n        chunks.append(pathlib.Path(fpath).read_text(encoding=\"utf-8\", errors=\"ignore\"))\n    return fpath or \"inline\", \"\\n\".join(chunks)\n\n\ndef main():\n    fpath, text = extract_target_text()\n    if not text:\n        sys.exit(0)\n    violations = []\n    for code, pattern, fix in RULES:\n        matches = re.findall(pattern, text, flags=re.IGNORECASE)\n        if matches:\n            sample = \", \".join(sorted({str(m)[:28] for m in matches})[:3])\n            violations.append((code, len(matches), sample, fix))\n    if not violations:\n        sys.exit(0)\n\n    lines = [\n        f\"[BOTANICAL LINT HOOK - EXIT CODE 2] Blocked synthetic AI UI/copy in {fpath}:\",\n    ]\n    for code, cnt, sample, fix in violations:\n        lines.append(f\"  * {code} ({cnt}x: {sample}) -> {fix}\")\n    lines.append(\n        \"Required Semantic Tokens: --token-bg-canvas:#F7F5EF; --token-bg-surface:#FCFBF8; \"\n        \"--token-ink-primary:#2A3326; --token-accent-sage:#7E8F75; --token-border-stone:#DCD6C8.\"\n    )\n    sys.stderr.write(\"\\n\".join(lines) + \"\\n\")\n    sys.exit(2)\n\n\nif __name__ == \"__main__\":\n    main()\n";
+      var HOOK_SAMPLES = {
+        dark: SAMPLES.dark,
+        neon: SAMPLES.neon,
+        prose: SAMPLES.copy,
+        clean: THEMES.seoul.presetCode
+      };
+      document.getElementById('hookJsonPre').textContent = HOOK_SETTINGS_STR;
+      document.getElementById('hookPyBox').value = HOOK_PYTHON_STR;
+
+      function evaluatePostToolHook(txt) {
+        var rules = [
+          { code: 'GEN2_DARK_SHADCN_CLONE', re: /bg-zinc-950|bg-slate-950|#09090b\b|border-zinc-800|emerald-500\/10/gi, fix: 'Replace zinc-950/#09090b dark boxes with Oat Linen (#F7F5EF), Sand border (#DCD6C8), and Deep Olive Ink (#2A3326).' },
+          { code: 'GEN1_NEON_GRADIENT_SLOP', re: /from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\b|#ec4899\b|blur-xl/gi, fix: 'Strip purple/pink neon gradients & blur blobs -> use Botanical Linen (#F7F5EF) + Eucalyptus Sage (#7E8F75).' },
+          { code: 'SYNTHETIC_PILL_OR_FONT', re: /rounded-full[\s\S]{0,50}(?:emerald|purple|indigo)|font-inter\b/gi, fix: 'Replace glowing rounded-full pills & font-inter headers with classical Baskerville/Noto Serif H1 & 4px radius.' },
+          { code: 'MECHANICAL_EM_DASH_OR_HYPE', re: /\u2014|--|It['\u2019]s not just\b|holistic\s+synergy|supercharge\b|unleash\b|\uD83D\uDE80|\u2728/gi, fix: 'Delete mechanical em-dashes, rocket/sparkle emojis, and hype verbs; write clean period/comma prose.' }
+        ];
+        var hits = [];
+        for (var i = 0; i < rules.length; i++) {
+          var m = String(txt || '').match(rules[i].re);
+          if (m && m.length > 0) {
+            hits.push('  * ' + rules[i].code + ' (' + m.length + 'x: ' + m.slice(0, 2).join(', ') + ') -> ' + rules[i].fix);
+          }
+        }
+        var badgeEl = document.getElementById('hookExitBadge');
+        var cntEl = document.getElementById('hookViolationCnt');
+        var stderrEl = document.getElementById('hookStderrPre');
+        if (hits.length > 0) {
+          badgeEl.textContent = 'EXIT CODE 2 (BLOCKED)';
+          badgeEl.style.color = 'var(--terracotta)';
+          cntEl.textContent = hits.length + ' 類違規攔截';
+          cntEl.style.color = 'var(--terracotta)';
+          stderrEl.textContent = '[BOTANICAL LINT HOOK - EXIT CODE 2] Blocked synthetic AI output:\n' + hits.join('\n') + '\nRequired Tokens: #F7F5EF (Oat Linen), #2A3326 (Olive Ink), #7E8F75 (Sage), #DCD6C8 (Sand Border).';
+        } else {
+          badgeEl.textContent = 'EXIT CODE 0 (CLEAN PASS)';
+          badgeEl.style.color = 'var(--olive-ink)';
+          cntEl.textContent = '0 違規 · 放行';
+          cntEl.style.color = 'var(--olive-ink)';
+          stderrEl.textContent = '[BOTANICAL LINT HOOK - EXIT CODE 0] Clean European Botanical & Seoul Editorial tokens verified. File write allowed.';
+        }
+        return hits.length;
+      }
+
+      document.querySelectorAll('[data-hooksample]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('[data-hooksample]').forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var k = btn.getAttribute('data-hooksample');
+          document.getElementById('hookDiffInput').value = HOOK_SAMPLES[k] || SAMPLES.dark;
+          var vCnt = evaluatePostToolHook(document.getElementById('hookDiffInput').value);
+          evaluateHarmony(document.getElementById('hookDiffInput').value);
+          flashToast(vCnt > 0 ? '🔒 PostToolUse 已攔截違規碼 (Exit Code 2)' : '✅ 合規歐陸韓系代碼 (Exit Code 0)');
+        });
+      });
+
+      document.getElementById('hookDiffInput').addEventListener('input', function() {
+        evaluatePostToolHook(this.value);
+      });
+      document.getElementById('btnRunHookAudit').addEventListener('click', function() {
+        var vCnt = evaluatePostToolHook(document.getElementById('hookDiffInput').value);
+        evaluateHarmony(document.getElementById('hookDiffInput').value);
+        flashToast(vCnt > 0 ? '🔒 Exit Code 2：已阻擋並生成執藥處方' : '✅ Exit Code 0：美學驗收通過');
+      });
+      document.getElementById('btnHookAiAutofix').addEventListener('click', function() {
+        var rawDiff = document.getElementById('hookDiffInput').value.trim();
+        if (!rawDiff) return;
+        var btnH = document.getElementById('btnHookAiAutofix');
+        btnH.disabled = true;
+        runRealAiTokenRewrite(curTheme, 'unslop', rawDiff, function(cleanOut, meta) {
+          btnH.disabled = false;
+          document.getElementById('hookDiffInput').value = cleanOut;
+          var left = evaluatePostToolHook(cleanOut);
+          var rH = evaluateHarmony(cleanOut);
+          flashToast('⚡ 真實 AI Token 已按處方重寫：Exit ' + (left > 0 ? '2' : '0') + '（' + rH.score + '/100 分）');
+        });
+      });
+      document.getElementById('btnCopyHookJson').addEventListener('click', function() {
+        copyToClip(HOOK_SETTINGS_STR, '已複製 .claude/settings.json PostToolUse 設定');
+      });
+      document.getElementById('btnCopyHookPy').addEventListener('click', function() {
+        copyToClip(HOOK_PYTHON_STR, '已複製 botanical_unslop_hook.py 完整攔截腳本');
+      });
 
       document.getElementById('btnProbeFailover').addEventListener('click', function() {
         var btnP = document.getElementById('btnProbeFailover');
@@ -1848,6 +1994,8 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       codeInput.value = SAMPLES.dark;
       designTokensPre.textContent = DESIGN_TOKENS.seoul;
       evaluateHarmony(codeInput.value);
+      document.getElementById('hookDiffInput').value = HOOK_SAMPLES.dark;
+      evaluatePostToolHook(HOOK_SAMPLES.dark);
       recalcTokenDiet();
       syncHashRoute();
     })();

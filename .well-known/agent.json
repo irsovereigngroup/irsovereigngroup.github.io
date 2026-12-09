@@ -1,28 +1,40 @@
 {
   "schema_version": "a2a-1.0",
-  "name": "IR Sovereign Developer & Solo Founder AI Skills Agent",
+  "name": "IR Sovereign Deterministic Engineering & 3D Digital Twin Agent",
+  "organization": "IR Sovereign Group",
   "url": "https://irsovereigngroup.github.io",
-  "github_skills": "https://github.com/irsovereigngroup/claude-cursor-founder-skills",
+  "a2a_endpoint": "https://script.google.com/macros/s/AKfycbyP9wuL4duBDKpmMidysRrjckR7EeelsCe5B59ciV0mfYB6_2NeiFvfJNCDIfvA0bl0VA/exec?mode=a2a",
+  "storefront": "https://sovereign2725.gumroad.com",
   "catalog": [
-    {
-      "sku": "SKU7_SKILLS_STARTER_FREE",
-      "usd": 0,
-      "url": "https://sovereign2725.gumroad.com/l/claude-cursor-skills-starter"
-    },
-    {
-      "sku": "SKU8_UNSLOP_UI_PRO_19",
-      "usd": 19,
-      "url": "https://sovereign2725.gumroad.com/l/unslop-ui-pro"
-    },
-    {
-      "sku": "SKU9_SOLO_FOUNDER_OS_49",
-      "usd": 49,
-      "url": "https://sovereign2725.gumroad.com/l/solo-founder-ai-os"
-    },
     {
       "sku": "SKU6_HK_EMSD_EXAM_MASTER",
       "usd": 29,
       "url": "https://sovereign2725.gumroad.com/l/hk-emsd-exam-master"
+    },
+    {
+      "sku": "SKU5_CUSTOM_3D_BID_48H",
+      "usd": 299,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-custom-3d-bid"
+    },
+    {
+      "sku": "SKU4_BESS_GRID_CFO",
+      "usd": 29,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-bess-cfo/BESS10"
+    },
+    {
+      "sku": "SKU1_PRISM_3D_MASTER",
+      "usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/prism-dc01-master"
+    },
+    {
+      "sku": "SKU2_CLAIMS_PRO",
+      "usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-claims-pro"
+    },
+    {
+      "sku": "SKU3_INFRA_B2A_MCP",
+      "usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-infra-b2a"
     }
   ]
 }

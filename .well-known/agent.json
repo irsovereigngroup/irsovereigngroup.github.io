@@ -1,0 +1,48 @@
+{
+  "schema_version": "a2a-1.0",
+  "name": "IR Sovereign Deterministic Engineering & 3D Digital Twin Agent",
+  "organization": "IR Sovereign Group",
+  "url": "https://irsovereigngroup.github.io",
+  "hk_exam_portal": "https://irsovereigngroup.github.io/?mode=hk",
+  "skills_repository": "https://github.com/irsovereigngroup/sovereign-engineering-skills",
+  "mcp_repository": "https://github.com/irsovereigngroup/ir-sovereign-engineering-mcp",
+  "storefront": "https://sovereign2725.gumroad.com",
+  "catalog": [
+    {
+      "sku": "SKU6_HK_EMSD_EXAM_MASTER",
+      "price_usd": 29,
+      "url": "https://sovereign2725.gumroad.com/l/hk-emsd-exam-master",
+      "title": "HK EMSD CoP 2025 REW / WSD / Cap.618 Offline Quiz & 6-in-1 Fault Calculator"
+    },
+    {
+      "sku": "SKU5_CUSTOM_3D_BID_48H",
+      "price_usd": 299,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-custom-3d-bid",
+      "title": "48-Hour Done-For-You Air-Gapped 60FPS 3D Data Center & Substation Tender Model"
+    },
+    {
+      "sku": "SKU4_BESS_GRID_CFO",
+      "price_usd": 29,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-bess-cfo/BESS10",
+      "title": "Behind-the-Meter BESS 3D Digital Twin + Python 15-Year LCOS Engine (Code: BESS10)"
+    },
+    {
+      "sku": "SKU1_PRISM_3D_MASTER",
+      "price_usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/prism-dc01-master",
+      "title": "132kW Liquid-Cooled AI Hall & Basement CDU 6-Axis 3D Digital Twin Master"
+    },
+    {
+      "sku": "SKU2_CLAIMS_PRO",
+      "price_usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-claims-pro",
+      "title": "NEC4 Cl. 63.1, FIDIC 2017 Cl. 15.6 & SCL Measured Mile Deterministic Audit Engine"
+    },
+    {
+      "sku": "SKU3_INFRA_B2A_MCP",
+      "price_usd": 129,
+      "url": "https://sovereign2725.gumroad.com/l/sovereign-infra-b2a",
+      "title": "ISO 30134-6 Liquid-Cooling ERF, ASHRAE G36 & 4ms Arc-Flash B2A MCP Suite"
+    }
+  ]
+}

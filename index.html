@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SOVEREIGN PRISM — Live 60FPS 3D AI Data Center, BESS &amp; HK CoP 2025 Suite</title>
+<style>
+  :root { --bg:#07111a; --panel:rgba(13,25,38,0.93); --ink:#f1f5f9; --muted:#94a3b8; --teal:#14b8a6; --gold:#f59e0b; --crimson:#f43f5e; --line:rgba(148,163,184,0.22); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; min-height:100%; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK",sans-serif; }
+  .mode-bar { position:fixed; top:8px; left:50%; transform:translateX(-50%); z-index:50; display:flex; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:5px; backdrop-filter:blur(10px); width:max-content; max-width:96vw; }
+  .m-btn { border:none; background:transparent; color:var(--muted); padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .m-btn.active { background:var(--teal); color:#042f2e; }
+  .m-btn.hk.active { background:var(--gold); color:#111827; }
+
+  /* Global 3D Mode */
+  #view-3d { position:relative; width:100vw; height:100vh; overflow:hidden; }
+  #c3d { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+  .hud-top { position:absolute; top:54px; left:12px; right:12px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; pointer-events:none; }
+  .pill-group { display:flex; gap:6px; flex-wrap:wrap; pointer-events:auto; background:var(--panel); padding:6px; border-radius:12px; border:1px solid var(--line); }
+  .p-btn { border:1px solid var(--line); background:#0b1724; color:var(--ink); padding:6px 10px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer; }
+  .p-btn.active { background:var(--teal); color:#042f2e; border-color:var(--teal); }
+  .kpi-strip { position:absolute; bottom:126px; left:12px; right:12px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
+  .k-cell span { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; }
+  .k-cell strong { font-size:13.5px; color:#5eead4; }
+
+  /* Sticky Cash Dock */
+  .cash-dock { position:fixed; bottom:0; left:0; right:0; z-index:60; background:rgba(6,13,21,0.97); border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; max-width:920px; margin:0 auto; }
+  @media (max-width:600px) { .cta-grid { grid-template-columns:1fr; gap:7px; } .kpi-strip { bottom:158px; grid-template-columns:repeat(2,1fr); } }
+  a.cta-1, a.cta-2 { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; padding:11px 12px; border-radius:10px; font-size:13px; font-weight:800; line-height:1.25; }
+  a.cta-1 { background:var(--teal); color:#042f2e; }
+  a.cta-2 { background:var(--gold); color:#111827; }
+  .sub-links { text-align:center; font-size:11px; color:var(--muted); margin-top:5px; }
+  .sub-links a { color:#93c5fd; text-decoration:underline; margin:0 6px; }
+
+  /* HK Exam Mode */
+  #view-hk { display:none; max-width:860px; margin:0 auto; padding:60px 14px 175px; }
+  .hk-card { background:#101d2b; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .hk-opt { display:block; width:100%; text-align:left; background:#08111a; color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:10px 12px; margin-top:7px; font-size:13.5px; cursor:pointer; }
+  .hk-opt.ok { background:rgba(16,185,129,0.22); border-color:#10b981; color:#a7f3d0; }
+  .hk-opt.ng { background:rgba(244,63,94,0.22); border-color:#f43f5e; color:#fecdd3; }
+  .hk-exp { display:none; margin-top:8px; font-size:12.5px; color:#5eead4; background:rgba(20,184,166,0.1); padding:9px; border-radius:8px; }
+  .hk-inp-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:8px; }
+  .hk-inp-row input { width:100%; background:#071019; border:1px solid var(--line); color:var(--ink); padding:8px; border-radius:7px; font-size:13.5px; }
+</style>
+</head>
+<body>
+
+<div class="mode-bar">
+  <button type="button" class="m-btn active" id="tab-3d">🌍 60FPS 3D AI Hall &amp; BESS</button>
+  <button type="button" class="m-btn hk" id="tab-hk">🇭🇰 香港電牌 CoP 2025 考牌即測</button>
+</div>
+
+<div id="view-3d">
+  <canvas id="c3d"></canvas>
+  <div class="hud-top">
+    <div class="pill-group">
+      <button type="button" class="p-btn active" data-scene="dc">132kW Liquid AI Hall</button>
+      <button type="button" class="p-btn" data-scene="bess">LFP BESS + 33kV Yard</button>
+      <button type="button" class="p-btn" id="btn-xray">X-Ray Basement CDU</button>
+    </div>
+    <div class="pill-group">
+      <button type="button" class="p-btn" data-mw="5">5 MW</button>
+      <button type="button" class="p-btn active" data-mw="15">15 MW (+$21.7M NPV)</button>
+      <button type="button" class="p-btn" data-mw="30">30 MW</button>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="k-cell"><span>Queue Bypass (<a href="https://escholarship.org/content/qt5r79s9zn/qt5r79s9zn.pdf" target="_blank" style="color:#93c5fd;">LBNL 61-mo</a>)</span><strong id="k-mo">24 Mo Early</strong></div>
+    <div class="k-cell"><span>Early Lease Net NPV</span><strong id="k-npv">+$21.7M USD</strong></div>
+    <div class="k-cell"><span>Simple BESS Payback</span><strong id="k-pay">6.2 Months</strong></div>
+    <div class="k-cell"><span>15-Yr NREL ATB LCOS</span><strong id="k-lcos">$118 / MWh</strong></div>
+  </div>
+</div>
+
+<div id="view-hk">
+  <div class="hk-card">
+    <div style="font-size:12px;color:var(--gold);font-weight:700;">免下載手機直玩預覽 · 2026 香港機電考牌與 T&amp;C 必殺試煉</div>
+    <h2 style="font-size:18px;margin:4px 0 6px;">即場測試：你過唔過到 EMSD CoP 2025 / 見工考官呢 3 關？</h2>
+    <p style="font-size:12.5px;color:var(--muted);">撳答案即睇考官一票否決解析；下面附設 11kV/380V 變壓器爆櫃短路電流秒算器。</p>
+  </div>
+
+  <div class="hk-card" data-ans="1">
+    <strong style="font-size:14px;">Q1. 驗收防雷接地網時，判頭唔拆開總接地端子（MET）直接度出 6.5 Ω，收唔收貨？</strong>
+    <button type="button" class="hk-opt">A. 收貨，低過 10 Ω 法定上限</button>
+    <button type="button" class="hk-opt">B. 唔收！必先斷開 MET 獨立實測 &lt;= 10 Ω（否則並聯水喉鋼筋屬假低值），埋深 &gt;= 450 mm</button>
+    <div class="hk-exp">✅ CoP 2025 Code 26I 必肥位：唔拆 MET 度出嚟係全棟鋼筋水喉並聯值，考官一聽即肥！</div>
+  </div>
+
+  <div class="hk-card" data-ans="1">
+    <strong style="font-size:14px;">Q2. CoP 2025 新例：EV 充電樁無內置 DC 斷路時，點解上游唔可以單用普通 Type A RCD？</strong>
+    <button type="button" class="hk-opt">A. 因為充電電流太大會燒掣</button>
+    <button type="button" class="hk-opt">B. &gt;= 6 mA 平滑 DC 漏電會令 Type A 磁芯飽和「致盲」拒跳！必配 Type B 或 6mA RDC-DD</button>
+    <div class="hk-exp">✅ Code 26S 核心考點：平滑直流致盲效應（Blinding），答中即拿滿分！</div>
+  </div>
+
+  <div class="hk-card" data-ans="1">
+    <strong style="font-size:14px;">Q3. 商場自動梯（Escalator）同蒸汽鍋爐（Steam Boiler）法定檢驗週期分別係幾耐？</strong>
+    <button type="button" class="hk-opt">A. 兩樣都係 12 個月一檢</button>
+    <button type="button" class="hk-opt">B. 自動梯 &lt;= 6 個月（Cap. 618）；蒸汽鍋爐 &lt;= 14 個月 Form 1（Cap. 56，風缸 26 個月）</button>
+    <div class="hk-exp">✅ 跨部門見工最愛陰人位：升降機 12 個月、自動梯 6 個月、鍋爐 14 個月、風缸 26 個月、防火閘 12 個月！</div>
+  </div>
+
+  <div class="hk-card">
+    <strong style="font-size:14px;">🧮 即時試算：11kV/380V 變壓器短路電流 vs 31.5kA 總掣櫃爆櫃檢查</strong>
+    <div class="hk-inp-row">
+      <div><small style="color:var(--muted);">容量 (kVA)</small><input type="number" id="h-kva" value="1500"></div>
+      <div><small style="color:var(--muted);">阻抗 Z (%)</small><input type="number" id="h-z" value="6.0" step="0.1"></div>
+      <div><small style="color:var(--muted);">MSB Icw (kA)</small><input type="number" id="h-icw" value="31.5" step="0.5"></div>
+    </div>
+    <div id="h-out" style="margin-top:9px;font-size:13.5px;font-weight:700;color:#fb7185;"></div>
+  </div>
+</div>
+
+<div class="cash-dock">
+  <div class="cta-grid" id="dock-global">
+    <a class="cta-1" href="https://sovereign2725.gumroad.com/l/sovereign-bess-cfo/BESS10?wanted=true&amp;utm_source=github_pages" target="_blank" rel="noopener">⚡ Get Editable 3D + 15-Yr CFO Source ($29 w/ BESS10)</a>
+    <a class="cta-2" href="https://sovereign2725.gumroad.com/l/sovereign-custom-3d-bid?wanted=true&amp;utm_source=github_pages" target="_blank" rel="noopener">🛠️ 48-Hr Custom Client Bid 3D Model ($299 Done-For-You)</a>
+  </div>
+  <div class="cta-grid" id="dock-hk" style="display:none;">
+    <a class="cta-2" href="https://sovereign2725.gumroad.com/l/hk-emsd-exam-master?wanted=true&amp;utm_source=github_pages" target="_blank" rel="noopener">🔥 即買完整 20 題考官陷阱庫 ＋ 6 合 1 離線 T&amp;C 神器 (US$29 ≈ HK$228)</a>
+    <a class="cta-1" href="https://sovereign2725.gumroad.com/l/sovereign-custom-3d-bid?wanted=true&amp;utm_source=github_pages" target="_blank" rel="noopener">🛠️ 48 小時代客訂製工程標書 3D 互動模型 (US$299)</a>
+  </div>
+  <div class="sub-links">
+    Drag 3D model to orbit 360° · <a href="https://sovereign2725.gumroad.com/l/prism-free-showroom?wanted=true&amp;price=0&amp;utm_source=github_pages" target="_blank" rel="noopener">Free Desktop 3D ZIP ($0)</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var INIT_MODE = "3d";
+  var canvas = document.getElementById("c3d");
+  var ctx = canvas.getContext("2d");
+  var st = { scene:"dc", xray:false, yaw:0.68, pitch:0.42, ty:0.68, tp:0.42, drag:false, lx:0, ly:0, phase:0 };
+  var PRESETS = {
+    "5":  { mo:"18 Mo Early", npv:"+$5.4M USD",  pay:"6.4 Months", lcos:"$124 / MWh" },
+    "15": { mo:"24 Mo Early", npv:"+$21.7M USD", pay:"6.2 Months", lcos:"$118 / MWh" },
+    "30": { mo:"36 Mo Early", npv:"+$66.9M USD", pay:"5.8 Months", lcos:"$112 / MWh" }
+  };
+
+  function setMode(m) {
+    var isHk = (m === "hk");
+    document.getElementById("view-3d").style.display = isHk ? "none" : "block";
+    document.getElementById("view-hk").style.display = isHk ? "block" : "none";
+    document.getElementById("dock-global").style.display = isHk ? "none" : "grid";
+    document.getElementById("dock-hk").style.display = isHk ? "grid" : "none";
+    document.getElementById("tab-3d").classList.toggle("active", !isHk);
+    document.getElementById("tab-hk").classList.toggle("active", isHk);
+  }
+  document.getElementById("tab-3d").addEventListener("click", function(){ setMode("3d"); });
+  document.getElementById("tab-hk").addEventListener("click", function(){ setMode("hk"); });
+  if (INIT_MODE === "hk") setMode("hk");
+
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.min(255, Math.round(((n>>16)&255)*f));
+    var g = Math.min(255, Math.round(((n>>8)&255)*f));
+    var b = Math.min(255, Math.round((n&255)*f));
+    return "rgb("+r+","+g+","+b+")";
+  }
+  function proj(x,y,z,w,h) {
+    var cy=Math.cos(st.yaw), sy=Math.sin(st.yaw), cp=Math.cos(st.pitch), sp=Math.sin(st.pitch);
+    var rx=x*cy-z*sy, rz=x*sy+z*cy, ry=y*cp-rz*sp, d=rz*cp+y*sp+32.0;
+    var s=(Math.min(w,h)*0.88)/Math.max(6,d);
+    return [w*0.5+rx*s, h*0.48-ry*s, d];
+  }
+  function boxes() {
+    var b = [];
+    b.push({x:-8,y:-3.4,z:-5.6,dx:16,dy:0.35,dz:11.2,c:"#1e293b",a:1});
+    b.push({x:-6.6,y:-2.9,z:-1.3,dx:13.2,dy:0.24,dz:0.28,c:"#ea580c",a:1});
+    b.push({x:-6.6,y:-2.4,z: 1.3,dx:13.2,dy:0.24,dz:0.28,c:"#f59e0b",a:1});
+    for (var c=-5;c<=5;c+=5) b.push({x:c-1.1,y:-3.0,z:-3.6,dx:2.2,dy:2.0,dz:1.7,c:"#0d9488",a:1});
+    b.push({x:-8.4,y:-0.32,z:-6,dx:16.8,dy:0.32,dz:12,c:"#334155",a:st.xray?0.18:0.94});
+    if (st.scene === "dc") {
+      for (var i=0;i<7;i++) {
+        var rx=-5.8+i*1.9;
+        b.push({x:rx,y:0,z:-3.2,dx:1.15,dy:2.4,dz:1.3,c:"#0f766e",a:1});
+        b.push({x:rx,y:0,z: 1.8,dx:1.15,dy:2.4,dz:1.3,c:"#14b8a6",a:1});
+      }
+      b.push({x:-6.2,y:2.6,z:-2.6,dx:12.4,dy:0.16,dz:0.24,c:"#f59e0b",a:1});
+      b.push({x:-6.2,y:2.6,z: 2.3,dx:12.4,dy:0.16,dz:0.24,c:"#f59e0b",a:1});
+    } else {
+      for (var j=0;j<4;j++) {
+        var bx=-5.8+j*3.1;
+        b.push({x:bx,y:0,z:-3.4,dx:2.3,dy:2.1,dz:1.5,c:"#0d9488",a:1});
+        b.push({x:bx,y:0,z: 1.7,dx:2.3,dy:2.1,dz:1.5,c:"#115e59",a:1});
+      }
+      b.push({x:5.5,y:0,z:-0.9,dx:2.1,dy:2.5,dz:2.0,c:"#d97706",a:1});
+    }
+    return b;
+  }
+  var FACES = [{i:[4,5,6,7],s:1.15},{i:[0,1,5,4],s:0.9},{i:[2,3,7,6],s:0.8},{i:[1,2,6,5],s:0.98},{i:[3,0,4,7],s:0.75}];
+  function loop() {
+    if (document.getElementById("view-3d").style.display !== "none") {
+      var dpr = Math.min(window.devicePixelRatio||1, 2), w = window.innerWidth, h = window.innerHeight;
+      if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
+        canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+      }
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      if (!st.drag) st.ty += 0.004;
+      st.yaw += (st.ty - st.yaw)*0.12; st.pitch += (st.tp - st.pitch)*0.12; st.phase += 0.03;
+      ctx.fillStyle = "#07111a"; ctx.fillRect(0,0,w,h);
+      var list = [], bs = boxes();
+      for (var bi=0;bi<bs.length;bi++) {
+        var o=bs[bi], x0=o.x,y0=o.y,z0=o.z,x1=x0+o.dx,y1=y0+o.dy,z1=z0+o.dz;
+        var v=[proj(x0,y0,z0,w,h),proj(x1,y0,z0,w,h),proj(x1,y0,z1,w,h),proj(x0,y0,z1,w,h),proj(x0,y1,z0,w,h),proj(x1,y1,z0,w,h),proj(x1,y1,z1,w,h),proj(x0,y1,z1,w,h)];
+        for (var fi=0;fi<5;fi++) {
+          var fd=FACES[fi], p0=v[fd.i[0]],p1=v[fd.i[1]],p2=v[fd.i[2]],p3=v[fd.i[3]];
+          list.push({p:[p0,p1,p2,p3], d:(p0[2]+p1[2]+p2[2]+p3[2])*0.25, c:shade(o.c,fd.s), a:o.a});
+        }
+      }
+      list.sort(function(a,b){return b.d-a.d;});
+      for (var k=0;k<list.length;k++) {
+        var f=list[k]; ctx.save(); ctx.globalAlpha=f.a; ctx.fillStyle=f.c; ctx.strokeStyle="rgba(94,234,212,0.28)"; ctx.lineWidth=0.8;
+        ctx.beginPath(); ctx.moveTo(f.p[0][0],f.p[0][1]); ctx.lineTo(f.p[1][0],f.p[1][1]); ctx.lineTo(f.p[2][0],f.p[2][1]); ctx.lineTo(f.p[3][0],f.p[3][1]); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  canvas.addEventListener("pointerdown", function(e){ st.drag=true; st.lx=e.clientX; st.ly=e.clientY; });
+  window.addEventListener("pointermove", function(e){
+    if (!st.drag) return;
+    st.ty += (e.clientX-st.lx)*0.007;
+    st.tp = Math.max(0.14, Math.min(1.1, st.tp + (e.clientY-st.ly)*0.006));
+    st.lx=e.clientX; st.ly=e.clientY;
+  });
+  window.addEventListener("pointerup", function(){ st.drag=false; });
+
+  document.querySelectorAll("[data-scene]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("[data-scene]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); st.scene = b.getAttribute("data-scene");
+    });
+  });
+  document.getElementById("btn-xray").addEventListener("click", function(e){
+    st.xray = !st.xray; e.currentTarget.classList.toggle("active", st.xray);
+  });
+  document.querySelectorAll("[data-mw]").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("[data-mw]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      var pr = PRESETS[b.getAttribute("data-mw")];
+      document.getElementById("k-mo").textContent = pr.mo;
+      document.getElementById("k-npv").textContent = pr.npv;
+      document.getElementById("k-pay").textContent = pr.pay;
+      document.getElementById("k-lcos").textContent = pr.lcos;
+    });
+  });
+
+  document.querySelectorAll(".hk-card[data-ans]").forEach(function(card){
+    var ans = Number(card.getAttribute("data-ans"));
+    var opts = card.querySelectorAll(".hk-opt");
+    opts.forEach(function(btn, idx){
+      btn.addEventListener("click", function(){
+        opts[ans].classList.add("ok");
+        if (idx !== ans) btn.classList.add("ng");
+        card.querySelector(".hk-exp").style.display = "block";
+      });
+    });
+  });
+  function calcHkTx() {
+    var kva = Number(document.getElementById("h-kva").value)||1500;
+    var z = Number(document.getElementById("h-z").value)||6;
+    var icw = Number(document.getElementById("h-icw").value)||31.5;
+    var ifl = (kva*1000)/(Math.sqrt(3)*380);
+    var isc = (ifl/(z/100))/1000;
+    var el = document.getElementById("h-out");
+    if (isc <= icw + 1e-6) {
+      el.style.color = "#34d399";
+      el.textContent = "✅ I_sc = " + isc.toFixed(2) + " kA <= " + icw + " kA (PASS 合格)";
+    } else {
+      el.style.color = "#fb7185";
+      el.textContent = "❌ I_sc = " + isc.toFixed(2) + " kA > " + icw + " kA (爆櫃危險！須改選 43.3kA / 50kA MSB)";
+    }
+  }
+  ["h-kva","h-z","h-icw"].forEach(function(id){ document.getElementById(id).addEventListener("input", calcHkTx); });
+  calcHkTx();
+  loop();
+})();
+</script>
+</body>
+</html>

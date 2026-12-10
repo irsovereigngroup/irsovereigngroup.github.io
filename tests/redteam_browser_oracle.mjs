@@ -24,11 +24,17 @@ test('18-Assertion Zero-Scold Browser Oracle (Desktop + iPhone 390x844)', async 
   await page.click('#btnEn');
   const tab1 = await page.locator('#tabModeUnslop').textContent();
   const tab4 = await page.locator('#tabModeHook').textContent();
-  expect(/[\u4e00-\u9fff]/.test(tab1 + tab4)).toBe(false); // FL-05: 100% English tabs
+  const modelMeta = await page.locator('#tokModelMeta').textContent();
+  const m1Text = await page.locator('#m1Lbl').textContent();
+  expect(/[\u4e00-\u9fff]/.test(tab1 + tab4 + modelMeta + m1Text)).toBe(false); // FL-05: 100% English primary + secondary labels
 
   await page.click('#tabModeHook');
   await expect(page.locator('#paneHook')).toBeVisible();
   await page.click('[data-hooksample="clean"]');
   await expect(page.locator('#hookExitBadge')).toContainText('EXIT CODE 0');
+  await page.goto(TARGET_URL + '#doctor');
+  await expect(page.locator('#paneDiet')).toBeVisible();
+  await page.click('#btnCompileHooks');
+  await expect(page.locator('#doctorDiagnosisBox')).toContainText('A+');
   expect(errors).toEqual([]);
 });

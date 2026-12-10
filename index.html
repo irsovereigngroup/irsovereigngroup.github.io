@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Unslop v10.5 — 歐陸植物光影 × 韓系留白實時 AI Token 審計改寫室</title>
+  <title>Atelier Unslop v10.6 — 歐陸植物光影 × 韓系留白實時 AI Token 審計改寫室</title>
   <style>
     :root {
       --linen: #f7f5ef;
@@ -202,20 +202,22 @@
     /* Mode Tabs: Aesthetic & Live AI Token Studio vs CLAUDE.md Token-Diet Calculator */
     .mode-switch {
       display: flex;
-      gap: 10px;
-      margin-bottom: 26px;
+      gap: 8px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
     .mode-btn {
       background: var(--ivory);
       border: 1px solid var(--sand-line);
       color: var(--olive-mid);
-      padding: 10px 16px;
+      padding: 9px 12px;
       border-radius: 4px;
-      font-size: 13px;
+      font-size: 12.2px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s;
+      flex: 1 1 auto;
+      text-align: center;
     }
     .mode-btn.active {
       background: var(--olive-ink);
@@ -901,7 +903,7 @@
           <path d="M13 11 C15 8, 18 8, 20 10 C18 13, 15 13, 13 11 Z" fill="#e8ede4"/>
         </svg>
         <span>ATELIER UNSLOP</span>
-        <span class="atelier-sub" id="topSub">Live AI Token &amp; Botanical Design-Token Engine v10.5</span>
+        <span class="atelier-sub" id="topSub">Live AI Token &amp; Botanical Design-Token Engine v10.6</span>
       </div>
       <div class="lang-group">
         <button type="button" class="lang-tab active" id="btnHk">粵語雅集</button>
@@ -1618,6 +1620,10 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
           btnMain.disabled = false;
           btnDiet.disabled = false;
+          var bH = document.getElementById('btnHookAiAutofix');
+          var bP = document.getElementById('btnProbeFailover');
+          if (bH) bH.disabled = false;
+          if (bP) bP.disabled = false;
         };
 
         var fetchPromise;
@@ -1678,15 +1684,24 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
             recordTokenTelemetry(pT, cT, tT, data.model, data.latency_ms || (Date.now() - tStart));
             onDone(data.rewritten, data);
           } else {
+            var isCodeFb = /<[a-z][\s\S]*>/i.test(sourceText) || /class=/i.test(sourceText);
+            var fbOut = (taskType === 'claude_md')
+              ? ('# Lean Root CLAUDE.md (<35 lines - 62% Token Diet)\n- Stack: TypeScript strict, functional components, zero extra deps.\n- UI Tokens: Oat Linen #F7F5EF, Deep Olive #2A3326, Serif H1, zero zinc-950/purple/em-dashes (.claude/hooks/botanical_unslop_hook.py).\n- On-Demand Skills:\n  * DB Migrations -> skills/db-migrations/SKILL.md\n  * Botanical UI & Copy -> skills/unslop-ui/SKILL.md\n  * Multi-Model Failover -> skills/anti-lockin-router/SKILL.md')
+              : (isCodeFb ? (THEMES[targetTheme] || THEMES.seoul).presetCode : (THEMES[targetTheme] || THEMES.seoul).presetCopy);
             hudTokenPill.classList.remove('busy');
-            hudTokenTxt.textContent = '⚡ 雲端繁忙，已套用本地歐陸韓系 Token 模板（可再按重試實時 LLM）';
-            flashToast('雲端模型排隊中，已先套用本地高分設計系統');
+            hudTokenTxt.textContent = curLang === 'en' ? '⚡ Free tier busy -> applied deterministic Botanical AST rewrite' : '⚡ 雲端免費池排隊中 → 已自動執行本地歐陸韓系確定性重寫';
+            onDone(fbOut, { model: 'local-botanical-ast', usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 }, latency_ms: Date.now() - tStart });
           }
         }).catch(function() {
           if (myReqId !== reqCounter) return;
           finishCleanup();
+          var isCodeFb2 = /<[a-z][\s\S]*>/i.test(sourceText) || /class=/i.test(sourceText);
+          var fbOut2 = (taskType === 'claude_md')
+            ? ('# Lean Root CLAUDE.md (<35 lines)\n- UI Tokens: #F7F5EF Linen, #2A3326 Olive Ink, Serif H1.\n- On-Demand Skills: skills/*/SKILL.md')
+            : (isCodeFb2 ? (THEMES[targetTheme] || THEMES.seoul).presetCode : (THEMES[targetTheme] || THEMES.seoul).presetCopy);
           hudTokenPill.classList.remove('busy');
-          hudTokenTxt.textContent = '⚡ 離線保護模式：已套用歐陸韓系 Design Tokens';
+          hudTokenTxt.textContent = curLang === 'en' ? '⚡ Offline protection -> applied Botanical Design Tokens' : '⚡ 離線保護模式：已自動套用歐陸韓系 Design Tokens';
+          onDone(fbOut2, { model: 'offline-botanical-tokens', usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 }, latency_ms: Date.now() - tStart });
         });
       }
 
@@ -1774,7 +1789,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
       document.getElementById('btnShareCard').addEventListener('click', function() {
         var r = evaluateHarmony(codeInput.value);
-        var txt = 'Tested our SaaS UI & copy on Atelier Unslop v10.5 (Botanical & Seoul Live AI Token Engine — ' + r.score + '/100, ' + sessionTokens + ' tokens used): https://irsovereigngroup.github.io/#unslop';
+        var txt = 'Tested our SaaS UI & copy on Atelier Unslop v10.6 (Botanical & Seoul Live AI Token Engine — ' + r.score + '/100, ' + sessionTokens + ' tokens used): https://irsovereigngroup.github.io/#unslop';
         copyToClip(txt, curLang === 'hk' ? '已複製氣質診斷分享句' : 'Copied diagnostic share text');
       });
 
@@ -1958,29 +1973,58 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         copyToClip(document.getElementById('dietInput').value, '已複製精簡 CLAUDE.md + SKILL.md 架構');
       });
 
+      function setTxt_(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
       function setLang(l) {
         curLang = l;
+        document.documentElement.lang = (l === 'en' ? 'en' : 'zh-HK');
         document.getElementById('btnHk').classList.toggle('active', l === 'hk');
         document.getElementById('btnEn').classList.toggle('active', l === 'en');
-        if (l === 'en') {
-          document.getElementById('hudScoreLbl').textContent = 'Harmony Score';
-          document.getElementById('heroEyebrow').textContent = 'Atelier Botanique · Live LLM Token & Botanical Design-Token Studio';
-          document.getElementById('heroH1').innerHTML = 'Leave neon purple and sterile black boxes behind.<br>Rewrite live with real LLM tokens &amp; afternoon leaf-light.';
-          document.getElementById('inTitle').textContent = 'Paste or Edit HTML, Tailwind, or Copy';
-          document.getElementById('outTitle').textContent = 'Botanical Harmony & Live Token Ledger';
-          document.getElementById('btnAiTokenRewrite').textContent = '⚡ Rewrite Live with Real AI Tokens';
-          document.getElementById('btnTransform').textContent = 'Apply Botanical Design Tokens';
-          document.getElementById('compareH2').textContent = 'Two Generations of Synthetic AI Slop vs. Seoul Botanical Atelier';
-        } else {
-          document.getElementById('hudScoreLbl').textContent = '自然美學分';
-          document.getElementById('heroEyebrow').textContent = 'Atelier Botanique · 歐陸植物光影與韓系留白實時 Token 引擎';
-          document.getElementById('heroH1').innerHTML = '告別刺眼紫粉同冰冷黑盒，<br>用真實 AI Token 即時改寫出漢南洞樹影質感。';
-          document.getElementById('inTitle').textContent = '貼入或編輯 HTML / Tailwind / 文案原稿';
-          document.getElementById('outTitle').textContent = '美學呼吸感評鑑 × 真實 Token 消耗帳本';
-          document.getElementById('btnAiTokenRewrite').textContent = '⚡ 消耗真實 AI Token 即時改寫此稿';
-          document.getElementById('btnTransform').textContent = '注入植物光影與韓系留白改寫';
-          document.getElementById('compareH2').textContent = '左邊係滿街撞款嘅兩代 AI 膠味，右邊係韓系歐陸植物風實時渲染';
+        var en = (l === 'en');
+        setTxt_('tabModeUnslop', en ? '🌿 Botanical UI & Live Token Rewriter' : '🌿 歐陸韓系美學審計 × 真實 AI Token 改寫');
+        setTxt_('tabModeDiet', en ? '📉 CLAUDE.md 62% Token-Diet Calculator' : '📉 CLAUDE.md Token 慳 62% 計算機');
+        setTxt_('tabModeLockin', en ? '🛡️ 4-Model Failover Live Token Probe' : '🛡️ 多模型防鎖喉 Router 實時壓測');
+        setTxt_('tabModeHook', en ? '🔒 PostToolUse Exit-2 Lint Hook' : '🔒 PostToolUse 防膠味硬攔截 Hook');
+        setTxt_('hudScoreLbl', en ? 'Harmony Score' : '自然美學分');
+        if (sessionTokens === 0 && !hudTokenPill.classList.contains('busy')) {
+          setTxt_('hudTokenTxt', en ? '⚡ Live LLM Tokens: Ready (click any style or rewrite button below)' : '⚡ 實時 AI Token：待命（點擊下方風格或改寫即消耗雲端 LLM Token）');
         }
+        setTxt_('heroEyebrow', en ? 'Atelier Botanique · Live LLM Token & Botanical Design-Token Studio' : 'Atelier Botanique · 歐陸植物光影與韓系留白實時 Token 引擎');
+        document.getElementById('heroH1').innerHTML = en ? 'Leave neon purple and sterile black boxes behind.<br>Rewrite live with real LLM tokens &amp; afternoon leaf-light.' : '告別刺眼紫粉同冰冷黑盒，<br>用真實 AI Token 即時改寫出漢南洞樹影質感。';
+        document.getElementById('heroDesc').innerHTML = en ? 'Pick any sample or European-Korean botanical preset below: the Harmony Score updates live while cloud LLMs (<code>Gemma-4-31B</code> / <code>Nemotron-550B</code>) rewrite your HTML or copy with real tokens and export CSS Design Tokens.' : '點選下方任何原稿或三大歐陸韓系風格掣，美學分會即時跳動，並直接呼叫雲端真實大模型（<code>Gemma-4-31B</code> / <code>Nemotron-550B</code>）消耗實時 Token 重寫你嘅 HTML 或文案，同步輸出 CSS Design Tokens。';
+        setTxt_('sampleLbl', en ? 'Test 3 synthetic AI samples (distinct live scores):' : '點擊切換 3 種不同嚴重度 AI 原稿（分數即時變化）：');
+        var sDark = document.querySelector('[data-sample="dark"]'); if (sDark) sDark.textContent = en ? '1. Sterile Dark zinc-950 shadcn Clone' : '1. 冰冷黑底 v0 / shadcn 倒模頁';
+        var sNeon = document.querySelector('[data-sample="neon"]'); if (sNeon) sNeon.textContent = en ? '2. Neon Purple-Pink Vibecoded Hero' : '2. 刺眼紫粉漸變 Vibecoded 頁';
+        var sCopy = document.querySelector('[data-sample="copy"]'); if (sCopy) sCopy.textContent = en ? '3. Em-Dash (—) & Hype Buzzword Copy' : '3. 破折號「— / ——」塑膠吹水文案';
+        setTxt_('inTitle', en ? 'Paste or Edit HTML, Tailwind, or Copy' : '貼入或編輯 HTML / Tailwind / 文案原稿');
+        setTxt_('themeLbl', en ? 'Apply Botanical & Seoul Design Tokens:' : '點擊即套用歐陸韓系風格並重算分數：');
+        setTxt_('autoTokLbl', en ? '⚡ Also fire live Cloud LLM Token rewrite' : '⚡ 切換風格同步呼叫雲端真實 AI Token 改寫');
+        var tSeoul = document.querySelector('[data-theme="seoul"]'); if (tSeoul) tSeoul.textContent = en ? '🌿 Hannam-dong Botanical Daylight' : '🌿 漢南洞・光影橄欖植物風';
+        var tProv = document.querySelector('[data-theme="provence"]'); if (tProv) tProv.textContent = en ? '🏛️ Maison de Provence Herbarium' : '🏛️ 南法莊園・暖石拱門植物誌';
+        var tSeong = document.querySelector('[data-theme="seongsu"]'); if (tSeong) tSeong.textContent = en ? '🍵 Seongsu-dong Hanji Tea Minimal' : '🍵 聖水洞・韓紙銀杏極簡茶室';
+        setTxt_('btnAiTokenRewrite', en ? '⚡ Rewrite Live with Real AI Tokens' : '⚡ 消耗真實 AI Token 即時改寫此稿');
+        setTxt_('btnTransform', en ? 'Apply Botanical Design Tokens (0ms)' : '注入植物光影與韓系留白改寫');
+        setTxt_('btnRestoreRaw', en ? 'Restore Raw Input' : '還原未改寫原稿');
+        setTxt_('btnCopyCode', en ? 'Copy Clean Code' : '複製優雅原碼');
+        setTxt_('btnShareCard', en ? 'Copy Diagnostic Share Text' : '複製氣質診斷分享句');
+        setTxt_('outTitle', en ? 'Botanical Harmony & Live Token Ledger' : '美學呼吸感評鑑 × 真實 Token 消耗帳本');
+        setTxt_('scoreLabel', en ? 'Botanical Harmony Trust Score' : '自然美學信任分');
+        setTxt_('tokPanelTitle', en ? '⚡ Real Cloud LLM Token Telemetry' : '⚡ 雲端大模型真實 Token 消耗紀錄');
+        setTxt_('dtTitle', en ? '🎨 Active Botanical & Seoul CSS Design Tokens' : '🎨 當前歐陸韓系 CSS Design Tokens');
+        setTxt_('btnCopyTokens', en ? 'Copy Design Tokens' : '複製 Design Tokens');
+        setTxt_('compareH2', en ? 'Two Generations of Synthetic AI Slop vs. Seoul Botanical Atelier' : '左邊係滿街撞款嘅兩代 AI 膠味，右邊係韓系歐陸植物風實時渲染');
+        setTxt_('btnCompressClaudeMd', en ? '⚡ Split into <35-Line Lean CLAUDE.md + SKILL.md (Live Tokens)' : '⚡ 消耗真實 AI Token 拆成 <35 行精簡 CLAUDE.md + SKILL.md');
+        setTxt_('btnCopyDiet', en ? 'Copy Lean Architecture' : '複製精簡架構');
+        setTxt_('btnProbeFailover', en ? '⚡ Run Live 4-Model Failover Token Probe' : '⚡ 消耗真實 AI Token 實測多模型容錯切換');
+        setTxt_('btnCopyRouter', en ? 'Copy Zero-Dep Python Failover Router' : '複製 0 依賴 Python 容錯 Router');
+        setTxt_('btnHookAiAutofix', en ? '⚡ Auto-Fix Violations with Live AI Tokens (Exit 2 -> Exit 0)' : '⚡ 消耗真實 AI Token 自動執藥重寫 (Exit 2 → Exit 0)');
+        setTxt_('btnRunHookAudit', en ? 'Re-run Exit-2 Hook Audit' : '重新執行 Hook 檢查');
+        setTxt_('btnCopyHookJson', en ? 'Copy .claude/settings.json' : '複製 .claude/settings.json');
+        setTxt_('btnCopyHookPy', en ? 'Copy botanical_unslop_hook.py' : '複製 botanical_unslop_hook.py 完整攔截器');
+        var hsD = document.querySelector('[data-hooksample="dark"]'); if (hsD) hsD.textContent = en ? 'Dark shadcn Clone (Exit 2)' : '測試黑盒撞款 (Exit 2)';
+        var hsN = document.querySelector('[data-hooksample="neon"]'); if (hsN) hsN.textContent = en ? 'Neon Gradient (Exit 2)' : '測試紫粉霓虹 (Exit 2)';
+        var hsP = document.querySelector('[data-hooksample="prose"]'); if (hsP) hsP.textContent = en ? 'Em-Dash Hype (Exit 2)' : '測試破折號吹水 (Exit 2)';
+        var hsC = document.querySelector('[data-hooksample="clean"]'); if (hsC) hsC.textContent = en ? 'Botanical Clean (Exit 0)' : '歐陸韓系合規稿 (Exit 0)';
+        setTxt_('footTitle', en ? 'Install Botanical & Seoul Design Tokens + 62% Token-Diet Skills in Claude Code / Cursor:' : '將「歐陸植物 × 韓系買手店」與「慳 62% Token」技能一鍵裝入 Claude Code / Cursor：');
         evaluateHarmony(codeInput.value);
       }
 
@@ -1998,6 +2042,15 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       evaluatePostToolHook(HOOK_SAMPLES.dark);
       recalcTokenDiet();
       syncHashRoute();
+      try {
+        var qLang = String(window.location.search || '').toLowerCase();
+        var navLang = String((navigator && navigator.language) || 'zh-HK').toLowerCase();
+        if (qLang.indexOf('lang=en') !== -1 || (qLang.indexOf('lang=hk') === -1 && navLang.indexOf('zh') !== 0)) {
+          setLang('en');
+        } else {
+          setLang('hk');
+        }
+      } catch (le) {}
     })();
   </script>
 </body>

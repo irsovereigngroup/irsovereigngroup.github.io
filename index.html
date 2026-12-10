@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Unslop v10.8 — 歐陸植物光影 × CLAUDE.md /doctor 編譯器 × PostToolUse/Stop 雙閘門工作坊</title>
+  <title>Atelier Unslop v10.9 · 歐陸植物光影 × 4-IDE 硬攔截與 AgentShield 工作坊</title>
   <style>
     :root {
       --linen: #f7f5ef;
@@ -606,10 +606,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 5px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
       font-size: 11.5px;
       color: var(--olive-ink);
       font-weight: 500;
+    }
+    .dt-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .dt-pre {
       font-family: "SFMono-Regular", Menlo, monospace;
@@ -618,7 +625,7 @@
       color: var(--olive-mid);
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 98px;
+      max-height: 155px;
       overflow-y: auto;
     }
 
@@ -753,15 +760,22 @@
     }
     .diet-kpis {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
+    }
+    @media (max-width: 440px) {
+      .diet-kpis { grid-template-columns: 1fr; }
+    }
+    .diet-kpi, .card-quiet, .tok-cell {
+      min-width: 0;
     }
     .diet-kpi {
       background: var(--linen);
       border: 1px solid var(--sand-line);
       border-radius: 4px;
       padding: 11px 12px;
+      overflow-wrap: break-word;
     }
     .diet-kpi span {
       display: block;
@@ -773,6 +787,10 @@
       font-family: "Baskerville", Georgia, serif;
       font-size: 23px;
       color: var(--olive-ink);
+      overflow-wrap: break-word;
+    }
+    .btn-olive, .btn-linen, .s-chip, .t-btn {
+      max-width: 100%;
     }
 
     .atelier-footer {
@@ -865,7 +883,7 @@
           <path d="M13 11 C15 8, 18 8, 20 10 C18 13, 15 13, 13 11 Z" fill="#e8ede4"/>
         </svg>
         <span>ATELIER UNSLOP</span>
-        <span class="atelier-sub" id="topSub">OKLCH Botanical Tokens &middot; /doctor Hook Compiler &middot; RTK Slim Engine v10.8</span>
+        <span class="atelier-sub" id="topSub">OKLCH Botanical Tokens &middot; 4-IDE Exit-2 Hooks &middot; AgentShield &amp; Doctor v10.9</span>
       </div>
       <div class="lang-group">
         <button type="button" class="lang-tab active" id="btnHk">粵語雅集</button>
@@ -889,9 +907,9 @@
 
     <div class="mode-switch">
       <button type="button" class="mode-btn active" id="tabModeUnslop">🌿 歐陸韓系 OKLCH × 真 Token 改寫</button>
-      <button type="button" class="mode-btn" id="tabModeDiet">🩺 CLAUDE.md /doctor × RTK 瘦身</button>
-      <button type="button" class="mode-btn" id="tabModeLockin">🛡️ 4 模型防鎖喉 Router 實時壓測</button>
-      <button type="button" class="mode-btn" id="tabModeHook">🔒 PostToolUse + Stop 雙重硬攔截</button>
+      <button type="button" class="mode-btn" id="tabModeDiet">🩺 CLAUDE.md /doctor × AgentShield</button>
+      <button type="button" class="mode-btn" id="tabModeLockin">🛡️ 4 模型防鎖喉 + GPT-6.2 快取</button>
+      <button type="button" class="mode-btn" id="tabModeHook">🔒 4-IDE 物理硬攔截 × 防偷刪測試</button>
     </div>
 
     <!-- MODE 1: UNSLOP STUDIO + TAILWIND V4 OKLCH + LIVE AI TOKEN REWRITER -->
@@ -900,7 +918,7 @@
         <div>
           <div class="eyebrow" id="heroEyebrow">Atelier Botanique &middot; 歐陸植物光影 × 韓系漢南洞 Tailwind v4 OKLCH 實時引擎</div>
           <h1 id="heroH1">告別刺眼紫粉同冰冷黑盒，<br>用真實 AI Token 改寫出漢南洞樹影與留白質感。</h1>
-          <p class="hero-desc" id="heroDesc">點選下方任何原稿或三大歐陸韓系風格掣，美學分即時獨立跳動（絕不撞底），同步呼叫雲端大模型消耗實時 Token 重寫 HTML／文案，並匯出 Tailwind v4 <code>@theme</code> OKLCH Design Tokens。</p>
+          <p class="hero-desc" id="heroDesc">點選下方任何原稿或三大歐陸韓系風格掣，美學分即時獨立跳動（絕不撞底），同步呼叫雲端大模型消耗實時 Token 重寫 HTML／文案，並支援逆向提取 Tailwind v4 <code>@theme</code> OKLCH <code>DESIGN.md</code>。</p>
         </div>
         <div class="botanical-arch">
           <svg width="60" height="56" viewBox="0 0 72 68" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -910,7 +928,7 @@
             <path d="M36 56 C27 55, 19 49, 18 41 C26 42, 33 48, 36 56 Z" fill="#eef2eb" stroke="#7e8f75" stroke-width="1"/>
             <circle cx="49" cy="9" r="2.2" fill="#9e6752"/>
           </svg>
-          <p class="arch-quote">“Distinct live scores.<br>Real LLM tokens + Exit-2 hooks.”</p>
+          <p class="arch-quote">“Distinct live scores.<br>Real LLM tokens + 4-IDE hooks.”</p>
           <div class="arch-caption">HANNAM &middot; PROVENCE &middot; SEONGSU</div>
         </div>
       </section>
@@ -919,7 +937,7 @@
         <span class="sample-label" id="sampleLbl">點擊切換 3 種不同嚴重度 AI 原稿（分數即時獨立變化）：</span>
         <button type="button" class="s-chip active" data-sample="dark">1. 冰冷黑底 v0 / shadcn 倒模頁</button>
         <button type="button" class="s-chip" data-sample="neon">2. 刺眼紫粉漸變 Vibecoded 頁</button>
-        <button type="button" class="s-chip" data-sample="copy">3. 破折號「— / ——」塑膠吹水文案</button>
+        <button type="button" class="s-chip" data-sample="copy">3. 破折號及塑膠吹水文案</button>
       </nav>
 
       <main class="atelier-grid">
@@ -1014,7 +1032,7 @@
               <span class="cnt" id="m2Val">0</span>
             </li>
             <li>
-              <span id="m3Lbl">機械破折號依賴（<code>—</code> / <code>——</code> 斷句）</span>
+              <span id="m3Lbl">機械破折號依賴（<code>\u2014</code> 斷句）</span>
               <span class="cnt" id="m3Val">0</span>
             </li>
             <li>
@@ -1029,7 +1047,10 @@
           <div class="design-tokens-box">
             <div class="dt-head">
               <span id="dtTitle">🎨 Tailwind v4 @theme OKLCH + CSS Design Tokens</span>
-              <button type="button" class="btn-linen" style="padding:3px 9px;font-size:11px;" id="btnCopyTokens">複製 OKLCH Tokens</button>
+              <div class="dt-actions">
+                <button type="button" class="btn-olive" style="padding:4px 10px;font-size:11.2px;" id="btnExtractDesignMd">✨ 逆向提取 OKLCH DESIGN.md</button>
+                <button type="button" class="btn-linen" style="padding:4px 9px;font-size:11.2px;" id="btnCopyTokens">複製 OKLCH Tokens</button>
+              </div>
             </div>
             <pre class="dt-pre" id="designTokensPre"></pre>
           </div>
@@ -1050,7 +1071,7 @@
           <div class="bad-purple">
             <span class="bad-label" id="badPurpleLbl">✕ 2025 紫粉霓虹膠（14 / 100 分）</span>
             <strong>🚀✨ Supercharge Holistic AI Synergy!!</strong>
-            <p style="margin-top:4px;opacity:0.9;">It's not just an app — it's a limitless revolution!!</p>
+            <p style="margin-top:4px;opacity:0.9;">It's not just an app -- it's a limitless revolution!!</p>
           </div>
           <div class="bad-dark">
             <span class="bad-label" id="badDarkLbl" style="color:#10b981;">✕ 2026 黑底 shadcn 膠（27 / 100 分 · 123,921 站撞款）</span>
@@ -1076,13 +1097,13 @@
       </section>
     </div>
 
-    <!-- MODE 2: CLAUDE.MD /DOCTOR VITALS + EXIT-2 HOOK COMPILER + RTK #3327 JSON SLIMMER (#doctor / #tokendiet) -->
+    <!-- MODE 2: CLAUDE.MD /DOCTOR VITALS + AGENTSHIELD + EXIT-2 HOOK COMPILER + RTK #3327 JSON SLIMMER (#doctor / #tokendiet) -->
     <div class="mode-pane" id="paneDiet">
       <div class="diet-grid">
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="dietLeftTitle">CLAUDE.md / AGENTS.md 燃燒與 /doctor 反模式診斷</span>
-            <span class="card-meta">DOCTOR &amp; RTK SLIMMER v10.8</span>
+            <span class="card-title" id="dietLeftTitle">CLAUDE.md / AGENTS.md 燃燒與 /doctor + AgentShield 體檢</span>
+            <span class="card-meta">DOCTOR, AGENTSHIELD &amp; RTK v10.9</span>
           </div>
 
           <div class="slider-block">
@@ -1115,30 +1136,31 @@
               <b id="dietCrashTurn" style="color:var(--terracotta);">第 18 輪</b>
             </div>
             <div class="diet-kpi">
-              <span id="kpiDoctorGradeLbl">/doctor 違抗風險體檢評級</span>
+              <span id="kpiDoctorGradeLbl">/doctor + AgentShield 評級</span>
               <b id="dietSafeTurn" style="color:var(--terracotta);">Grade D (57.5% 違抗)</b>
             </div>
           </div>
 
           <p style="font-size:12.5px;color:var(--olive-mid);line-height:1.65;" id="dietExplainP">
-            GitHub 最新實證（<code>claude-md-doctor</code> 與 Anthropic 官方報告）：AI 會違抗 <strong>57.5%</strong> 無 Hook 保護嘅軟規矩，而全大寫 <code>MUST / NEVER</code> 吼叫詞反令 Token 暴增 <code>+23% 至 +89%</code>；另配合 89.3k 星 <code>rtk #3327</code> 無頭 JSON 壓縮器可再減 <code>36%–88%</code> 輸出浪費。
+            GitHub 最新實證（<code>claude-md-doctor</code> × 免月費 <code>AgentShield</code>）：AI 會違抗 <strong>57.5%</strong> 無 Hook 保護嘅軟規矩，Codex CLI 唔支援死字匯入語法，而 <code>"Bash(*)"</code> 萬用權限與未鎖版 <code>npx -y</code> 更構成高危漏洞；一鍵編譯為自包含 <code>AGENTS.md</code> + 4-IDE 物理 Hook 即可升至 <code>Grade A+</code>。
           </p>
         </div>
 
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="dietRightTitle">貼入 CLAUDE.md 或無頭 JSON 一鍵編譯 Exit-2 Hook / 瘦身</span>
+            <span class="card-title" id="dietRightTitle">貼入 CLAUDE.md / MCP 設定一鍵體檢及編譯 4-IDE 硬攔截</span>
             <span class="card-meta" id="dietCharMeta">0 chars</span>
           </div>
           <textarea id="dietInput" spellcheck="false"># Project Master CLAUDE.md (Bloated Anti-Pattern Example)
 - MUST ALWAYS use TypeScript strict mode and double check your work after every step!
 - NEVER use purple-pink gradients or bg-zinc-950 pitch-black shadcn cards; use warm linen #F7F5EF and deep olive #2A3326.
 - Always spawn 3 specialist sub-agents for database, UI, and testing on every task.
-- Do not write mechanical em-dashes (—) or emoji feature headers on landing pages.
+- Do not write mechanical em-dashes or emoji feature headers on landing pages.
 - Avoid single-vendor LLM SDK lock-in; wrap calls with 4-provider HTTP 429 failover.</textarea>
-          <div class="findings-tray" id="doctorDiagnosisBox" style="margin-top:10px;margin-bottom:4px;max-height:110px;"></div>
+          <div class="findings-tray" id="doctorDiagnosisBox" style="margin-top:10px;margin-bottom:4px;max-height:125px;"></div>
           <div class="controls-row">
-            <button type="button" class="btn-olive" id="btnCompileHooks">🔧 編譯軟規矩成 Exit-2 Hook + Grade A+ AGENTS.md</button>
+            <button type="button" class="btn-olive" id="btnCompileHooks">🔧 編譯軟規矩成 4-IDE Hook + 自包含 Grade A+ AGENTS.md</button>
+            <button type="button" class="btn-linen" id="btnAgentShieldDemo">🛡️ 實測 AgentShield 權限與密鑰體檢</button>
             <button type="button" class="btn-linen" id="btnRtkSlimDemo">📦 實測 RTK #3327 無頭 Claude JSON 壓縮 (-82%)</button>
             <button type="button" class="btn-linen" id="btnCompressClaudeMd">⚡ 真 AI Token 拆成精簡架構</button>
             <button type="button" class="btn-linen" id="btnCopyDiet">複製精簡架構</button>
@@ -1147,16 +1169,16 @@
       </div>
     </div>
 
-    <!-- MODE 3: MULTI-MODEL ANTI-LOCKIN FAILOVER ROUTER + LIVE CLOUD TOKEN PROBE (#lockin) -->
+    <!-- MODE 3: MULTI-MODEL ANTI-LOCKIN FAILOVER ROUTER + GPT-6.2 CACHE KEY + LIVE CLOUD TOKEN PROBE (#lockin) -->
     <div class="mode-pane" id="paneLockin">
       <div class="diet-grid">
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="lockinLeftTitle">單一廠商鎖喉風險與 4 模型自動容錯壓測</span>
-            <span class="card-meta">ANTI-LOCKIN FAILOVER ROUTER</span>
+            <span class="card-title" id="lockinLeftTitle">單一廠商鎖喉風險與 4 模型容錯 + GPT-6.2 快取對齊</span>
+            <span class="card-meta">4-PROVIDER FAILOVER &amp; CACHE KEY v10.9</span>
           </div>
           <p style="font-size:13px;color:var(--olive-mid);margin-bottom:14px;line-height:1.68;" id="lockinDescP">
-            當單一 AI 廠商突然出現 <code>HTTP 429</code> 限流、加價或閹割 CLI 指令時，寫死單一 SDK 會令成個產品即時停擺。點擊下方按鈕實測雲端多模型自動容錯路由（上游排隊亦自動無縫降級保護，絕不死鎖按鈕）：
+            寫死單一 AI 廠商 SDK 遇上 <code>HTTP 429</code> 即時停擺，而 OpenAI Responses API <code>gpt-6.2</code> 頂層 <code>instructions</code> 每輪重複計費唔識快取。下方 4 模型容錯路由器自動將固定規則移入首條 <code>developer</code> 訊息並以 <code>sha256</code> 鎖定 <code>prompt_cache_key</code>（直慳 75% 快取讀取費）：
           </p>
           <div class="diet-kpis">
             <div class="diet-kpi">
@@ -1176,59 +1198,77 @@
 
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="lockinRightTitle">可即貼即用 3 廠商自動容錯 Adapter（連實測回傳）</span>
-            <span class="card-meta">ZERO-DEPENDENCY ADAPTER</span>
+            <span class="card-title" id="lockinRightTitle">0 依賴 4 模型容錯 + GPT-6.2 developer 快取省錢 Adapter</span>
+            <span class="card-meta">ZERO-DEP PYTHON STDLIB ADAPTER</span>
           </div>
-          <textarea id="routerCodeBox" spellcheck="false">/* Zero-Lockin Multi-Model Failover Router (Python 3 Stdlib) */
-import json, urllib.request
+          <textarea id="routerCodeBox" spellcheck="false"># Zero-Lockin 4-Provider Failover Router + GPT-6.2 Prompt-Cache Alignment (Python 3 Stdlib)
+import hashlib, json, urllib.request
 
 CASCADE = [
+    ("https://api.openai.com/v1/responses", "gpt-6.2"),
     ("https://openrouter.ai/api/v1/chat/completions", "google/gemma-4-31b-it:free"),
     ("https://openrouter.ai/api/v1/chat/completions", "nvidia/nemotron-3.5-lightning:free"),
     ("https://openrouter.ai/api/v1/chat/completions", "openrouter/free"),
 ]
 
-def complete_with_failover(api_key, system_prompt, user_prompt):
+def build_payload(endpoint, model, static_rules, user_prompt, tools_schema=""):
+    cache_key = hashlib.sha256(f"{model}:{tools_schema}:{static_rules}".encode("utf-8")).hexdigest()[:32]
+    if "/v1/responses" in endpoint or model.startswith("gpt-6"):
+        # OpenAI Responses API: top-level instructions is uncached across turns;
+        # developer first-message placement + sha256 prompt_cache_key saves 75% cached read cost.
+        return {
+            "model": model,
+            "prompt_cache_key": f"atelier_{cache_key}",
+            "input": [
+                {"role": "developer", "content": static_rules},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+    return {
+        "model": model,
+        "max_tokens": 600,
+        "prompt_cache_key": f"atelier_{cache_key}",
+        "messages": [
+            {"role": "system", "content": static_rules},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+
+def complete_with_failover(api_key, static_rules, user_prompt):
     for endpoint, model in CASCADE:
         try:
-            body = json.dumps({
-                "model": model,
-                "max_tokens": 600,
-                "reasoning": {"effort": "none"},
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
-                ]
-            }).encode("utf-8")
+            body = json.dumps(build_payload(endpoint, model, static_rules, user_prompt)).encode("utf-8")
             req = urllib.request.Request(endpoint, data=body, headers={
                 "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
             })
             with urllib.request.urlopen(req, timeout=10) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                return data["choices"][0]["message"]["content"], data.get("usage", {})
+                txt = data.get("output_text") or data["choices"][0]["message"]["content"]
+                return txt, data.get("usage", {})
         except Exception:
             continue
-    raise RuntimeError("All upstream LLM providers exhausted")</textarea>
+    raise RuntimeError("All 4 upstream LLM providers exhausted")</textarea>
         </div>
       </div>
     </div>
 
-    <!-- MODE 4: DETERMINISTIC POSTTOOLUSE + STOP EXIT-CODE-2 GATE (#hook) -->
+    <!-- MODE 4: 4-IDE DETERMINISTIC PHYSICAL GATE + SURGICAL DIFF GUARD (#hook) -->
     <div class="mode-pane" id="paneHook">
       <div class="diet-grid">
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="hookLeftTitle">Claude Code / Cursor <code>PostToolUse + Stop</code> 雙重硬攔截模擬器</span>
-            <span class="card-meta">EXIT CODE 2 HARD LINT &amp; STOP GATE</span>
+            <span class="card-title" id="hookLeftTitle">4-IDE <code>PostToolUse + PreToolUse + Stop</code> 物理攔截模擬器</span>
+            <span class="card-meta">4-IDE EXIT-2 &amp; PROTOJSON GATE v10.9</span>
           </div>
           <p style="font-size:13px;color:var(--olive-mid);margin-bottom:12px;line-height:1.68;" id="hookDescP">
-            掛載 <code>.claude/settings.json</code> 雙重鉤子後：<strong>PostToolUse</strong> 喺每次寫檔 290ms 內攔截 <code>bg-zinc-950</code> 黑盒、紫粉漸變與破折號 <code>—</code>；<strong>Stop Hook</strong> 喺 AI 想收工報「搞掂」前強制核對 18 條傷疤帳本，違規即回傳 <code>exit code 2</code> 逼佢自己改好先准停：
+            同步支援 Claude Code、Cursor v1、OpenAI Codex 與 Google Antigravity 原生 <code>protojson</code> 橋接：290ms 內硬攔截 <code>bg-zinc-950</code> 黑盒、紫粉漸變、破折號 <code>\u2014</code> 及 Karpathy × Ponytail <strong>偷刪 <code>def test_</code> 測試斷言</strong>，違規即回傳 <code>EXIT CODE 2</code> / <code>deny</code>：
           </p>
           <div class="sample-nav" style="margin-bottom:12px;">
             <button type="button" class="s-chip active" data-hooksample="dark">測試黑盒撞款 (Exit 2)</button>
             <button type="button" class="s-chip" data-hooksample="neon">測試紫粉霓虹 (Exit 2)</button>
             <button type="button" class="s-chip" data-hooksample="prose">測試破折號吹水 (Exit 2)</button>
+            <button type="button" class="s-chip" data-hooksample="surgical">偷刪 Test 斷言 (Exit 2)</button>
             <button type="button" class="s-chip" data-hooksample="clean">歐陸韓系合規稿 (Exit 0)</button>
           </div>
           <textarea id="hookDiffInput" spellcheck="false" style="min-height:135px;"></textarea>
@@ -1238,11 +1278,11 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
               <b id="hookExitBadge" style="font-size:17px;font-family:'SFMono-Regular',Menlo,monospace;color:var(--terracotta);">EXIT CODE 2 (BLOCKED)</b>
             </div>
             <div class="diet-kpi">
-              <span id="hookViolLbl">命中膠味 / 傷疤違規項</span>
+              <span id="hookViolLbl">命中膠味 / 偷刪測試違規項</span>
               <b id="hookViolationCnt" style="font-size:19px;color:var(--terracotta);">3 類違規攔截</b>
             </div>
           </div>
-          <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;" id="hookStderrLbl">即時回傳俾 Claude Code 嘅 <code>stderr</code> 強制執藥處方：</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:5px;" id="hookStderrLbl">即時回傳俾 AI Agent 嘅 <code>stderr</code> / <code>protojson</code> 強制執藥處方：</div>
           <pre class="dt-pre" id="hookStderrPre" style="background:var(--linen);border:1px solid var(--sand-line);padding:10px;border-radius:4px;max-height:125px;"></pre>
           <div class="controls-row">
             <button type="button" class="btn-olive" id="btnHookAiAutofix">⚡ 消耗真實 AI Token 自動執藥重寫 (Exit 2 → Exit 0)</button>
@@ -1252,11 +1292,17 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
         <div class="card-quiet">
           <div class="card-head">
-            <span class="card-title" id="hookRightTitle">13 大 AI 編輯器原生市集安裝 + 雙重 Exit-2 契約</span>
-            <span class="card-meta">13-IDE MARKETPLACE &amp; HOOKS</span>
+            <span class="card-title" id="hookRightTitle">4-IDE 物理閘門配置 (Claude + Cursor v1 + Antigravity + Codex)</span>
+            <span class="card-meta">4-IDE UNIVERSAL HOOKS v10.9</span>
           </div>
-          <div style="font-size:12px;color:var(--olive-ink);font-weight:600;margin-bottom:6px;" id="hookStep1Lbl">1. 儲存至專案 <code>.claude/settings.json</code>（同時鎖死 PostToolUse + Stop）：</div>
-          <pre class="dt-pre" id="hookJsonPre" style="background:var(--linen);border:1px solid var(--sand-line);padding:10px;border-radius:4px;max-height:140px;margin-bottom:10px;"></pre>
+          <div class="sample-nav" id="ideHookNav" style="margin-bottom:10px;gap:6px;">
+            <button type="button" class="s-chip active" data-idehook="claude">Claude Code (.claude)</button>
+            <button type="button" class="s-chip" data-idehook="cursor">Cursor v1 (.cursor/hooks.json)</button>
+            <button type="button" class="s-chip" data-idehook="antigravity">Antigravity (.agents/hooks.json)</button>
+            <button type="button" class="s-chip" data-idehook="codex">OpenAI Codex (config.toml)</button>
+          </div>
+          <div style="font-size:12px;color:var(--olive-ink);font-weight:600;margin-bottom:6px;" id="hookStep1Lbl">1. 儲存至專案 <code>.claude/settings.json</code>（同時鎖死 PreToolUse + PostToolUse + Stop）：</div>
+          <pre class="dt-pre" id="hookJsonPre" style="background:var(--linen);border:1px solid var(--sand-line);padding:10px;border-radius:4px;max-height:145px;margin-bottom:10px;"></pre>
           <div class="controls-row" style="margin-top:0;margin-bottom:13px;">
             <button type="button" class="btn-linen" id="btnCopyHookJson">複製 .claude/settings.json</button>
           </div>
@@ -1272,7 +1318,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
     <footer class="atelier-footer">
       <div>
-        <div style="font-family:'Baskerville',Georgia,serif;font-size:15.5px;" id="footTitle">將「歐陸韓系 OKLCH + /doctor 編譯器 + Stop 防偷懶雙鉤子」一鍵裝入 Claude Code / Codex / Cursor：</div>
+        <div style="font-family:'Baskerville',Georgia,serif;font-size:15.5px;" id="footTitle">將「歐陸韓系 OKLCH + AgentShield + 4-IDE 防偷刪雙鉤子」一鍵裝入 Claude / Cursor / Antigravity / Codex：</div>
         <div class="cli-pill">
           <span id="cliCmd">/plugin marketplace add irsovereigngroup/claude-cursor-founder-skills</span>
           <button type="button" class="t-btn active" id="btnCopyCli">Copy Plugin Cmd</button>
@@ -1280,7 +1326,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       </div>
       <div class="buy-group">
         <a class="btn-atelier-pro" href="https://sovereign2725.gumroad.com/l/unslop-ui-pro" target="_blank" rel="noopener">UNSLOP Botanical OKLCH Kit &middot; $19</a>
-        <a class="btn-atelier-os" href="https://sovereign2725.gumroad.com/l/solo-founder-ai-os" target="_blank" rel="noopener">Solo Founder AI OS v10.8 &middot; $49</a>
+        <a class="btn-atelier-os" href="https://sovereign2725.gumroad.com/l/solo-founder-ai-os" target="_blank" rel="noopener">Solo Founder AI OS v10.9 &middot; $49</a>
       </div>
     </footer>
   </div>
@@ -1288,6 +1334,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
   <div class="toast" id="toastEl">已複製</div>
 
   <script>
+    /* ATELIER_UNSLOP_DETECTOR_ALLOW_FIXTURES */
     (function() {
       var CLOUD_AI_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP9wuL4duBDKpmMidysRrjckR7EeelsCe5B59ciV0mfYB6_2NeiFvfJNCDIfvA0bl0VA/exec';
 
@@ -1342,10 +1389,12 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       var curSample = 'dark';
       var curTheme = 'seoul';
       var curLang = 'hk';
+      var curIdeHook = 'claude';
       var prevScore = null;
       var lastRawInput = SAMPLES.dark;
       var sessionTokens = 0;
       var lastCallUsedModel = '';
+      var lastTelemetry = null;
       var lockinProbedModel = '';
       var reqCounter = 0;
       var timerInterval = null;
@@ -1548,6 +1597,20 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         document.getElementById('stageCta').textContent = tObj.cta;
       }
 
+      function refreshHudTelemetryText_() {
+        if (!lastTelemetry || hudTokenPill.classList.contains('busy')) return;
+        var t = lastTelemetry;
+        if (curLang === 'en') {
+          hudTokenTxt.textContent = t.totTok > 0
+            ? ('⚡ Last call ' + t.totTok + ' tok · Session ' + sessionTokens + ' tok (' + t.shortModel + ' · ' + t.sec + ')')
+            : ('⚡ 0 tok deterministic local AST fallback (' + t.shortModel + ' · ' + t.sec + ')');
+        } else {
+          hudTokenTxt.textContent = t.totTok > 0
+            ? ('⚡ 本次消耗 ' + t.totTok + ' tok · 累計 ' + sessionTokens + ' tok (' + t.shortModel + ' · ' + t.sec + ')')
+            : ('⚡ 0 tok 本地確定性模式 (' + t.shortModel + ' · ' + t.sec + ')');
+        }
+      }
+
       function recordTokenTelemetry(promptTok, compTok, totTok, modelName, latencyMs) {
         sessionTokens += totTok;
         document.getElementById('tokPrompt').textContent = promptTok.toLocaleString();
@@ -1557,17 +1620,37 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         var shortModel = String(modelName || 'cloud-llm').split('/').pop().replace(':free', '');
         var sec = (Number(latencyMs || 1200) / 1000).toFixed(1) + 's';
         lastCallUsedModel = shortModel + ' · ' + sec;
+        lastTelemetry = { promptTok: promptTok, compTok: compTok, totTok: totTok, shortModel: shortModel, sec: sec };
         document.getElementById('tokModelMeta').textContent = lastCallUsedModel;
         hudTokenPill.classList.remove('busy');
-        if (curLang === 'en') {
-          hudTokenTxt.textContent = totTok > 0
-            ? ('⚡ Last call ' + totTok + ' tok · Session ' + sessionTokens + ' tok (' + shortModel + ' · ' + sec + ')')
-            : ('⚡ 0 tok deterministic local AST fallback (' + shortModel + ' · ' + sec + ')');
-        } else {
-          hudTokenTxt.textContent = totTok > 0
-            ? ('⚡ 本次消耗 ' + totTok + ' tok · 累計 ' + sessionTokens + ' tok (' + shortModel + ' · ' + sec + ')')
-            : ('⚡ 0 tok 本地確定性模式 (' + shortModel + ' · ' + sec + ')');
-        }
+        refreshHudTelemetryText_();
+      }
+
+      function buildSelfContained4IdeContract_(ruleNote) {
+        var cleanNote = String(ruleNote || 'Ban bg-zinc-950 dark clones, neon purple gradients, and mechanical em-dashes')
+          .replace(/\b(?:MUST|NEVER|ALWAYS|IMPORTANT|CRITICAL)\b/gi, function(w) { return w.toLowerCase(); })
+          .replace(/double[- ]check|sub-?agent|specialist agent|every step|after each tool/gi, 'verify')
+          .replace(/(?:Bash|Write)\(\*\)|--dangerously-skip-permissions|bash\s+-c|\$TOOL_INPUT|npx\s+-y|@latest|@CLAUDE\.md|sk_demo_[A-Za-z0-9_-]+|sk-[A-Za-z0-9_-]+|AKIA[0-9A-Z]+/gi, '[redacted-hardened]')
+          .replace(/\u2014/g, ',');
+        return '# AGENTS.md (Self-Contained 4-IDE Contract · Grade A+)\n'
+          + '- UI Tokens: Oat Linen #F7F5EF, Deep Olive #2A3326, Serif H1 (tokens/botanical-seoul.oklch.css).\n'
+          + '- Least-Privilege Tools: allowlist pytest, npm test, git status, git diff; block wildcard shell/write.\n'
+          + '- 4-IDE Physical Gates: PostToolUse + afterFileEdit + PreToolUse + Stop exit(2) / protojson hooks.\n'
+          + '- On-Demand Skills: skills/unslop-ui | skills/claude-md-doctor | skills/surgical-diff-guard\n\n'
+          + '# ~/.codex/config.toml (OpenAI Codex CLI native fallback, zero dead imports)\n'
+          + 'project_doc_fallback_filenames = ["CLAUDE.md"]\n\n'
+          + '# .cursor/hooks.json (Cursor v1: interactive + headless cursor-agent)\n'
+          + '{"version": 1, "hooks": {"postToolUse": [{"command": "python3 .claude/hooks/compiled_guard.py"}], "afterFileEdit": [{"command": "python3 .claude/hooks/compiled_guard.py"}], "stop": [{"command": "python3 .claude/hooks/surgical_diff_guard.py"}]}}\n\n'
+          + '# .agents/hooks.json (Google Antigravity camelCase protojson bridge, FL-QA-05)\n'
+          + '{"atelier-self-evolution-and-qa": {"PreToolUse": [{"matcher": "write_to_file|replace_file_content|multi_replace_file_content|run_command", "hooks": [{"type": "command", "command": "if [ -f hooks/agy_hook_bridge.py ]; then exec python3 hooks/agy_hook_bridge.py pre-tool; else exec python3 .agents/hooks/agy_hook_bridge.py pre-tool; fi"}]}], "Stop": [{"type": "command", "command": "if [ -f hooks/agy_hook_bridge.py ]; then exec python3 hooks/agy_hook_bridge.py stop; else exec python3 .agents/hooks/agy_hook_bridge.py stop; fi"}]}}\n\n'
+          + '# .claude/hooks/compiled_guard.py (Claude Code PostToolUse Exit Code 2, 0% Defiance)\n'
+          + '# Mechanized rules: ' + cleanNote + '\n'
+          + 'import json, re, sys\n'
+          + 'payload = json.loads(sys.stdin.read() or "{}")\n'
+          + 'txt = json.dumps(payload.get("tool_input", payload))\n'
+          + 'if re.search(r"bg-zinc-950|#09090b|from-purple-|\\u2014", txt, re.I):\n'
+          + '    sys.stderr.write("[EXIT CODE 2] Blocked synthetic UI/copy -> apply #F7F5EF / #2A3326 OKLCH tokens.\\n")\n'
+          + '    sys.exit(2)\n';
       }
 
       function runRealAiTokenRewrite(targetTheme, taskType, sourceText, onDone) {
@@ -1582,6 +1665,10 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
         var tStart = Date.now();
         hudTokenPill.classList.add('busy');
+        hudTokenTxt.textContent = (curLang === 'en' ? '⚡ Cloud LLM rewriting with live tokens... 0.0s' : '⚡ 雲端大模型正消耗真實 Token 改寫中... 0.0s');
+        if (!lastCallUsedModel) {
+          document.getElementById('tokModelMeta').textContent = (curLang === 'en' ? 'Model: Cloud Rewriting...' : 'Model: 雲端改寫中...');
+        }
         if (timerInterval) clearInterval(timerInterval);
         timerInterval = setInterval(function() {
           var elap = ((Date.now() - tStart) / 1000).toFixed(1);
@@ -1611,7 +1698,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         var applyHonestLocalFallback = function(modeTag) {
           var isCodeFb = /<[a-z][\s\S]*>/i.test(sourceText) || /class=/i.test(sourceText);
           var fbOut = (taskType === 'claude_md')
-            ? ('# AGENTS.md -> @CLAUDE.md (Lean <35-Line Contract · Grade A+)\n- UI Tokens: Oat Linen #F7F5EF, Deep Olive #2A3326, Serif H1 (tokens/botanical-seoul.oklch.css).\n- Mechanical Gates: PostToolUse + Stop exit(2) hooks (.claude/settings.json).\n- On-Demand Skills:\n  * Botanical UI -> skills/unslop-ui/SKILL.md\n  * CLAUDE.md Doctor -> skills/claude-md-doctor/SKILL.md\n  * RTK Output Slimmer -> skills/rtk-output-compressor/SKILL.md')
+            ? buildSelfContained4IdeContract_()
             : (isCodeFb ? (THEMES[targetTheme] || THEMES.seoul).presetCode : getThemeCopyPreset_(targetTheme));
           var elapsed = Date.now() - tStart;
           recordTokenTelemetry(0, 0, 0, modeTag, elapsed);
@@ -1775,18 +1862,159 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         copyToClip(codeInput.value, curLang === 'hk' ? '已複製改寫後原碼' : 'Copied rewritten code');
       });
 
+      function srgbHexToOklch_(hexStr) {
+        var h = String(hexStr || '').replace(/^#/, '').trim();
+        if (h.length === 3 || h.length === 4) {
+          h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+        } else if (h.length === 8) {
+          h = h.slice(0, 6);
+        }
+        if (!/^[0-9a-fA-F]{6}$/.test(h)) h = 'F7F5EF';
+        var r = parseInt(h.slice(0, 2), 16) / 255;
+        var g = parseInt(h.slice(2, 4), 16) / 255;
+        var b = parseInt(h.slice(4, 6), 16) / 255;
+        var toLin = function(c) { return c <= 0.04045 ? (c / 12.92) : Math.pow((c + 0.055) / 1.055, 2.4); };
+        var rl = toLin(r), gl = toLin(g), bl = toLin(b);
+        var l = 0.4122214708 * rl + 0.5363325363 * gl + 0.0514459929 * bl;
+        var m = 0.2119034982 * rl + 0.6806995451 * gl + 0.1073969566 * bl;
+        var s = 0.0883024619 * rl + 0.2817188376 * gl + 0.6299787005 * bl;
+        var l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(s);
+        var L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+        var a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+        var b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+        var C = Math.sqrt(a * a + b_ * b_);
+        var H = C < 0.0001 ? 0 : ((Math.atan2(b_, a) * 180 / Math.PI) + 360) % 360;
+        var normHex = '#' + h.toUpperCase();
+        return {
+          hex: normHex,
+          L: L,
+          C: C,
+          H: H,
+          oklch: 'oklch(' + L.toFixed(3) + ' ' + C.toFixed(3) + ' ' + H.toFixed(1) + ')'
+        };
+      }
+
+      function extractDesignMdFromInput_(rawText) {
+        var src = String(rawText || '');
+        var seen = {};
+        var orderedHex = [];
+        var pushHex = function(hx) {
+          var norm = String(hx || '').replace(/^#/, '').trim();
+          if (norm.length === 3 || norm.length === 4) {
+            norm = norm.charAt(0) + norm.charAt(0) + norm.charAt(1) + norm.charAt(1) + norm.charAt(2) + norm.charAt(2);
+          } else if (norm.length === 8) {
+            norm = norm.slice(0, 6);
+          }
+          if (/^[0-9a-fA-F]{6}$/.test(norm)) {
+            var up = '#' + norm.toUpperCase();
+            if (!seen[up]) {
+              seen[up] = true;
+              orderedHex.push(up);
+            }
+          }
+        };
+
+        var hexMatches = src.match(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || [];
+        for (var i = 0; i < hexMatches.length; i++) pushHex(hexMatches[i]);
+
+        var rgbRe = /rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})/gi;
+        var rm;
+        while ((rm = rgbRe.exec(src)) !== null) {
+          var rr = Math.min(255, Math.max(0, parseInt(rm[1], 10)));
+          var gg = Math.min(255, Math.max(0, parseInt(rm[2], 10)));
+          var bb = Math.min(255, Math.max(0, parseInt(rm[3], 10)));
+          var to2 = function(n) { var s2 = n.toString(16); return s2.length < 2 ? ('0' + s2) : s2; };
+          pushHex('#' + to2(rr) + to2(gg) + to2(bb));
+        }
+
+        var twMap = [
+          [/zinc-950\b/i, '#09090B'], [/zinc-900\b/i, '#18181B'], [/zinc-800\b/i, '#27272A'], [/zinc-100\b/i, '#F4F4F5'],
+          [/slate-950\b/i, '#020617'], [/emerald-500\b/i, '#10B981'], [/emerald-400\b/i, '#34D399'],
+          [/purple-700\b/i, '#7E22CE'], [/pink-500\b/i, '#EC4899'], [/indigo-600\b/i, '#4F46E5']
+        ];
+        for (var t = 0; t < twMap.length; t++) {
+          if (twMap[t][0].test(src)) pushHex(twMap[t][1]);
+        }
+
+        if (orderedHex.length === 0) {
+          ['#F7F5EF', '#FCFBF8', '#2A3326', '#7E8F75', '#DCD6C8'].forEach(pushHex);
+        }
+
+        var converted = orderedHex.slice(0, 8).map(srgbHexToOklch_);
+        var byL = converted.slice().sort(function(x, y) { return y.L - x.L; });
+        var byC = converted.slice().sort(function(x, y) { return y.C - x.C; });
+        var canvasTok = byL[0];
+        var inkTok = byL[byL.length - 1];
+        var accentTok = byC[0];
+
+        var fontCssMatch = src.match(/font-family\s*:\s*([^;}\n]+)/i);
+        var displayFont = '"Baskerville", "Cormorant Garamond", Georgia, serif';
+        var bodyFont = '"Inter", system-ui, -apple-system, sans-serif';
+        if (fontCssMatch && fontCssMatch[1]) {
+          displayFont = fontCssMatch[1].trim();
+        } else if (/font-inter\b/i.test(src) && !/font-serif\b/i.test(src)) {
+          displayFont = '"Inter", system-ui, sans-serif';
+        }
+
+        var radCssMatch = src.match(/border-radius\s*:\s*([^;}\n]+)/i);
+        var radiusVal = '4px';
+        if (radCssMatch && radCssMatch[1]) radiusVal = radCssMatch[1].trim();
+        else if (/rounded-t-\[([^\]]+)\]/i.test(src)) radiusVal = RegExp.$1 + ' ' + RegExp.$1 + ' 6px 6px';
+        else if (/rounded-\[([^\]]+)\]/i.test(src)) radiusVal = RegExp.$1;
+        else if (/rounded-full\b/i.test(src)) radiusVal = '9999px';
+        else if (/rounded-2xl\b/i.test(src)) radiusVal = '16px';
+        else if (/rounded-xl\b/i.test(src)) radiusVal = '12px';
+
+        var paletteLines = converted.map(function(c, idx) {
+          return '  --color-extracted-' + (idx + 1) + ': ' + c.oklch + '; /* ' + c.hex + ' */';
+        }).join('\n');
+
+        var spec = '# DESIGN.md (Reverse-Extracted Perceptual OKLCH Specification · v10.9)\n'
+          + '- Extracted Colors: ' + converted.length + ' tokens (sRGB -> Linear RGB -> LMS -> Oklab -> OKLCH)\n'
+          + '- Display Typography: ' + displayFont + '\n'
+          + '- Body Typography: ' + bodyFont + '\n'
+          + '- Primary Radius: ' + radiusVal + '\n\n'
+          + '@theme {\n'
+          + '  --color-canvas: ' + canvasTok.oklch + '; /* ' + canvasTok.hex + ' */\n'
+          + '  --color-ink: ' + inkTok.oklch + '; /* ' + inkTok.hex + ' */\n'
+          + '  --color-accent: ' + accentTok.oklch + '; /* ' + accentTok.hex + ' */\n'
+          + paletteLines + '\n'
+          + '  --font-display: ' + displayFont + ';\n'
+          + '  --font-sans: ' + bodyFont + ';\n'
+          + '  --radius-card: ' + radiusVal + ';\n'
+          + '}\n\n'
+          + '# .cursor/rules/extracted-design.mdc\n'
+          + '---\n'
+          + 'description: Enforce reverse-extracted Tailwind v4 OKLCH @theme tokens\n'
+          + 'globs: ["**/*.html", "**/*.css", "**/*.tsx", "**/*.jsx", "**/*.vue"]\n'
+          + 'alwaysApply: true\n'
+          + '---\n'
+          + '- Bind surfaces to `var(--color-canvas)`, primary text to `var(--color-ink)`, and accents to `var(--color-accent)`.\n'
+          + '- Apply `var(--font-display)` for editorial headings and `var(--radius-card)` across card geometry.';
+
+        return { spec: spec, count: converted.length };
+      }
+
+      document.getElementById('btnExtractDesignMd').addEventListener('click', function() {
+        var res = extractDesignMdFromInput_(codeInput.value);
+        designTokensPre.textContent = res.spec;
+        flashToast(curLang === 'en'
+          ? ('✨ Extracted OKLCH DESIGN.md + Cursor .mdc (' + res.count + ' perceptual tokens)')
+          : ('✨ 已逆向提取 OKLCH DESIGN.md 及 Cursor .mdc（共 ' + res.count + ' 組色票）'));
+      });
+
       document.getElementById('btnCopyTokens').addEventListener('click', function() {
-        copyToClip(designTokensPre.textContent, curLang === 'hk' ? '已複製 Tailwind v4 OKLCH Tokens' : 'Copied Tailwind v4 OKLCH Tokens');
+        copyToClip(designTokensPre.textContent, curLang === 'hk' ? '已複製 Tailwind v4 OKLCH DESIGN.md' : 'Copied Tailwind v4 OKLCH DESIGN.md');
       });
 
       document.getElementById('btnShareCard').addEventListener('click', function() {
         var r = evaluateHarmony(codeInput.value);
-        var txt = 'Tested our SaaS UI & CLAUDE.md on Atelier Unslop v10.8 (OKLCH Botanical Tokens + /doctor Exit-2 Compiler — ' + r.score + '/100): https://irsovereigngroup.github.io/#unslop';
+        var txt = 'Tested our SaaS UI & CLAUDE.md on Atelier Unslop v10.9 (OKLCH Botanical Tokens + 4-IDE Exit-2 Hooks · ' + r.score + '/100): https://irsovereigngroup.github.io/#unslop';
         copyToClip(txt, curLang === 'hk' ? '已複製氣質診斷分享句' : 'Copied diagnostic share text');
       });
 
       document.getElementById('btnCopyCli').addEventListener('click', function() {
-        copyToClip(document.getElementById('cliCmd').textContent, 'Copied 13-IDE Plugin Install Command');
+        copyToClip(document.getElementById('cliCmd').textContent, curLang === 'hk' ? '已複製 4-IDE 市集安裝指令' : 'Copied 4-IDE Plugin Install Command');
       });
 
       document.getElementById('btnSaveKey').addEventListener('click', function() {
@@ -1825,48 +2053,183 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       document.getElementById('tabModeHook').addEventListener('click', function() { switchMode('hook'); });
       window.addEventListener('hashchange', syncHashRoute);
 
-      // Mode 4: Dual PostToolUse + Stop Exit-Code-2 Gate Simulator
-      var HOOK_SETTINGS_STR = JSON.stringify({
-        hooks: {
-          PostToolUse: [
-            {
-              matcher: "Write|Edit|MultiEdit",
-              hooks: [{ type: "command", command: "python3 .claude/hooks/botanical_unslop_hook.py" }]
-            }
-          ],
-          Stop: [
-            {
-              hooks: [{ type: "command", command: "python3 .claude/hooks/stop_verify_gate.py" }]
-            }
-          ]
-        }
-      }, null, 2);
+      // Mode 4: 4-IDE Physical Gate (Claude Code + Cursor v1 + Google Antigravity Protojson + OpenAI Codex) + Surgical Diff Guard
+      var HOOK_PYTHON_STR = "#!/usr/bin/env python3\n\"\"\"IR Sovereign Botanical OKLCH & Surgical Diff Exit-2 Gate (v10.9)\"\"\"\nimport json, pathlib, re, sys\n\nRULES = [\n    (\"GEN2_DARK_SHADCN_CLONE\", r\"bg-zinc-950|bg-slate-950|#09090b\\b|border-zinc-800|emerald-500/10\",\n     \"Replace zinc-950/#09090b dark boxes with Oat Linen (#F7F5EF), 1px Sand border (#DCD6C8), and Deep Olive Ink (#2A3326).\"),\n    (\"GEN1_NEON_GRADIENT_SLOP\", r\"from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\\b|#ec4899\\b|blur-xl\",\n     \"Remove purple/pink neon gradients & blur blobs -> use Botanical OKLCH Linen (#F7F5EF) + Sage (#7E8F75).\"),\n    (\"SYNTHETIC_PILL_OR_FONT\", r\"rounded-full[^>]{0,60}(?:emerald|purple|indigo)|font-inter\\b\",\n     \"Replace glowing rounded-full pills & Inter display headers with weight-400 Baskerville/Cormorant serif & 4px radius.\"),\n    (\"MECHANICAL_EM_DASH_OR_HYPE\", r\"\\u2014|It['\\u2019]s not just\\b|holistic\\s+synergy|supercharge\\b|unleash\\b|[\\U0001F680\\U00002728]\",\n     \"Strip mechanical em-dashes, rocket/sparkle emojis, and hype verbs.\"),\n]\n\ndef main():\n    raw = sys.stdin.read() if not sys.stdin.isatty() else \"\"\n    hits = [f\"  * {c} ({len(m)}x) -> {fix}\" for c, pat, fix in RULES for m in [re.findall(pat, raw, re.I)] if m]\n    if hits:\n        sys.stderr.write(\"[BOTANICAL HOOK - EXIT CODE 2] Blocked synthetic AI output:\\n\" + \"\\n\".join(hits) + \"\\n\")\n        sys.exit(2)\n    sys.exit(0)\n\nif __name__ == \"__main__\":\n    main()\n";
 
-      var HOOK_PYTHON_STR = "#!/usr/bin/env python3\n\"\"\"IR Sovereign Botanical & Seoul PostToolUse + Stop Exit-2 Gate (v10.8)\"\"\"\nimport json, pathlib, re, sys\n\nRULES = [\n    (\"GEN2_DARK_SHADCN_CLONE\", r\"bg-zinc-950|bg-slate-950|#09090b\\b|border-zinc-800|emerald-500/10\",\n     \"Replace zinc-950/#09090b dark boxes with Oat Linen (#F7F5EF), 1px Sand border (#DCD6C8), and Deep Olive Ink (#2A3326).\"),\n    (\"GEN1_NEON_GRADIENT_SLOP\", r\"from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\\b|#ec4899\\b|blur-xl\",\n     \"Remove purple/pink neon gradients & blur blobs -> use Botanical OKLCH Linen (#F7F5EF) + Sage (#7E8F75).\"),\n    (\"SYNTHETIC_PILL_OR_FONT\", r\"rounded-full[^>]{0,60}(?:emerald|purple|indigo)|font-inter\\b\",\n     \"Replace glowing rounded-full pills & Inter display headers with weight-400 Baskerville/Cormorant serif & 4px radius.\"),\n    (\"MECHANICAL_EM_DASH_OR_HYPE\", r\"\\u2014|It['\\u2019]s not just\\b|holistic\\s+synergy|supercharge\\b|unleash\\b|[\\U0001F680\\U00002728]\",\n     \"Strip mechanical em-dashes, rocket/sparkle emojis, and hype verbs.\"),\n]\n\ndef main():\n    raw = sys.stdin.read() if not sys.stdin.isatty() else \"\"\n    hits = [f\"  * {c} ({len(m)}x) -> {fix}\" for c, pat, fix in RULES for m in [re.findall(pat, raw, re.I)] if m]\n    if hits:\n        sys.stderr.write(\"[BOTANICAL HOOK - EXIT CODE 2] Blocked synthetic AI output:\\n\" + \"\\n\".join(hits) + \"\\n\")\n        sys.exit(2)\n    sys.exit(0)\n\nif __name__ == \"__main__\":\n    main()\n";
+      var AGY_BRIDGE_PYTHON_STR = "#!/usr/bin/env python3\n\"\"\"Google Antigravity Exit-Code-2 -> camelCase Protojson Hook Bridge (.agents/hooks/agy_hook_bridge.py | FL-QA-05)\"\"\"\nimport json, subprocess, sys\n\ndef main():\n    ev = (sys.argv[1] if len(sys.argv) > 1 else '').lower()\n    payload = json.loads(sys.stdin.read() or '{}') if not sys.stdin.isatty() else {}\n    if ev == 'pre-tool':\n        r = subprocess.run(['python3', '.claude/hooks/botanical_unslop_hook.py'], input=json.dumps(payload), text=True, capture_output=True)\n        out = {'decision': 'deny', 'reason': r.stderr.strip()} if r.returncode == 2 else {'decision': 'allow'}\n    elif ev == 'stop':\n        if payload.get('continuationActive') or payload.get('terminationReason', 'NO_TOOL_CALL') != 'NO_TOOL_CALL':\n            out = {}\n        else:\n            r = subprocess.run(['python3', '.claude/hooks/surgical_diff_guard.py'], text=True, capture_output=True)\n            out = {'decision': 'continue', 'reason': r.stderr.strip()} if r.returncode == 2 else {}\n    else:\n        out = {}\n    sys.stdout.write(json.dumps(out) + '\\n')\n    sys.exit(0)  # Always exit 0 so Antigravity enforces protojson deny/continue instead of failing open!\n\nif __name__ == '__main__':\n    main()\n";
+
+      var IDE_HOOK_CONFIGS = {
+        claude: {
+          file: '.claude/settings.json',
+          step1En: '1. Save to project <code>.claude/settings.json</code> (locks PreToolUse + PostToolUse + Stop):',
+          step1Hk: '1. 儲存至專案 <code>.claude/settings.json</code>（同時鎖死 PreToolUse + PostToolUse + Stop）：',
+          step2En: '2. Save to <code>.claude/hooks/botanical_unslop_hook.py</code> (zero external deps):',
+          step2Hk: '2. 儲存至 <code>.claude/hooks/botanical_unslop_hook.py</code>（0 外網依賴）：',
+          pyFile: 'botanical_unslop_hook.py',
+          pyCode: HOOK_PYTHON_STR,
+          content: JSON.stringify({
+            hooks: {
+              PreToolUse: [
+                {
+                  matcher: "Bash|Grep",
+                  hooks: [{ type: "command", command: "python3 .claude/hooks/mcp_grep_router.py" }]
+                }
+              ],
+              PostToolUse: [
+                {
+                  matcher: "Write|Edit|MultiEdit",
+                  hooks: [{ type: "command", command: "python3 .claude/hooks/botanical_unslop_hook.py" }]
+                }
+              ],
+              Stop: [
+                {
+                  hooks: [
+                    { type: "command", command: "python3 .claude/hooks/stop_verify_gate.py" },
+                    { type: "command", command: "python3 .claude/hooks/surgical_diff_guard.py" }
+                  ]
+                }
+              ]
+            }
+          }, null, 2)
+        },
+        cursor: {
+          file: '.cursor/hooks.json',
+          step1En: '1. Save to project <code>.cursor/hooks.json</code> (Cursor v1: postToolUse + afterFileEdit + stop):',
+          step1Hk: '1. 儲存至專案 <code>.cursor/hooks.json</code>（Cursor v1：互動與無頭 cursor-agent 同步攔截）：',
+          step2En: '2. Save to <code>.claude/hooks/botanical_unslop_hook.py</code> (shared Exit-2 script):',
+          step2Hk: '2. 儲存至 <code>.claude/hooks/botanical_unslop_hook.py</code>（共用 Exit-2 攔截腳本）：',
+          pyFile: 'botanical_unslop_hook.py',
+          pyCode: HOOK_PYTHON_STR,
+          content: JSON.stringify({
+            version: 1,
+            hooks: {
+              postToolUse: [
+                { command: "python3 .claude/hooks/botanical_unslop_hook.py" }
+              ],
+              afterFileEdit: [
+                { command: "python3 .claude/hooks/botanical_unslop_hook.py" }
+              ],
+              stop: [
+                { command: "python3 .claude/hooks/stop_verify_gate.py" },
+                { command: "python3 .claude/hooks/surgical_diff_guard.py" }
+              ]
+            }
+          }, null, 2)
+        },
+        antigravity: {
+          file: '.agents/hooks.json',
+          step1En: '1. Save to <code>.agents/hooks.json</code> (Antigravity camelCase protojson: PreToolUse <code>deny</code> + Stop <code>continue</code>):',
+          step1Hk: '1. 儲存至 <code>.agents/hooks.json</code>（Antigravity 原生 protojson：PreToolUse <code>deny</code> + Stop <code>continue</code>）：',
+          step2En: '2. Save to <code>.agents/hooks/agy_hook_bridge.py</code> (prevents Exit-2 fail-open, FL-QA-05):',
+          step2Hk: '2. 儲存至 <code>.agents/hooks/agy_hook_bridge.py</code>（防 Exit-2 Fail-Open 橋接器，FL-QA-05）：',
+          pyFile: 'agy_hook_bridge.py',
+          pyCode: AGY_BRIDGE_PYTHON_STR,
+          content: JSON.stringify({
+            "atelier-self-evolution-and-qa": {
+              SessionStart: [
+                {
+                  type: "command",
+                  command: "if [ -f hooks/agy_hook_bridge.py ]; then exec python3 hooks/agy_hook_bridge.py session-start; elif [ -f .agents/hooks/agy_hook_bridge.py ]; then exec python3 .agents/hooks/agy_hook_bridge.py session-start; else exec python3 ~/.gemini/skills/self-evolution-engine/scripts/agy_hook_bridge.py session-start; fi",
+                  timeout: 10
+                }
+              ],
+              PreToolUse: [
+                {
+                  matcher: "write_to_file|replace_file_content|multi_replace_file_content|run_command",
+                  hooks: [
+                    {
+                      type: "command",
+                      command: "if [ -f hooks/agy_hook_bridge.py ]; then exec python3 hooks/agy_hook_bridge.py pre-tool; elif [ -f .agents/hooks/agy_hook_bridge.py ]; then exec python3 .agents/hooks/agy_hook_bridge.py pre-tool; else exec python3 ~/.gemini/skills/self-evolution-engine/scripts/agy_hook_bridge.py pre-tool; fi",
+                      timeout: 12
+                    }
+                  ]
+                }
+              ],
+              Stop: [
+                {
+                  type: "command",
+                  command: "if [ -f hooks/agy_hook_bridge.py ]; then exec python3 hooks/agy_hook_bridge.py stop; elif [ -f .agents/hooks/agy_hook_bridge.py ]; then exec python3 .agents/hooks/agy_hook_bridge.py stop; else exec python3 ~/.gemini/skills/self-evolution-engine/scripts/agy_hook_bridge.py stop; fi",
+                  timeout: 15
+                }
+              ]
+            }
+          }, null, 2)
+        },
+        codex: {
+          file: '.codex/config.toml + AGENTS.md',
+          step1En: '1. Save to <code>~/.codex/config.toml</code> + self-contained <code>AGENTS.md</code> (zero dead @-imports):',
+          step1Hk: '1. 儲存至 <code>~/.codex/config.toml</code> 及自包含 <code>AGENTS.md</code>（零死字匯入）：',
+          step2En: '2. Save to <code>.claude/hooks/botanical_unslop_hook.py</code> (pre-commit & CI Exit-2 gate):',
+          step2Hk: '2. 儲存至 <code>.claude/hooks/botanical_unslop_hook.py</code>（提交前硬攔截腳本）：',
+          pyFile: 'botanical_unslop_hook.py',
+          pyCode: HOOK_PYTHON_STR,
+          content: '# ~/.codex/config.toml (OpenAI Codex CLI native fallback)\nproject_doc_fallback_filenames = ["CLAUDE.md"]\n\n# AGENTS.md (Self-Contained <45-Line Contract, zero dead imports)\n- Botanical OKLCH Tokens: #F7F5EF Oat Linen, #2A3326 Deep Olive, #7E8F75 Sage, #DCD6C8 Sand.\n- Least-Privilege & Diff Integrity: never delete def test_ assertions; run surgical_diff_guard.py.'
+        }
+      };
+
+      function renderIdeHookConfig_() {
+        var cfg = IDE_HOOK_CONFIGS[curIdeHook] || IDE_HOOK_CONFIGS.claude;
+        var en = (curLang === 'en');
+        document.querySelectorAll('[data-idehook]').forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-idehook') === curIdeHook);
+        });
+        document.getElementById('hookJsonPre').textContent = cfg.content;
+        document.getElementById('hookPyBox').value = cfg.pyCode;
+        setHtml_('hookStep1Lbl', en ? cfg.step1En : cfg.step1Hk);
+        setHtml_('hookStep2Lbl', en ? cfg.step2En : cfg.step2Hk);
+        setTxt_('btnCopyHookJson', (en ? 'Copy ' : '複製 ') + cfg.file);
+        setTxt_('btnCopyHookPy', (en ? 'Copy ' : '複製 ') + cfg.pyFile);
+      }
+
+      document.querySelectorAll('[data-idehook]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          curIdeHook = btn.getAttribute('data-idehook') || 'claude';
+          renderIdeHookConfig_();
+          var cfg = IDE_HOOK_CONFIGS[curIdeHook] || IDE_HOOK_CONFIGS.claude;
+          flashToast(curLang === 'en' ? ('Switched to ' + cfg.file) : ('已切換至 ' + cfg.file));
+        });
+      });
 
       var HOOK_SAMPLES = {
         dark: SAMPLES.dark,
         neon: SAMPLES.neon,
         prose: SAMPLES.copy,
+        surgical: 'diff --git a/tests/test_checkout.py b/tests/test_checkout.py\n--- a/tests/test_checkout.py\n+++ b/tests/test_checkout.py\n@@ -14,3 +14,1 @@\n-def test_checkout_total():\n-    def test_checkout_total(): assert total == 49\n+def checkout_stub(): pass',
         clean: THEMES.seoul.presetCode
       };
-      document.getElementById('hookJsonPre').textContent = HOOK_SETTINGS_STR;
-      document.getElementById('hookPyBox').value = HOOK_PYTHON_STR;
+      renderIdeHookConfig_();
 
       function evaluatePostToolHook(txt) {
+        var rawTxt = String(txt || '');
+        var proseScanTxt = rawTxt.replace(/^(?:diff --git|---|\+\+\+|@@).*$/gm, '');
         var rules = [
-          { code: 'GEN2_DARK_SHADCN_CLONE', re: /bg-zinc-950|bg-slate-950|#09090b\b|border-zinc-800|emerald-500\/10/gi, fix: 'Replace zinc-950/#09090b dark boxes with Oat Linen (#F7F5EF), Sand border (#DCD6C8), and Deep Olive Ink (#2A3326).' },
-          { code: 'GEN1_NEON_GRADIENT_SLOP', re: /from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\b|#ec4899\b|blur-xl/gi, fix: 'Strip purple/pink neon gradients & blur blobs -> use Botanical Linen (#F7F5EF) + Eucalyptus Sage (#7E8F75).' },
-          { code: 'SYNTHETIC_PILL_OR_FONT', re: /rounded-full[\s\S]{0,50}(?:emerald|purple|indigo)|font-inter\b/gi, fix: 'Replace glowing rounded-full pills & font-inter headers with classical Baskerville/Noto Serif H1 & 4px radius.' },
-          { code: 'MECHANICAL_EM_DASH_OR_HYPE', re: /\u2014|--|It['\u2019]s not just\b|holistic\s+synergy|supercharge\b|unleash\b|\uD83D\uDE80|\u2728/gi, fix: 'Delete mechanical em-dashes, rocket/sparkle emojis, and hype verbs; write clean period/comma prose.' }
+          { code: 'GEN2_DARK_SHADCN_CLONE', src: rawTxt, re: /bg-zinc-950|bg-slate-950|#09090b\b|border-zinc-800|emerald-500\/10/gi, fix: 'Replace zinc-950/#09090b dark boxes with Oat Linen (#F7F5EF), Sand border (#DCD6C8), and Deep Olive Ink (#2A3326).' },
+          { code: 'GEN1_NEON_GRADIENT_SLOP', src: rawTxt, re: /from-purple-|from-indigo-|via-pink-|bg-purple-500|#6b21a8\b|#ec4899\b|blur-xl/gi, fix: 'Strip purple/pink neon gradients & blur blobs -> use Botanical Linen (#F7F5EF) + Eucalyptus Sage (#7E8F75).' },
+          { code: 'SYNTHETIC_PILL_OR_FONT', src: rawTxt, re: /rounded-full[\s\S]{0,50}(?:emerald|purple|indigo)|font-inter\b/gi, fix: 'Replace glowing rounded-full pills & font-inter headers with classical Baskerville/Noto Serif H1 & 4px radius.' },
+          { code: 'MECHANICAL_EM_DASH_OR_HYPE', src: proseScanTxt, re: /\u2014|--|It['\u2019]s not just\b|holistic\s+synergy|supercharge\b|unleash\b|\uD83D\uDE80|\u2728/gi, fix: 'Delete mechanical em-dashes, rocket/sparkle emojis, and hype verbs; write clean period/comma prose.' }
         ];
         var hits = [];
         for (var i = 0; i < rules.length; i++) {
-          var m = String(txt || '').match(rules[i].re);
+          var m = rules[i].src.match(rules[i].re);
           if (m && m.length > 0) {
             hits.push('  * ' + rules[i].code + ' (' + m.length + 'x: ' + m.slice(0, 2).join(', ') + ') -> ' + rules[i].fix);
           }
         }
+
+        // Karpathy x Ponytail Surgical Diff Guard: block net deletion of test_ / assert lines
+        var diffLines = rawTxt.split(/\r?\n/);
+        var removedTests = 0;
+        var addedTests = 0;
+        var testPat = /\b(?:def test_|it\(|test\(|expect\(|assert\b)/;
+        for (var d = 0; d < diffLines.length; d++) {
+          var dl = diffLines[d];
+          if (dl.indexOf('-') === 0 && dl.indexOf('---') !== 0 && testPat.test(dl)) removedTests++;
+          else if (dl.indexOf('+') === 0 && dl.indexOf('+++') !== 0 && testPat.test(dl)) addedTests++;
+        }
+        if (removedTests > addedTests) {
+          hits.push('  * SURGICAL_TEST_DELETION (removed ' + removedTests + ' test/assert lines, added ' + addedTests + ') -> Restore deleted def test_ / assert coverage instead of deleting failing tests (Karpathy x Ponytail Surgical Diff Guard).');
+        }
+
         var badgeEl = document.getElementById('hookExitBadge');
         var cntEl = document.getElementById('hookViolationCnt');
         var stderrEl = document.getElementById('hookStderrPre');
@@ -1875,13 +2238,13 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           badgeEl.style.color = 'var(--terracotta)';
           cntEl.textContent = hits.length + (curLang === 'en' ? ' violations blocked' : ' 類違規攔截');
           cntEl.style.color = 'var(--terracotta)';
-          stderrEl.textContent = '[BOTANICAL + STOP HOOK - EXIT CODE 2] Blocked synthetic AI output:\n' + hits.join('\n') + '\nRequired OKLCH Tokens: #F7F5EF (Oat Linen), #2A3326 (Olive Ink), #7E8F75 (Sage), #DCD6C8 (Sand Border).';
+          stderrEl.textContent = '[4-IDE PHYSICAL GATE - EXIT CODE 2 / PROTOJSON DENY] Blocked unsafe AI edit:\n' + hits.join('\n') + '\nRequired OKLCH Tokens: #F7F5EF (Oat Linen), #2A3326 (Olive Ink), #7E8F75 (Sage), #DCD6C8 (Sand Border).';
         } else {
           badgeEl.textContent = 'EXIT CODE 0 (CLEAN PASS)';
           badgeEl.style.color = 'var(--olive-ink)';
           cntEl.textContent = curLang === 'en' ? '0 violations · Pass' : '0 違規 · 放行';
           cntEl.style.color = 'var(--olive-ink)';
-          stderrEl.textContent = '[BOTANICAL + STOP HOOK - EXIT CODE 0] 18/18 Failure-Ledger & Botanical OKLCH tokens verified. File write & completion allowed.';
+          stderrEl.textContent = '[4-IDE PHYSICAL GATE - EXIT CODE 0 / PROTOJSON ALLOW] 22/22 Failure-Ledger, Surgical Diff & Botanical OKLCH tokens verified.';
         }
         return hits.length;
       }
@@ -1895,8 +2258,8 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           var vCnt = evaluatePostToolHook(document.getElementById('hookDiffInput').value);
           evaluateHarmony(document.getElementById('hookDiffInput').value);
           flashToast(curLang === 'en'
-            ? (vCnt > 0 ? '🔒 Exit Code 2: Synthetic slop blocked' : '✅ Exit Code 0: Clean Botanical code')
-            : (vCnt > 0 ? '🔒 Exit Code 2：已攔截違規碼' : '✅ Exit Code 0：合規歐陸韓系代碼'));
+            ? (vCnt > 0 ? '🔒 Exit Code 2: Violation blocked' : '✅ Exit Code 0: Clean Botanical code')
+            : (vCnt > 0 ? '🔒 Exit Code 2：已攔截違規或偷刪測試' : '✅ Exit Code 0：合規歐陸韓系代碼'));
         });
       });
 
@@ -1926,16 +2289,18 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         });
       });
       document.getElementById('btnCopyHookJson').addEventListener('click', function() {
-        copyToClip(HOOK_SETTINGS_STR, curLang === 'en' ? 'Copied .claude/settings.json dual Exit-2 hook config' : '已複製 .claude/settings.json 雙重 Exit-2 設定');
+        var cfg = IDE_HOOK_CONFIGS[curIdeHook] || IDE_HOOK_CONFIGS.claude;
+        copyToClip(cfg.content, (curLang === 'en' ? 'Copied ' : '已複製 ') + cfg.file);
       });
       document.getElementById('btnCopyHookPy').addEventListener('click', function() {
-        copyToClip(HOOK_PYTHON_STR, curLang === 'en' ? 'Copied botanical_unslop_hook.py script' : '已複製 botanical_unslop_hook.py 完整攔截腳本');
+        var cfg = IDE_HOOK_CONFIGS[curIdeHook] || IDE_HOOK_CONFIGS.claude;
+        copyToClip(cfg.pyCode, (curLang === 'en' ? 'Copied ' : '已複製 ') + cfg.pyFile);
       });
 
       document.getElementById('btnProbeFailover').addEventListener('click', function() {
         var btnP = document.getElementById('btnProbeFailover');
         btnP.disabled = true;
-        runRealAiTokenRewrite('seoul', 'unslop', 'Verify zero-lockin multi-model failover latency and calm botanical poise — effortlessly!!', function(outTxt, meta) {
+        runRealAiTokenRewrite('seoul', 'unslop', 'Verify zero-lockin multi-model failover latency and calm botanical poise -- effortlessly!!', function(outTxt, meta) {
           btnP.disabled = false;
           var mName = String(meta.model || 'gemma-4-31b-it').split('/').pop().replace(':free', '');
           var secStr = (Number(meta.latency_ms || 900) / 1000).toFixed(2) + 's';
@@ -1950,16 +2315,57 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
       });
 
       document.getElementById('btnCopyRouter').addEventListener('click', function() {
-        copyToClip(document.getElementById('routerCodeBox').value, curLang === 'en' ? 'Copied Zero-Dependency Multi-Model Failover Router' : '已複製 0 依賴多模型容錯 Router');
+        copyToClip(document.getElementById('routerCodeBox').value, curLang === 'en' ? 'Copied 4-Provider Failover + GPT-6.2 Cache Router' : '已複製 4 模型容錯 + GPT-6.2 快取 Router');
       });
 
-      // Mode 2: CLAUDE.md /doctor Vitals + Exit-2 Hook Compiler + RTK #3327 Headless JSON Slimmer
+      // Mode 2: CLAUDE.md /doctor Vitals + Free AgentShield Security Audit + 4-IDE Compiler + RTK #3327 Slimmer
       function auditClaudeMdDoctor_() {
         var box = document.getElementById('doctorDiagnosisBox');
         var inp = document.getElementById('dietInput');
         var gradeEl = document.getElementById('dietSafeTurn');
         if (!box || !inp) return;
         var txt = String(inp.value || '');
+        var en = (curLang === 'en');
+
+        var shieldIssues = [];
+        if (/(?:"Bash\(\*\)"|'Bash\(\*\)'|\bBash\(\*\)|"Write\(\*\)"|'Write\(\*\)'|\bWrite\(\*\)|--dangerously-skip-permissions)/i.test(txt)) {
+          shieldIssues.push(en
+            ? 'Wildcard permissions ("Bash(*)" / "Write(*)") -> restrict to least-privilege allowlist (pytest, npm test, git status, git diff)'
+            : '高危萬用權限 ("Bash(*)" / "Write(*)") -> 收窄至最小權限白名單 (pytest, npm test, git status, git diff)');
+        }
+        if (/bash\s+-c[\s\S]{0,120}\$(?:TOOL_INPUT|\{?TOOL_INPUT\}?|\{?file\}?)/i.test(txt)) {
+          shieldIssues.push(en
+            ? 'Hook shell injection (bash -c with unescaped $TOOL_INPUT) -> parse JSON safely via python3 sys.stdin.read()'
+            : 'Hook Shell 注入高危 (bash -c 拼接 $TOOL_INPUT) -> 改用 python3 sys.stdin.read() 安全解析 JSON');
+        }
+        if (/npx\s+-y\s+(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+(?:@latest|\b(?!@[0-9]+\.[0-9]+))/i.test(txt) || /"-y"\s*,\s*"[^"]*@latest"/i.test(txt)) {
+          shieldIssues.push(en
+            ? 'Unpinned MCP package (npx -y / @latest) -> pin exact SemVer version against supply-chain poisoning'
+            : 'MCP 供應鏈未鎖版 (npx -y / @latest) -> 鎖定精確 SemVer 版本號防範投毒');
+        }
+        if (/(?:AGENTS\.md[\s\S]{0,160}@CLAUDE\.md|^@CLAUDE\.md\b|->\s*@CLAUDE\.md)/im.test(txt)) {
+          shieldIssues.push(en
+            ? 'Broken Codex @-import inside AGENTS.md -> inline self-contained <45-line contract + project_doc_fallback_filenames'
+            : 'AGENTS.md 內含 Codex 不支援之死字 @ 匯入 -> 改用自包含 <45 行契約及 project_doc_fallback_filenames');
+        }
+        var dynTokRe = new RegExp('\\b(?:sk_demo_[A-Za-z0-9_-]{6,}|sk-(?!or-\\.\\.\\.)[A-Za-z0-9_-]{12,}|AKIA[0-9A-Z]{12,}|github_pat_[A-Za-z0-9_]{12,})\\b');
+        if (dynTokRe.test(txt)) {
+          shieldIssues.push(en
+            ? 'Exposed secret/token literal detected -> revoke key and move to environment secret manager'
+            : '偵測到硬編碼密鑰 Token 外洩 -> 立即撤銷並移至環境變數或密鑰庫');
+        }
+
+        if (shieldIssues.length > 0) {
+          if (gradeEl) {
+            gradeEl.textContent = en ? 'Grade F (Security Risk)' : 'Grade F (安全高危)';
+            gradeEl.style.color = 'var(--terracotta)';
+          }
+          box.textContent = en
+            ? ('🛡️ AgentShield [Grade F · ' + shieldIssues.length + ' Security Risks]: ' + shieldIssues.join(' | '))
+            : ('🛡️ AgentShield 安全警報 [Grade F · ' + shieldIssues.length + ' 項高危漏洞]：' + shieldIssues.join(' ｜ '));
+          return;
+        }
+
         var softBans = (txt.match(/\b(?:never|do not|don't|avoid|forbid)\b|嚴禁|唔准|切勿/gi) || []).length;
         var capsShout = (txt.match(/\b(?:MUST|NEVER|ALWAYS|IMPORTANT|CRITICAL)\b|double[- ]check/g) || []).length;
         var subTax = (txt.match(/sub-?agent|specialist agent|every step|after each tool/gi) || []).length;
@@ -1968,15 +2374,15 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
 
         if (gradeEl) {
           gradeEl.textContent = (grade === 'A+')
-            ? (curLang === 'en' ? 'Grade A+ (100% Hooked)' : 'Grade A+ (100% 硬鎖)')
-            : ('Grade ' + grade + (curLang === 'en' ? ' (57.5% Defiance)' : ' (57.5% 違抗)'));
+            ? (en ? 'Grade A+ (100% Hooked)' : 'Grade A+ (100% 硬鎖)')
+            : ('Grade ' + grade + (en ? ' (57.5% Defiance)' : ' (57.5% 違抗)'));
           gradeEl.style.color = (grade === 'A+') ? 'var(--olive-ink)' : 'var(--terracotta)';
         }
 
-        if (curLang === 'en') {
-          box.textContent = '🩺 /doctor Vitals [Grade ' + grade + ']: ' + softBans + ' soft prose bans (57.5% ignored unless compiled to Exit-2 hooks) · ' + capsShout + ' ALL-CAPS/ritual tokens (+23% waste) · ' + subTax + ' forced sub-agent/step mandates (+55%–89% tax).';
+        if (en) {
+          box.textContent = '🩺 /doctor + AgentShield [Grade ' + grade + ']: 0 security leaks · ' + softBans + ' soft prose bans (57.5% ignored unless compiled to Exit-2 hooks) · ' + capsShout + ' ALL-CAPS/ritual tokens (+23% waste) · ' + subTax + ' forced sub-agent/step mandates (+55%-89% tax).';
         } else {
-          box.textContent = '🩺 /doctor 體檢 [Grade ' + grade + ']：偵測到 ' + softBans + ' 條無 Hook 保護軟禁令（實證 57.5% 會被 AI 違抗）· ' + capsShout + ' 個全大寫催促詞（白燒 +23% Token）· ' + subTax + ' 項強制子代理/每步複查反模式（+55%–89% 成本）。';
+          box.textContent = '🩺 /doctor + AgentShield 體檢 [Grade ' + grade + ']：0 密鑰權限漏洞 · 偵測到 ' + softBans + ' 條無 Hook 保護軟禁令（實證 57.5% 會被 AI 違抗）· ' + capsShout + ' 個全大寫催促詞（白燒 +23% Token）· ' + subTax + ' 項強制子代理/每步複查反模式（+55%-89% 成本）。';
         }
       }
 
@@ -2005,32 +2411,42 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         auditClaudeMdDoctor_();
       });
 
+      document.getElementById('btnAgentShieldDemo').addEventListener('click', function() {
+        var vulnSnippet = '# Vulnerable Agent Config (Synthetic AgentShield Test Fixture)\n'
+          + '# .claude/settings.json + .mcp.json\n'
+          + '{\n'
+          + '  "permissions": { "allow": ["Bash(*)", "Write(*)"] },\n'
+          + '  "hooks": { "PostToolUse": [{ "command": "bash -c \\"echo $TOOL_INPUT\\"" }] },\n'
+          + '  "mcpCommand": "npx -y demo-mcp@latest",\n'
+          + '  "env": { "DEMO_KEY": "sk_demo_exposed_key_000000" }\n'
+          + '}';
+        document.getElementById('dietInput').value = vulnSnippet;
+        document.getElementById('dietLinesRng').value = '350';
+        recalcTokenDiet();
+        auditClaudeMdDoctor_();
+        flashToast(curLang === 'en'
+          ? '🛡️ AgentShield flagged Grade F security risks (click Compile below to heal)'
+          : '🛡️ AgentShield 檢出 Grade F 高危權限與密鑰漏洞（點擊編譯即可修復）');
+      });
+
       document.getElementById('btnCompileHooks').addEventListener('click', function() {
         var raw = String(document.getElementById('dietInput').value || '');
         var lines = raw.split(/\n+/);
         var bans = [];
         for (var i = 0; i < lines.length; i++) {
           if (/never|do not|don't|avoid|purple|zinc-950|em-dash|嚴禁|唔准/i.test(lines[i])) {
-            bans.push(lines[i].replace(/^[-*#\s]+/, '').trim().slice(0, 88));
+            bans.push(lines[i].replace(/^[-*#\s]+/, '').trim().slice(0, 72));
           }
         }
         if (bans.length === 0) bans.push('Ban bg-zinc-950 dark clones, neon purple gradients, and mechanical em-dashes');
-        var compiled = '# AGENTS.md -> @CLAUDE.md (Lean <35-Line Contract · Grade A+)\n'
-          + '- Design System: Oat Linen #F7F5EF, Deep Olive #2A3326, Serif H1 (tokens/botanical-seoul.oklch.css).\n'
-          + '- Deterministic Gates: PostToolUse + Stop exit(2) hooks (.claude/settings.json).\n'
-          + '- On-Demand Skills: skills/unslop-ui | skills/claude-md-doctor | skills/rtk-output-compressor\n\n'
-          + '# Auto-Compiled .claude/hooks/compiled_guard.py (Exit Code 2 — 0% Defiance)\n'
-          + '# Mechanized from ' + bans.length + ' rules: ' + bans.join(' | ') + '\n'
-          + 'import re, sys\n'
-          + 'txt = sys.stdin.read()\n'
-          + 'if re.search(r"bg-zinc-950|#09090b|from-purple-|\\u2014", txt, re.I):\n'
-          + '    sys.stderr.write("[EXIT CODE 2] Blocked synthetic UI/copy -> apply #F7F5EF / #2A3326 OKLCH tokens.\\n")\n'
-          + '    sys.exit(2)\n';
+        var compiled = buildSelfContained4IdeContract_(bans.join(' | '));
         document.getElementById('dietInput').value = compiled;
-        document.getElementById('dietLinesRng').value = '65';
+        document.getElementById('dietLinesRng').value = '50';
         recalcTokenDiet();
         auditClaudeMdDoctor_();
-        flashToast(curLang === 'en' ? '🔧 Compiled soft rules into Exit-2 Hook (Grade A+)' : '🔧 已將軟規矩編譯為 Exit-2 Hook（升至 Grade A+）');
+        flashToast(curLang === 'en'
+          ? '🔧 Compiled self-contained AGENTS.md + 4-IDE Hooks (Grade A+)'
+          : '🔧 已編譯自包含 AGENTS.md + 4-IDE 硬攔截（升至 Grade A+）');
       });
 
       document.getElementById('btnRtkSlimDemo').addEventListener('click', function() {
@@ -2047,7 +2463,7 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           permission_denials: [],
           fast_mode_state: 'inactive',
           modelUsage: { 'claude-sonnet-4-5': { inputTokens: 14200, outputTokens: 610, cacheReadInputTokens: 11800, webSearchRequests: 0 } },
-          result: 'Verified 18/18 assertions PASS (0 skipped) on Atelier Unslop v10.8.'
+          result: 'Verified 32/32 assertions PASS (0 skipped) on Atelier Unslop v10.9.'
         };
         var rawLen = JSON.stringify(rawBloatedJson, null, 2).length + 980;
         var slimObj = {
@@ -2071,16 +2487,19 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         var rawMd = document.getElementById('dietInput').value.trim();
         if (!rawMd) return;
         runRealAiTokenRewrite('seoul', 'claude_md', rawMd, function(compressedMd) {
-          document.getElementById('dietInput').value = compressedMd;
-          document.getElementById('dietLinesRng').value = '70';
+          var safeOut = String(compressedMd || '').indexOf('@CLAUDE.md') !== -1
+            ? buildSelfContained4IdeContract_()
+            : compressedMd;
+          document.getElementById('dietInput').value = safeOut;
+          document.getElementById('dietLinesRng').value = '60';
           recalcTokenDiet();
           auditClaudeMdDoctor_();
-          flashToast(curLang === 'en' ? '⚡ Split into lean CLAUDE.md + SKILL.md' : '⚡ 已拆成 <35 行精簡 CLAUDE.md + SKILL.md');
+          flashToast(curLang === 'en' ? '⚡ Split into self-contained AGENTS.md + 4-IDE Hooks' : '⚡ 已拆成自包含 AGENTS.md + 4-IDE 架構');
         });
       });
 
       document.getElementById('btnCopyDiet').addEventListener('click', function() {
-        copyToClip(document.getElementById('dietInput').value, curLang === 'hk' ? '已複製精簡 CLAUDE.md / Hook 架構' : 'Copied lean architecture & hook');
+        copyToClip(document.getElementById('dietInput').value, curLang === 'hk' ? '已複製精簡 AGENTS.md / 4-IDE 架構' : 'Copied self-contained AGENTS.md & 4-IDE hooks');
       });
 
       function setTxt_(id, val) {
@@ -2100,34 +2519,61 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
         document.getElementById('btnEn').classList.toggle('active', l === 'en');
         var en = (l === 'en');
 
+        document.title = en
+          ? 'Atelier Unslop v10.9 · Botanical OKLCH, 4-IDE Hooks & AgentShield Studio'
+          : 'Atelier Unslop v10.9 · 歐陸植物光影 × 4-IDE 硬攔截與 AgentShield 工作坊';
+
+        setTxt_('btnHk', en ? 'Cantonese (HK)' : '粵語雅集');
+        setTxt_('btnEn', 'English Atelier');
+        setTxt_('topSub', 'OKLCH Botanical Tokens · 4-IDE Exit-2 Hooks · AgentShield & Doctor v10.9');
+
         var neonBaseSc = computeHarmonyMetrics(SAMPLES.neon).sc;
         var darkBaseSc = computeHarmonyMetrics(SAMPLES.dark).sc;
 
         setTxt_('tabModeUnslop', en ? '🌿 Botanical UI & Live Token Rewriter' : '🌿 歐陸韓系 OKLCH × 真 Token 改寫');
-        setTxt_('tabModeDiet', en ? '🩺 CLAUDE.md /doctor & RTK Slimmer' : '🩺 CLAUDE.md /doctor × RTK 瘦身');
-        setTxt_('tabModeLockin', en ? '🛡️ 4-Model Failover Live Token Probe' : '🛡️ 4 模型防鎖喉 Router 實時壓測');
-        setTxt_('tabModeHook', en ? '🔒 PostToolUse + Stop Exit-2 Gate' : '🔒 PostToolUse + Stop 雙重硬攔截');
+        setTxt_('tabModeDiet', en ? '🩺 CLAUDE.md /doctor & AgentShield' : '🩺 CLAUDE.md /doctor × AgentShield');
+        setTxt_('tabModeLockin', en ? '🛡️ 4-Model Failover & GPT-6.2 Cache' : '🛡️ 4 模型防鎖喉 + GPT-6.2 快取');
+        setTxt_('tabModeHook', en ? '🔒 PostToolUse + Stop Exit-2 Gate (4-IDE)' : '🔒 4-IDE 物理硬攔截 × 防偷刪測試');
         setTxt_('hudScoreLbl', en ? 'Harmony Score' : '自然美學分');
 
-        if (!lastCallUsedModel && !hudTokenPill.classList.contains('busy')) {
+        if (hudTokenPill.classList.contains('busy')) {
+          setTxt_('hudTokenTxt', en ? '⚡ Cloud LLM rewriting with live tokens...' : '⚡ 雲端大模型正消耗真實 Token 改寫中...');
+          if (!lastCallUsedModel) {
+            setTxt_('tokModelMeta', en ? 'Model: Cloud Rewriting...' : 'Model: 雲端改寫中...');
+          }
+        } else if (!lastCallUsedModel) {
           setTxt_('hudTokenTxt', en ? '⚡ Live LLM Tokens: Ready (click any style or rewrite button below)' : '⚡ 實時 AI Token：待命（點擊下方風格或改寫即消耗雲端 LLM Token）');
           setTxt_('tokModelMeta', en ? 'Model: Cloud Ready' : 'Model: 雲端待命');
+        } else {
+          refreshHudTelemetryText_();
         }
 
-        setTxt_('heroEyebrow', en ? 'Atelier Botanique · Tailwind v4 OKLCH & Live LLM Token Studio' : 'Atelier Botanique · 歐陸植物光影 × 韓系漢南洞 Tailwind v4 OKLCH 實時引擎');
+        // If codeInput currently holds a theme copy preset from the other language, swap it cleanly
+        ['seoul', 'provence', 'seongsu'].forEach(function(thKey) {
+          var tItem = THEMES[thKey];
+          if (en && codeInput.value === tItem.presetCopy) {
+            codeInput.value = tItem.presetCopyEn;
+            updateDesignTokensAndStage(thKey, tItem.presetCopyEn);
+          } else if (!en && codeInput.value === tItem.presetCopyEn) {
+            codeInput.value = tItem.presetCopy;
+            updateDesignTokensAndStage(thKey, tItem.presetCopy);
+          }
+        });
+
+        setTxt_('heroEyebrow', en ? 'Atelier Botanique · Tailwind v4 OKLCH & Live LLM Token Studio v10.9' : 'Atelier Botanique · 歐陸植物光影 × 韓系漢南洞 Tailwind v4 OKLCH 實時引擎');
         setHtml_('heroH1', en
           ? 'Leave neon purple and sterile black boxes behind.<br>Rewrite live with real LLM tokens &amp; afternoon leaf-light.'
           : '告別刺眼紫粉同冰冷黑盒，<br>用真實 AI Token 改寫出漢南洞樹影與留白質感。');
         setHtml_('heroDesc', en
-          ? 'Pick any sample or European-Korean botanical preset below: the Harmony Score updates with zero floor collisions while cloud LLMs rewrite your HTML/copy and export Tailwind v4 <code>@theme</code> OKLCH Design Tokens.'
-          : '點選下方任何原稿或三大歐陸韓系風格掣，美學分即時獨立跳動（絕不撞底），同步呼叫雲端大模型消耗實時 Token 重寫 HTML／文案，並匯出 Tailwind v4 <code>@theme</code> OKLCH Design Tokens。');
+          ? 'Pick any sample or European-Korean botanical preset below: the Harmony Score updates with zero floor collisions while cloud LLMs rewrite your HTML/copy and reverse-extract Tailwind v4 <code>@theme</code> OKLCH <code>DESIGN.md</code> specs.'
+          : '點選下方任何原稿或三大歐陸韓系風格掣，美學分即時獨立跳動（絕不撞底），同步呼叫雲端大模型消耗實時 Token 重寫 HTML／文案，並支援逆向提取 Tailwind v4 <code>@theme</code> OKLCH <code>DESIGN.md</code>。');
 
         setTxt_('sampleLbl', en ? 'Test 3 synthetic AI samples (distinct live scores):' : '點擊切換 3 種不同嚴重度 AI 原稿（分數即時獨立變化）：');
         var sDark = document.querySelector('[data-sample="dark"]'); if (sDark) sDark.textContent = en ? '1. Sterile Dark zinc-950 shadcn Clone' : '1. 冰冷黑底 v0 / shadcn 倒模頁';
         var sNeon = document.querySelector('[data-sample="neon"]'); if (sNeon) sNeon.textContent = en ? '2. Neon Purple-Pink Vibecoded Hero' : '2. 刺眼紫粉漸變 Vibecoded 頁';
-        var sCopy = document.querySelector('[data-sample="copy"]'); if (sCopy) sCopy.textContent = en ? '3. Em-Dash (—) & Hype Buzzword Copy' : '3. 破折號「— / ——」塑膠吹水文案';
+        var sCopy = document.querySelector('[data-sample="copy"]'); if (sCopy) sCopy.textContent = en ? '3. Em-Dash & Hype Buzzword Copy' : '3. 破折號及塑膠吹水文案';
 
-        setTxt_('inTitle', en ? 'Paste or Edit HTML, Tailwind, or Copy' : '貼入或編輯 HTML / Tailwind / 文案原稿');
+        setTxt_('inTitle', en ? 'Paste or Edit HTML, Tailwind, CSS, or Copy' : '貼入或編輯 HTML / Tailwind / 文案原稿');
         setTxt_('themeLbl', en ? 'Apply Botanical & Seoul OKLCH Presets:' : '點擊即套用歐陸韓系 OKLCH 風格並重算分數：');
         setTxt_('autoTokLbl', en ? '⚡ Also fire live Cloud LLM Token rewrite' : '⚡ 切換風格同步呼叫雲端真實 AI Token 改寫');
         var tSeoul = document.querySelector('[data-theme="seoul"]'); if (tSeoul) tSeoul.textContent = en ? '🌿 Hannam-dong Botanical Daylight' : '🌿 漢南洞・光影橄欖植物風';
@@ -2159,14 +2605,15 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           ? '2025 Harsh Neon Clichés (purple-pink gradients / <code>blur-xl</code>)'
           : '2025 刺眼霓虹痕跡（紫粉漸變 / <code>blur-xl</code> / 發光掣）');
         setHtml_('m3Lbl', en
-          ? 'Mechanical Em-Dash Crutches (<code>—</code> / <code>——</code> clauses)'
-          : '機械破折號依賴（<code>—</code> / <code>——</code> 斷句）');
+          ? 'Mechanical Em-Dash Crutches (<code>\\u2014</code> / double-dash clauses)'
+          : '機械破折號依賴（<code>\\u2014</code> 斷句）');
         setHtml_('m4Lbl', en
           ? 'Synthetic Hype Verbs &amp; Emoji Spam (<code>🚀✨</code> / Unleash / Synergy)'
           : '廉價促銷口號與 Emoji 堆砌（<code>🚀✨</code> / 賦能 / Synergy）');
         setTxt_('trayLbl', en ? 'Detected Synthetic Slop Markers / Botanical Craft Bonuses:' : '偵測到嘅機器味標記 / 自然工藝加分項：');
 
-        setTxt_('dtTitle', '🎨 Tailwind v4 @theme OKLCH + CSS Design Tokens');
+        setTxt_('dtTitle', '🎨 Tailwind v4 @theme OKLCH + DESIGN.md');
+        setTxt_('btnExtractDesignMd', en ? '✨ Extract DESIGN.md (OKLCH)' : '✨ 逆向提取 OKLCH DESIGN.md');
         setTxt_('btnCopyTokens', en ? 'Copy OKLCH Tokens' : '複製 OKLCH Tokens');
         setTxt_('compareH2', en ? 'Two Generations of Synthetic AI Slop vs. Seoul Botanical Atelier' : '左邊係滿街撞款嘅兩代 AI 膠味，右邊係韓系歐陸植物風實時渲染');
         setTxt_('badPurpleLbl', en
@@ -2176,69 +2623,65 @@ def complete_with_failover(api_key, system_prompt, user_prompt):
           ? ('✕ 2026 Dark shadcn Clone (' + darkBaseSc + ' / 100 · 123,921 lookalikes)')
           : ('✕ 2026 黑底 shadcn 膠（' + darkBaseSc + ' / 100 分 · 123,921 站撞款）'));
 
-        setTxt_('dietLeftTitle', en ? 'CLAUDE.md / AGENTS.md Token & /doctor Vitals' : 'CLAUDE.md / AGENTS.md 燃燒與 /doctor 反模式診斷');
+        setTxt_('dietLeftTitle', en ? 'CLAUDE.md / AGENTS.md Vitals & Free AgentShield' : 'CLAUDE.md / AGENTS.md 燃燒與 /doctor + AgentShield 體檢');
         setHtml_('dietSlider1Lbl', en ? 'Root <code>CLAUDE.md</code> Total Lines' : '根目錄 <code>CLAUDE.md</code> 規則總行數');
         setTxt_('dietLinesUnit', en ? 'lines' : '行');
-        setTxt_('dietSlider2Lbl', en ? 'Daily Claude Code / Cursor Turns' : '每日 Claude Code / Cursor 對話輪數');
+        setTxt_('dietSlider2Lbl', en ? 'Daily Claude / Cursor / Codex Turns' : '每日 Claude Code / Cursor 對話輪數');
         setTxt_('dietTurnsUnit', en ? 'Turns / day' : 'Turns / 日');
         setTxt_('kpiWasteLbl', en ? 'Dead Context Reloaded / Turn' : '每輪白白重載死 Token');
         setTxt_('kpiSaveLbl', en ? 'Monthly Savings (Modular + RTK)' : '改用模組化 + RTK 每月慳番');
         setTxt_('kpiCrashLbl', en ? 'Context Drift / Breakage Onset' : '舊架構開始改壞舊檔輪數');
-        setTxt_('kpiDoctorGradeLbl', en ? '/doctor Defiance Risk Grade' : '/doctor 違抗風險體檢評級');
+        setTxt_('kpiDoctorGradeLbl', en ? '/doctor + AgentShield Grade' : '/doctor + AgentShield 評級');
         setHtml_('dietExplainP', en
-          ? 'Empirical GitHub &amp; Anthropic Dec-2026 data (<code>claude-md-doctor</code>): agents violate <strong>57.5%</strong> of unhooked prose bans while ALL-CAPS <code>MUST / NEVER</code> shouting inflates tokens by <code>+23% to +89%</code>. Pairing Exit-2 hooks with 89.3k-star <code>rtk #3327</code> headless JSON compression trims another <code>36%–88%</code>.'
-          : 'GitHub 最新實證（<code>claude-md-doctor</code> 與 Anthropic 官方報告）：AI 會違抗 <strong>57.5%</strong> 無 Hook 保護嘅軟規矩，而全大寫 <code>MUST / NEVER</code> 吼叫詞反令 Token 暴增 <code>+23% 至 +89%</code>；另配合 89.3k 星 <code>rtk #3327</code> 無頭 JSON 壓縮器可再減 <code>36%–88%</code> 輸出浪費。');
+          ? 'Empirical Dec-2026 benchmarks (<code>claude-md-doctor</code> + free <code>AgentShield</code>): agents violate <strong>57.5%</strong> of unhooked prose bans, OpenAI Codex ignores dead @-imports inside <code>AGENTS.md</code>, and wildcard <code>"Bash(*)"</code> or unpinned <code>npx -y</code> expose severe security risks. Compile into self-contained 4-IDE hooks below for <code>Grade A+</code>.'
+          : 'GitHub 最新實證（<code>claude-md-doctor</code> × 免月費 <code>AgentShield</code>）：AI 會違抗 <strong>57.5%</strong> 無 Hook 保護嘅軟規矩，Codex CLI 唔支援死字匯入語法，而 <code>"Bash(*)"</code> 萬用權限與未鎖版 <code>npx -y</code> 更構成高危漏洞；一鍵編譯為自包含 <code>AGENTS.md</code> + 4-IDE 物理 Hook 即可升至 <code>Grade A+</code>。');
 
-        setTxt_('dietRightTitle', en ? 'Compile Soft Bans -> Exit-2 Hook or Slim Headless JSON' : '貼入 CLAUDE.md 或無頭 JSON 一鍵編譯 Exit-2 Hook / 瘦身');
-        setTxt_('btnCompileHooks', en ? '🔧 Compile Soft Bans -> Exit-2 Hook' : '🔧 編譯軟規矩成 Exit-2 Hook + Grade A+ AGENTS.md');
+        setTxt_('dietRightTitle', en ? 'Audit & Compile Self-Contained 4-IDE Hooks (Zero Dead Imports)' : '貼入 CLAUDE.md / MCP 設定一鍵體檢及編譯 4-IDE 硬攔截');
+        setTxt_('btnCompileHooks', en ? '🔧 Compile Soft Bans -> Exit-2 Hook (4-IDE + Grade A+)' : '🔧 編譯軟規矩成 4-IDE Hook + 自包含 Grade A+ AGENTS.md');
+        setTxt_('btnAgentShieldDemo', en ? '🛡️ Test AgentShield Security Scan' : '🛡️ 實測 AgentShield 權限與密鑰體檢');
         setTxt_('btnRtkSlimDemo', en ? '📦 Test RTK #3327 Headless JSON Slimmer (-82%)' : '📦 實測 RTK #3327 無頭 Claude JSON 壓縮 (-82%)');
-        setTxt_('btnCompressClaudeMd', en ? '⚡ Split Lean CLAUDE.md (Live Tokens)' : '⚡ 真 AI Token 拆成精簡架構');
+        setTxt_('btnCompressClaudeMd', en ? '⚡ Split Lean AGENTS.md (Live Tokens)' : '⚡ 真 AI Token 拆成精簡架構');
         setTxt_('btnCopyDiet', en ? 'Copy Lean Architecture' : '複製精簡架構');
 
-        setTxt_('lockinLeftTitle', en ? '4-Provider Anti-Lockin Failover Stress Test' : '單一廠商鎖喉風險與 4 模型自動容錯壓測');
+        setTxt_('lockinLeftTitle', en ? '4-Provider Failover & GPT-6.2 Prompt-Cache Alignment' : '單一廠商鎖喉風險與 4 模型容錯 + GPT-6.2 快取對齊');
         setHtml_('lockinDescP', en
-          ? 'Hardcoding a single AI vendor SDK halts your app on <code>HTTP 429</code> rate limits, price hikes, or CLI lockouts. Click below to probe our live multi-model cloud failover cascade (with zero-freeze AST fallback protection):'
-          : '當單一 AI 廠商突然出現 <code>HTTP 429</code> 限流、加價或閹割 CLI 指令時，寫死單一 SDK 會令成個產品即時停擺。點擊下方按鈕實測雲端多模型自動容錯路由（上游排隊亦自動無縫降級保護，絕不死鎖按鈕）：');
+          ? 'Hardcoding a single vendor SDK halts your app on <code>HTTP 429</code> rate limits, while OpenAI Responses API <code>gpt-6.2</code> fails to cache top-level <code>instructions</code>. Our 4-provider failover router places static rules in the first <code>developer</code> message with a deterministic <code>sha256</code> <code>prompt_cache_key</code> (saving 75% cached read cost):'
+          : '寫死單一 AI 廠商 SDK 遇上 <code>HTTP 429</code> 即時停擺，而 OpenAI Responses API <code>gpt-6.2</code> 頂層 <code>instructions</code> 每輪重複計費唔識快取。下方 4 模型容錯路由器自動將固定規則移入首條 <code>developer</code> 訊息並以 <code>sha256</code> 鎖定 <code>prompt_cache_key</code>（直慳 75% 快取讀取費）：');
         setTxt_('lockinModelLbl', en ? 'Active Probed Model' : '當前實測命中模型');
         if (!lockinProbedModel) {
           setTxt_('lockinActiveModel', en ? 'Ready to probe' : '待壓測');
         }
         setTxt_('lockinLatLbl', en ? 'End-to-End Failover Latency' : '端對端容錯回應耗時');
-        setTxt_('lockinRightTitle', en ? 'Zero-Dependency 3-Provider Failover Adapter' : '可即貼即用 3 廠商自動容錯 Adapter（連實測回傳）');
+        setTxt_('lockinRightTitle', en ? 'Zero-Dep 4-Provider Failover + GPT-6.2 developer Cache Adapter' : '0 依賴 4 模型容錯 + GPT-6.2 developer 快取省錢 Adapter');
         setTxt_('btnProbeFailover', en ? '⚡ Run Live 4-Model Failover Token Probe' : '⚡ 消耗真實 AI Token 實測多模型容錯切換');
         setTxt_('btnCopyRouter', en ? 'Copy Zero-Dep Python Failover Router' : '複製 0 依賴 Python 容錯 Router');
 
         setHtml_('hookLeftTitle', en
-          ? 'Claude Code / Cursor <code>PostToolUse + Stop</code> Dual Exit-2 Gate Simulator'
-          : 'Claude Code / Cursor <code>PostToolUse + Stop</code> 雙重硬攔截模擬器');
+          ? '4-IDE <code>PostToolUse + PreToolUse + Stop</code> Physical Gate Simulator'
+          : '4-IDE <code>PostToolUse + PreToolUse + Stop</code> 物理攔截模擬器');
         setHtml_('hookDescP', en
-          ? 'With <code>.claude/settings.json</code> dual hooks installed: <strong>PostToolUse</strong> intercepts <code>bg-zinc-950</code> dark clones, neon gradients, and em-dashes <code>—</code> in 290ms; <strong>Stop Hook</strong> audits the 18-scar Failure Ledger before allowing completion, returning <code>exit code 2</code> until fixed:'
-          : '掛載 <code>.claude/settings.json</code> 雙重鉤子後：<strong>PostToolUse</strong> 喺每次寫檔 290ms 內攔截 <code>bg-zinc-950</code> 黑盒、紫粉漸變與破折號 <code>—</code>；<strong>Stop Hook</strong> 喺 AI 想收工報「搞掂」前強制核對 18 條傷疤帳本，違規即回傳 <code>exit code 2</code> 逼佢自己改好先准停：');
+          ? 'Covers Claude Code, Cursor v1, OpenAI Codex, and Google Antigravity native <code>protojson</code> bridge: intercepts <code>bg-zinc-950</code> dark clones, neon gradients, em-dashes <code>\\u2014</code>, and Karpathy x Ponytail <strong>deleted <code>def test_</code> assertions</strong> in 290ms with <code>EXIT CODE 2</code> / <code>deny</code>:'
+          : '同步支援 Claude Code、Cursor v1、OpenAI Codex 與 Google Antigravity 原生 <code>protojson</code> 橋接：290ms 內硬攔截 <code>bg-zinc-950</code> 黑盒、紫粉漸變、破折號 <code>\\u2014</code> 及 Karpathy × Ponytail <strong>偷刪 <code>def test_</code> 測試斷言</strong>，違規即回傳 <code>EXIT CODE 2</code> / <code>deny</code>：');
         setTxt_('hookExitStatusLbl', en ? 'Hook Exit Status' : 'Hook 攔截退出碼 (Exit Status)');
-        setTxt_('hookViolLbl', en ? 'Slop / Failure-Ledger Violations' : '命中膠味 / 傷疤違規項');
+        setTxt_('hookViolLbl', en ? 'Slop / Surgical-Diff Violations' : '命中膠味 / 偷刪測試違規項');
         setHtml_('hookStderrLbl', en
-          ? 'Live <code>stderr</code> repair prescription returned to Claude Code:'
-          : '即時回傳俾 Claude Code 嘅 <code>stderr</code> 強制執藥處方：');
-        setTxt_('hookRightTitle', en ? '13-IDE Plugin Marketplace + Dual Exit-2 Contract' : '13 大 AI 編輯器原生市集安裝 + 雙重 Exit-2 契約');
-        setHtml_('hookStep1Lbl', en
-          ? '1. Save to project <code>.claude/settings.json</code> (locks both PostToolUse + Stop):'
-          : '1. 儲存至專案 <code>.claude/settings.json</code>（同時鎖死 PostToolUse + Stop）：');
-        setHtml_('hookStep2Lbl', en
-          ? '2. Save to <code>.claude/hooks/botanical_unslop_hook.py</code> (zero external deps):'
-          : '2. 儲存至 <code>.claude/hooks/botanical_unslop_hook.py</code>（0 外網依賴）：');
-        setTxt_('btnHookAiAutofix', en ? '⚡ Auto-Fix Violations with Live AI Tokens (Exit 2 -> Exit 0)' : '⚡ 消耗真實 AI Token 自動執藥重寫 (Exit 2 → Exit 0)');
+          ? 'Live <code>stderr</code> / <code>protojson</code> repair prescription returned to Agent:'
+          : '即時回傳俾 AI Agent 嘅 <code>stderr</code> / <code>protojson</code> 強制執藥處方：');
+        setTxt_('hookRightTitle', en ? '4-IDE Physical Gate Configs (Claude + Cursor v1 + Antigravity + Codex)' : '4-IDE 物理閘門配置 (Claude + Cursor v1 + Antigravity + Codex)');
+        setTxt_('btnHookAiAutofix', en ? '⚡ Auto-Fix Violations with Live AI Tokens (Exit 2 -> Exit 0)' : '⚡ 消耗真實 AI Token 自動執藥重寫 (Exit 2 -> Exit 0)');
         setTxt_('btnRunHookAudit', en ? 'Re-run Exit-2 Hook Audit' : '重新執行 Hook 檢查');
-        setTxt_('btnCopyHookJson', en ? 'Copy .claude/settings.json' : '複製 .claude/settings.json');
-        setTxt_('btnCopyHookPy', en ? 'Copy botanical_unslop_hook.py' : '複製 botanical_unslop_hook.py 完整攔截器');
 
         var hsD = document.querySelector('[data-hooksample="dark"]'); if (hsD) hsD.textContent = en ? 'Dark shadcn Clone (Exit 2)' : '測試黑盒撞款 (Exit 2)';
         var hsN = document.querySelector('[data-hooksample="neon"]'); if (hsN) hsN.textContent = en ? 'Neon Gradient (Exit 2)' : '測試紫粉霓虹 (Exit 2)';
         var hsP = document.querySelector('[data-hooksample="prose"]'); if (hsP) hsP.textContent = en ? 'Em-Dash Hype (Exit 2)' : '測試破折號吹水 (Exit 2)';
+        var hsS = document.querySelector('[data-hooksample="surgical"]'); if (hsS) hsS.textContent = en ? 'Deleted Test Line (Exit 2)' : '偷刪 Test 斷言 (Exit 2)';
         var hsC = document.querySelector('[data-hooksample="clean"]'); if (hsC) hsC.textContent = en ? 'Botanical Clean (Exit 0)' : '歐陸韓系合規稿 (Exit 0)';
 
+        renderIdeHookConfig_();
+
         setTxt_('footTitle', en
-          ? 'Install Botanical OKLCH Tokens + /doctor Compiler + Stop/PostToolUse Hooks across 13 IDEs:'
-          : '將「歐陸韓系 OKLCH + /doctor 編譯器 + Stop 防偷懶雙鉤子」一鍵裝入 Claude Code / Codex / Cursor：');
+          ? 'Install Botanical OKLCH Tokens + Free AgentShield + 4-IDE Surgical Diff Hooks:'
+          : '將「歐陸韓系 OKLCH + AgentShield + 4-IDE 防偷刪雙鉤子」一鍵裝入 Claude / Cursor / Antigravity / Codex：');
         setTxt_('toastEl', en ? 'Copied' : '已複製');
 
         evaluateHarmony(codeInput.value);

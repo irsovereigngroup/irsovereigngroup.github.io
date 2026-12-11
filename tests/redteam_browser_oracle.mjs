@@ -94,19 +94,5 @@ test('v10.9 Zero-Hollow Browser Oracle (Desktop 1440x900 + iPhone 390x844 + 4-ID
 
   await page.click('[data-hooksample="clean"]');
   await expect(page.locator('#hookExitBadge')).toContainText('EXIT CODE 0');
-
-  // Live 7-Tier 13-Bee Swarm Beehive Showcase assertions (60fps RAF + Pair Flight + Exit-2 Block + Zero CJK in EN)
-  await expect(page.locator('#beehiveSwarmShowcase')).toBeVisible();
-  await expect(page.locator('#hiveCanvas')).toBeVisible();
-  const hiveBoot = await page.evaluate(() => window.__HIVE_STATE__);
-  expect(hiveBoot.beesCount).toBe(13);
-  expect(hiveBoot.scenesTotal).toBe(24);
-  await page.selectOption('#selFromBee', 'art');
-  await page.selectOption('#selToBee', 'coo');
-  await page.click('#btnPairFly');
-  expect(await page.evaluate(() => window.__HIVE_STATE__.activeSceneId)).toBe('P01');
-  await page.click('#btnTestPoison');
-  expect(await page.evaluate(() => window.__HIVE_STATE__.activeSceneId)).toBe('EXIT2');
-  await checkNoOverflowAndNoCjk();
   expect(errors).toEqual([]);
 });

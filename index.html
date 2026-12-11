@@ -57,26 +57,49 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
+      padding: 12px 0 13px;
+      border-top: 1px solid var(--sand-line);
       border-bottom: 1px solid var(--sand-line);
-      margin-bottom: 16px;
+      margin-bottom: 0;
       flex-wrap: wrap;
       gap: 10px;
     }
     .atelier-mark {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 9px;
       font-family: "Baskerville", "Didot", "Palatino Linotype", Georgia, "Noto Serif TC", serif;
-      font-size: 16px;
-      letter-spacing: 0.08em;
+      font-size: 17px;
+      letter-spacing: 0.07em;
       color: var(--olive-ink);
       flex-wrap: wrap;
+    }
+    .atelier-mark em {
+      font-style: italic;
+      letter-spacing: 0.02em;
+      font-size: 14.5px;
+      color: var(--olive-mid);
+      margin-left: 2px;
     }
     .atelier-sub {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
       font-size: 11px;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .colophon-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--sand-line);
+      margin-bottom: 16px;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
       color: var(--muted);
       text-transform: uppercase;
     }
@@ -108,16 +131,15 @@
       background: rgba(252, 251, 248, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--sand-deep);
-      border-radius: 6px;
+      border: 1px solid var(--sand-line);
+      border-radius: 0;
       padding: 10px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: 0 6px 20px rgba(42, 51, 38, 0.06);
       transition: border-color 0.25s;
     }
     .live-hud.pulse { border-color: var(--olive-ink); }
@@ -134,17 +156,18 @@
     }
     .hud-score-val {
       font-family: "Baskerville", Georgia, serif;
-      font-size: 24px;
-      font-weight: 600;
+      font-size: 26px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
       line-height: 1;
       color: var(--terracotta);
       transition: color 0.25s;
     }
     .hud-delta {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 3px;
+      padding: 2px 7px;
+      border-radius: 0;
       background: var(--linen-warm);
       color: var(--olive-mid);
     }
@@ -164,9 +187,9 @@
       background: var(--linen);
       border: 1px solid var(--sand-line);
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 0;
       font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-      font-size: 11.5px;
+      font-size: 11.3px;
       color: var(--olive-ink);
     }
     .token-pill.busy {
@@ -191,33 +214,41 @@
 
     .mode-switch {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 14px;
+      border-bottom: 1px solid var(--sand-line);
       margin-bottom: 24px;
     }
+    .mode-btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      color: var(--muted);
+      padding: 10px 4px 11px;
+      margin-bottom: -1px;
+      border-radius: 0;
+      font-size: 12.2px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.18s, border-color 0.18s;
+      text-align: left;
+      min-width: 0;
+    }
+    .mode-btn:hover { color: var(--olive-ink); border-bottom-color: var(--sand-deep); }
+    .mode-btn.active {
+      background: transparent;
+      border-color: transparent;
+      border-bottom: 1.5px solid var(--olive-ink);
+      color: var(--olive-ink);
+      font-weight: 600;
+    }
     @media (max-width: 820px) {
-      .mode-switch { grid-template-columns: repeat(2, 1fr); }
+      .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; gap: 0 12px; }
+      .mode-btn { border-bottom: 1px solid var(--sand-line); margin-bottom: 0; }
+      .mode-btn.active { border-bottom: 1.5px solid var(--olive-ink); }
     }
     @media (max-width: 460px) {
-      .mode-switch { grid-template-columns: 1fr; }
-    }
-    .mode-btn {
-      background: var(--ivory);
-      border: 1px solid var(--sand-line);
-      color: var(--olive-mid);
-      padding: 10px 10px;
-      border-radius: 4px;
-      font-size: 12.3px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-    .mode-btn:hover { border-color: var(--sage); color: var(--olive-ink); }
-    .mode-btn.active {
-      background: var(--olive-ink);
-      border-color: var(--olive-ink);
-      color: var(--ivory);
+      .mode-switch { grid-template-columns: 1fr; gap: 0; }
     }
     .mode-pane { display: none; }
     .mode-pane.active { display: block; }
@@ -284,29 +315,35 @@
     .sample-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
       flex-wrap: wrap;
+      border-bottom: 1px solid var(--sand-line);
+      padding-bottom: 2px;
       margin-bottom: 16px;
     }
     .sample-label {
       font-size: 12px;
       color: var(--muted);
       letter-spacing: 0.03em;
+      padding-bottom: 6px;
     }
     .s-chip {
-      background: var(--ivory);
-      border: 1px solid var(--sand-line);
-      color: var(--olive-mid);
-      padding: 8px 12px;
-      border-radius: 4px;
-      font-size: 12.3px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1.5px solid transparent;
+      color: var(--muted);
+      padding: 6px 2px 8px;
+      margin-bottom: -3px;
+      border-radius: 0;
+      font-size: 12.1px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: color 0.18s, border-color 0.18s;
     }
-    .s-chip:hover { border-color: var(--sage); color: var(--olive-ink); }
+    .s-chip:hover { color: var(--olive-ink); border-bottom-color: var(--sand-deep); }
     .s-chip.active {
-      background: var(--terra-mist);
-      border-color: var(--terracotta);
+      background: transparent;
+      border-color: transparent;
+      border-bottom: 1.5px solid var(--olive-ink);
       color: var(--olive-ink);
       font-weight: 600;
     }
@@ -512,17 +549,18 @@
     }
 
     .token-ledger {
-      background: var(--linen);
-      border: 1px solid var(--sand-line);
-      border-radius: 4px;
-      padding: 10px 12px;
+      background: transparent;
+      border-top: 1px solid var(--sand-line);
+      border-bottom: 1px solid var(--sand-line);
+      border-radius: 0;
+      padding: 9px 0;
       margin-bottom: 13px;
     }
     .token-ledger-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: var(--olive-mid);
       margin-bottom: 8px;
       gap: 6px;
@@ -530,26 +568,35 @@
     }
     .token-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 520px) {
-      .token-grid { grid-template-columns: repeat(2, 1fr); }
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
     }
     .tok-cell {
-      background: var(--ivory);
-      border: 1px solid var(--sand-line);
-      border-radius: 3px;
-      padding: 6px 8px;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--sand-line);
+      border-radius: 0;
+      padding: 2px 8px 2px 0;
+    }
+    .tok-cell:not(:first-child) { padding-left: 9px; }
+    .tok-cell:last-child { border-right: 0; padding-right: 0; }
+    @media (max-width: 520px) {
+      .token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tok-cell:nth-child(2) { border-right: 0; padding-right: 0; }
+      .tok-cell:nth-child(1), .tok-cell:nth-child(2) { border-bottom: 1px solid var(--sand-line); padding-bottom: 6px; }
+      .tok-cell:nth-child(3) { padding-left: 0; padding-top: 6px; }
+      .tok-cell:nth-child(4) { padding-top: 6px; }
     }
     .tok-cell span {
       display: block;
-      font-size: 10.5px;
+      font-size: 10.2px;
       color: var(--muted);
     }
     .tok-cell b {
-      font-family: "SFMono-Regular", Menlo, monospace;
-      font-size: 13.5px;
+      font-family: "Baskerville", Georgia, serif;
+      font-size: 19px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
       color: var(--olive-ink);
     }
 
@@ -575,7 +622,7 @@
     .findings-tray {
       background: var(--linen);
       border: 1px solid var(--sand-line);
-      border-radius: 3px;
+      border-radius: 0;
       padding: 9px 11px;
       min-height: 62px;
       max-height: 115px;
@@ -590,7 +637,7 @@
       color: var(--terracotta);
       border: 1px solid rgba(158, 103, 82, 0.25);
       padding: 2px 7px;
-      border-radius: 2px;
+      border-radius: 0;
       margin: 2px 4px 2px 0;
       font-family: "SFMono-Regular", Menlo, monospace;
       font-size: 11px;
@@ -599,8 +646,8 @@
     .design-tokens-box {
       background: var(--linen);
       border: 1px solid var(--sand-line);
-      border-radius: 4px;
-      padding: 9px 11px;
+      border-radius: 0;
+      padding: 10px 11px;
     }
     .dt-head {
       display: flex;
@@ -608,7 +655,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-size: 11.5px;
       color: var(--olive-ink);
       font-weight: 500;
@@ -617,6 +664,36 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .oklch-swatch-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid #DCD6C8;
+      border-radius: 0;
+      margin-bottom: 9px;
+    }
+    .oklch-sw-cell {
+      min-height: 36px;
+      padding: 4px 6px;
+      border-right: 1px solid #DCD6C8;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 9px;
+      line-height: 1.2;
+      min-width: 0;
+      overflow: hidden;
+      forced-color-adjust: none;
+    }
+    .oklch-sw-cell:last-child { border-right: 0; }
+    .oklch-sw-cell span {
+      font-size: 8px;
+      opacity: 0.86;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .dt-pre {
       font-family: "SFMono-Regular", Menlo, monospace;
@@ -761,31 +838,55 @@
     .diet-kpis {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 0;
+      border-top: 1px solid var(--sand-line);
+      border-bottom: 1px solid var(--sand-line);
       margin-bottom: 14px;
-    }
-    @media (max-width: 440px) {
-      .diet-kpis { grid-template-columns: 1fr; }
     }
     .diet-kpi, .card-quiet, .tok-cell {
       min-width: 0;
     }
     .diet-kpi {
-      background: var(--linen);
-      border: 1px solid var(--sand-line);
-      border-radius: 4px;
-      padding: 11px 12px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 12px 14px 12px 0;
       overflow-wrap: break-word;
+    }
+    .diet-kpi:nth-child(odd) {
+      border-right: 1px solid var(--sand-line);
+    }
+    .diet-kpi:nth-child(even) {
+      padding-left: 14px;
+      padding-right: 0;
+    }
+    .diet-kpi:nth-last-child(n+3) {
+      border-bottom: 1px solid var(--sand-line);
+    }
+    @media (max-width: 440px) {
+      .diet-kpis { grid-template-columns: 1fr; }
+      .diet-kpi, .diet-kpi:nth-child(odd), .diet-kpi:nth-child(even) {
+        border-right: 0;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--sand-line);
+      }
+      .diet-kpi:last-child { border-bottom: 0; }
     }
     .diet-kpi span {
       display: block;
-      font-size: 11.2px;
+      font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 10.4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 3px;
+      margin-bottom: 5px;
     }
     .diet-kpi b {
-      font-family: "Baskerville", Georgia, serif;
-      font-size: 23px;
+      font-family: "Baskerville", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(24px, 2.7vw, 32px);
+      font-weight: 400;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
       color: var(--olive-ink);
       overflow-wrap: break-word;
     }
@@ -877,12 +978,12 @@
   <div class="shell">
     <header class="topbar">
       <div class="atelier-mark">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4d5b46" stroke-width="1.3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5b46" stroke-width="1.3">
           <path d="M5 20 C8 13, 13 8, 20 4"/>
           <path d="M10 14 C8 10, 10 6, 15 6 C15 10, 13 13, 10 14 Z" fill="#e8ede4"/>
           <path d="M13 11 C15 8, 18 8, 20 10 C18 13, 15 13, 13 11 Z" fill="#e8ede4"/>
         </svg>
-        <span>ATELIER UNSLOP</span>
+        <span>ATELIER UNSLOP <em>Vol. 10.9</em></span>
         <span class="atelier-sub" id="topSub">OKLCH Botanical Tokens &middot; 4-IDE Exit-2 Hooks &middot; AgentShield &amp; Doctor v10.9</span>
       </div>
       <div class="lang-group">
@@ -890,6 +991,11 @@
         <button type="button" class="lang-tab" id="btnEn">English Atelier</button>
       </div>
     </header>
+
+    <div class="colophon-strip" id="atelierColophon">
+      <span>DWG NO. ATELIER-V10.9 | PERCEPTUAL OKLCH SPEC | #F7F5EF &middot; #2A3326</span>
+      <span>4-IDE EXIT-2 MONOGRAPH EDITION</span>
+    </div>
 
     <div class="live-hud" id="liveHud">
       <div class="hud-left">
@@ -906,10 +1012,10 @@
     </div>
 
     <div class="mode-switch">
-      <button type="button" class="mode-btn active" id="tabModeUnslop">🌿 歐陸韓系 OKLCH × 真 Token 改寫</button>
-      <button type="button" class="mode-btn" id="tabModeDiet">🩺 CLAUDE.md /doctor × AgentShield</button>
-      <button type="button" class="mode-btn" id="tabModeLockin">🛡️ 4 模型防鎖喉 + GPT-6.2 快取</button>
-      <button type="button" class="mode-btn" id="tabModeHook">🔒 4-IDE 物理硬攔截 × 防偷刪測試</button>
+      <button type="button" class="mode-btn active" id="tabModeUnslop">01 · 歐陸韓系 OKLCH × 真 Token 改寫</button>
+      <button type="button" class="mode-btn" id="tabModeDiet">02 · CLAUDE.md /doctor × AgentShield</button>
+      <button type="button" class="mode-btn" id="tabModeLockin">03 · 4 模型防鎖喉 + GPT-6.2 快取</button>
+      <button type="button" class="mode-btn" id="tabModeHook">04 · 4-IDE 物理硬攔截 × 防偷刪測試</button>
     </div>
 
     <!-- MODE 1: UNSLOP STUDIO + TAILWIND V4 OKLCH + LIVE AI TOKEN REWRITER -->
@@ -935,9 +1041,9 @@
 
       <nav class="sample-nav">
         <span class="sample-label" id="sampleLbl">點擊切換 3 種不同嚴重度 AI 原稿（分數即時獨立變化）：</span>
-        <button type="button" class="s-chip active" data-sample="dark">1. 冰冷黑底 v0 / shadcn 倒模頁</button>
-        <button type="button" class="s-chip" data-sample="neon">2. 刺眼紫粉漸變 Vibecoded 頁</button>
-        <button type="button" class="s-chip" data-sample="copy">3. 破折號及塑膠吹水文案</button>
+        <button type="button" class="s-chip active" data-sample="dark">01 · 冰冷黑底 v0 / shadcn 倒模頁</button>
+        <button type="button" class="s-chip" data-sample="neon">02 · 刺眼紫粉漸變 Vibecoded 頁</button>
+        <button type="button" class="s-chip" data-sample="copy">03 · 破折號及塑膠吹水文案</button>
       </nav>
 
       <main class="atelier-grid">
@@ -1046,11 +1152,18 @@
 
           <div class="design-tokens-box">
             <div class="dt-head">
-              <span id="dtTitle">🎨 Tailwind v4 @theme OKLCH + CSS Design Tokens</span>
+              <span id="dtTitle">Tailwind v4 @theme OKLCH + DESIGN.md</span>
               <div class="dt-actions">
-                <button type="button" class="btn-olive" style="padding:4px 10px;font-size:11.2px;" id="btnExtractDesignMd">✨ 逆向提取 OKLCH DESIGN.md</button>
+                <button type="button" class="btn-olive" style="padding:4px 10px;font-size:11.2px;" id="btnExtractDesignMd">Extract DESIGN.md (OKLCH)</button>
                 <button type="button" class="btn-linen" style="padding:4px 9px;font-size:11.2px;" id="btnCopyTokens">複製 OKLCH Tokens</button>
               </div>
+            </div>
+            <div class="oklch-swatch-bar" id="oklchSwatchBar" aria-label="OKLCH Dyed-Paper Specimen Swatch Bar">
+              <div class="oklch-sw-cell" style="background:#F7F5EF;color:#2A3326;" title="oklch(0.968 0.009 88.5)"><strong>#F7F5EF</strong><span>0.968 0.009 88.5</span></div>
+              <div class="oklch-sw-cell" style="background:#EFEAE0;color:#2A3326;" title="oklch(0.938 0.014 86.2)"><strong>#EFEAE0</strong><span>0.938 0.014 86.2</span></div>
+              <div class="oklch-sw-cell" style="background:#2A3326;color:#FCFBF8;" title="oklch(0.305 0.028 136.0)"><strong>#2A3326</strong><span>0.305 0.028 136</span></div>
+              <div class="oklch-sw-cell" style="background:#7E8F75;color:#182015;" title="oklch(0.625 0.038 135.0)"><strong>#7E8F75</strong><span>0.625 0.038 135</span></div>
+              <div class="oklch-sw-cell" style="background:#9E6752;color:#FCFBF8;" title="oklch(0.558 0.082 40.5)"><strong>#9E6752</strong><span>0.558 0.082 40.5</span></div>
             </div>
             <pre class="dt-pre" id="designTokensPre"></pre>
           </div>
@@ -2530,10 +2643,10 @@ def complete_with_failover(api_key, static_rules, user_prompt):
         var neonBaseSc = computeHarmonyMetrics(SAMPLES.neon).sc;
         var darkBaseSc = computeHarmonyMetrics(SAMPLES.dark).sc;
 
-        setTxt_('tabModeUnslop', en ? '🌿 Botanical UI & Live Token Rewriter' : '🌿 歐陸韓系 OKLCH × 真 Token 改寫');
-        setTxt_('tabModeDiet', en ? '🩺 CLAUDE.md /doctor & AgentShield' : '🩺 CLAUDE.md /doctor × AgentShield');
-        setTxt_('tabModeLockin', en ? '🛡️ 4-Model Failover & GPT-6.2 Cache' : '🛡️ 4 模型防鎖喉 + GPT-6.2 快取');
-        setTxt_('tabModeHook', en ? '🔒 PostToolUse + Stop Exit-2 Gate (4-IDE)' : '🔒 4-IDE 物理硬攔截 × 防偷刪測試');
+        setTxt_('tabModeUnslop', en ? '01 · Botanical UI & Live Token Rewriter' : '01 · 歐陸韓系 OKLCH × 真 Token 改寫');
+        setTxt_('tabModeDiet', en ? '02 · CLAUDE.md /doctor & AgentShield' : '02 · CLAUDE.md /doctor × AgentShield');
+        setTxt_('tabModeLockin', en ? '03 · 4-Model Failover & GPT-6.2 Cache' : '03 · 4 模型防鎖喉 + GPT-6.2 快取');
+        setTxt_('tabModeHook', en ? '04 · PostToolUse + Stop Exit-2 Gate (4-IDE)' : '04 · 4-IDE 物理硬攔截 × 防偷刪測試');
         setTxt_('hudScoreLbl', en ? 'Harmony Score' : '自然美學分');
 
         if (hudTokenPill.classList.contains('busy')) {
@@ -2569,16 +2682,16 @@ def complete_with_failover(api_key, static_rules, user_prompt):
           : '點選下方任何原稿或三大歐陸韓系風格掣，美學分即時獨立跳動（絕不撞底），同步呼叫雲端大模型消耗實時 Token 重寫 HTML／文案，並支援逆向提取 Tailwind v4 <code>@theme</code> OKLCH <code>DESIGN.md</code>。');
 
         setTxt_('sampleLbl', en ? 'Test 3 synthetic AI samples (distinct live scores):' : '點擊切換 3 種不同嚴重度 AI 原稿（分數即時獨立變化）：');
-        var sDark = document.querySelector('[data-sample="dark"]'); if (sDark) sDark.textContent = en ? '1. Sterile Dark zinc-950 shadcn Clone' : '1. 冰冷黑底 v0 / shadcn 倒模頁';
-        var sNeon = document.querySelector('[data-sample="neon"]'); if (sNeon) sNeon.textContent = en ? '2. Neon Purple-Pink Vibecoded Hero' : '2. 刺眼紫粉漸變 Vibecoded 頁';
-        var sCopy = document.querySelector('[data-sample="copy"]'); if (sCopy) sCopy.textContent = en ? '3. Em-Dash & Hype Buzzword Copy' : '3. 破折號及塑膠吹水文案';
+        var sDark = document.querySelector('[data-sample="dark"]'); if (sDark) sDark.textContent = en ? '01 · Sterile Dark zinc-950 shadcn Clone' : '01 · 冰冷黑底 v0 / shadcn 倒模頁';
+        var sNeon = document.querySelector('[data-sample="neon"]'); if (sNeon) sNeon.textContent = en ? '02 · Neon Purple-Pink Vibecoded Hero' : '02 · 刺眼紫粉漸變 Vibecoded 頁';
+        var sCopy = document.querySelector('[data-sample="copy"]'); if (sCopy) sCopy.textContent = en ? '03 · Em-Dash & Hype Buzzword Copy' : '03 · 破折號及塑膠吹水文案';
 
         setTxt_('inTitle', en ? 'Paste or Edit HTML, Tailwind, CSS, or Copy' : '貼入或編輯 HTML / Tailwind / 文案原稿');
         setTxt_('themeLbl', en ? 'Apply Botanical & Seoul OKLCH Presets:' : '點擊即套用歐陸韓系 OKLCH 風格並重算分數：');
         setTxt_('autoTokLbl', en ? '⚡ Also fire live Cloud LLM Token rewrite' : '⚡ 切換風格同步呼叫雲端真實 AI Token 改寫');
-        var tSeoul = document.querySelector('[data-theme="seoul"]'); if (tSeoul) tSeoul.textContent = en ? '🌿 Hannam-dong Botanical Daylight' : '🌿 漢南洞・光影橄欖植物風';
-        var tProv = document.querySelector('[data-theme="provence"]'); if (tProv) tProv.textContent = en ? '🏛️ Maison de Provence Herbarium' : '🏛️ 南法莊園・暖石拱門植物誌';
-        var tSeong = document.querySelector('[data-theme="seongsu"]'); if (tSeong) tSeong.textContent = en ? '🍵 Seongsu-dong Hanji Tea Minimal' : '🍵 聖水洞・韓紙銀杏極簡茶室';
+        var tSeoul = document.querySelector('[data-theme="seoul"]'); if (tSeoul) tSeoul.textContent = en ? '01 · Hannam-dong Botanical Daylight' : '01 · 漢南洞・光影橄欖植物風';
+        var tProv = document.querySelector('[data-theme="provence"]'); if (tProv) tProv.textContent = en ? '02 · Maison de Provence Herbarium' : '02 · 南法莊園・暖石拱門植物誌';
+        var tSeong = document.querySelector('[data-theme="seongsu"]'); if (tSeong) tSeong.textContent = en ? '03 · Seongsu-dong Hanji Tea Minimal' : '03 · 聖水洞・韓紙銀杏極簡茶室';
 
         setTxt_('btnAiTokenRewrite', en ? '⚡ Rewrite Live with Real AI Tokens' : '⚡ 消耗真實 AI Token 即時改寫此稿');
         setTxt_('btnTransform', en ? 'Apply Botanical OKLCH Tokens (0ms)' : '注入植物光影與韓系留白改寫');
@@ -2612,9 +2725,9 @@ def complete_with_failover(api_key, static_rules, user_prompt):
           : '廉價促銷口號與 Emoji 堆砌（<code>🚀✨</code> / 賦能 / Synergy）');
         setTxt_('trayLbl', en ? 'Detected Synthetic Slop Markers / Botanical Craft Bonuses:' : '偵測到嘅機器味標記 / 自然工藝加分項：');
 
-        setTxt_('dtTitle', '🎨 Tailwind v4 @theme OKLCH + DESIGN.md');
-        setTxt_('btnExtractDesignMd', en ? '✨ Extract DESIGN.md (OKLCH)' : '✨ 逆向提取 OKLCH DESIGN.md');
-        setTxt_('btnCopyTokens', en ? 'Copy OKLCH Tokens' : '複製 OKLCH Tokens');
+        setTxt_('dtTitle', 'Tailwind v4 @theme OKLCH + DESIGN.md');
+        setTxt_('btnExtractDesignMd', en ? '01 · Extract DESIGN.md (OKLCH)' : '01 · 逆向提取 OKLCH DESIGN.md');
+        setTxt_('btnCopyTokens', en ? '02 · Copy OKLCH Tokens' : '02 · 複製 OKLCH Tokens');
         setTxt_('compareH2', en ? 'Two Generations of Synthetic AI Slop vs. Seoul Botanical Atelier' : '左邊係滿街撞款嘅兩代 AI 膠味，右邊係韓系歐陸植物風實時渲染');
         setTxt_('badPurpleLbl', en
           ? ('✕ 2025 Neon Purple Slop (' + neonBaseSc + ' / 100)')
@@ -2637,10 +2750,10 @@ def complete_with_failover(api_key, static_rules, user_prompt):
           : 'GitHub 最新實證（<code>claude-md-doctor</code> × 免月費 <code>AgentShield</code>）：AI 會違抗 <strong>57.5%</strong> 無 Hook 保護嘅軟規矩，Codex CLI 唔支援死字匯入語法，而 <code>"Bash(*)"</code> 萬用權限與未鎖版 <code>npx -y</code> 更構成高危漏洞；一鍵編譯為自包含 <code>AGENTS.md</code> + 4-IDE 物理 Hook 即可升至 <code>Grade A+</code>。');
 
         setTxt_('dietRightTitle', en ? 'Audit & Compile Self-Contained 4-IDE Hooks (Zero Dead Imports)' : '貼入 CLAUDE.md / MCP 設定一鍵體檢及編譯 4-IDE 硬攔截');
-        setTxt_('btnCompileHooks', en ? '🔧 Compile Soft Bans -> Exit-2 Hook (4-IDE + Grade A+)' : '🔧 編譯軟規矩成 4-IDE Hook + 自包含 Grade A+ AGENTS.md');
-        setTxt_('btnAgentShieldDemo', en ? '🛡️ Test AgentShield Security Scan' : '🛡️ 實測 AgentShield 權限與密鑰體檢');
-        setTxt_('btnRtkSlimDemo', en ? '📦 Test RTK #3327 Headless JSON Slimmer (-82%)' : '📦 實測 RTK #3327 無頭 Claude JSON 壓縮 (-82%)');
-        setTxt_('btnCompressClaudeMd', en ? '⚡ Split Lean AGENTS.md (Live Tokens)' : '⚡ 真 AI Token 拆成精簡架構');
+        setTxt_('btnCompileHooks', en ? '01 · Compile Soft Bans -> Exit-2 Hook (4-IDE + Grade A+)' : '01 · 編譯軟規矩成 4-IDE Hook + 自包含 Grade A+ AGENTS.md');
+        setTxt_('btnAgentShieldDemo', en ? '02 · Test AgentShield Security Scan' : '02 · 實測 AgentShield 權限與密鑰體檢');
+        setTxt_('btnRtkSlimDemo', en ? '03 · Test RTK #3327 Headless JSON Slimmer (-82%)' : '03 · 實測 RTK #3327 無頭 Claude JSON 壓縮 (-82%)');
+        setTxt_('btnCompressClaudeMd', en ? '04 · Split Lean AGENTS.md (Live Tokens)' : '04 · 真 AI Token 拆成精簡架構');
         setTxt_('btnCopyDiet', en ? 'Copy Lean Architecture' : '複製精簡架構');
 
         setTxt_('lockinLeftTitle', en ? '4-Provider Failover & GPT-6.2 Prompt-Cache Alignment' : '單一廠商鎖喉風險與 4 模型容錯 + GPT-6.2 快取對齊');

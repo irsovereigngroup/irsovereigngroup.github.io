@@ -955,6 +955,431 @@
       max-width: 90vw;
     }
     .toast.show { opacity: 1; }
+
+    /* === 7-TIER LIVE SWARM BEEHIVE SHOWCASE (EMBEDDED) === */
+    .hive-showcase-wrap {
+      margin-top: 34px;
+      padding-top: 26px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--sand-line);
+      --foreground: #2A3326;
+      --muted-foreground: #4D5B46;
+      --card: #FCFBF8;
+      --card-border: #DCD6C8;
+    }
+    .hive-showcase-wrap *, .hive-showcase-wrap *::before, .hive-showcase-wrap *::after {
+      box-sizing: border-box;
+    }
+    .hive-showcase-lead {
+      margin-bottom: 14px;
+    }
+    .hive-showcase-desc {
+      font-size: 13.2px;
+      color: var(--olive-mid);
+      line-height: 1.68;
+      max-width: 880px;
+      margin-top: 4px;
+    }
+
+    
+    
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .hive-shell {
+      width: 100%;
+      min-width: 0;
+      padding: 4px 0;
+      color: var(--foreground, #2A3326);
+    }
+    .hive-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--card-border, rgba(42, 51, 38, 0.16));
+    }
+    .hive-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .hive-title {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: "Baskerville", "Georgia", "Noto Serif TC", serif;
+    }
+    .hive-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      font-size: 12px;
+      line-height: 1.25;
+      border-radius: 4px;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.18));
+      color: var(--muted-foreground, #4D5B46);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hive-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+    .hive-btn {
+      appearance: none;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.24));
+      background: var(--card, rgba(252, 251, 248, 0.88));
+      color: var(--foreground, #2A3326);
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 500;
+      min-height: 25px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .hive-btn:hover {
+      border-color: var(--foreground, #2A3326);
+    }
+    .hive-btn:focus-visible,
+    .floor-chip:focus-visible {
+      outline: 2px solid #2A3326;
+      outline-offset: 2px;
+    }
+    .hive-btn-accent {
+      background: #F4E3B2;
+      color: #2A3326;
+      border-color: #C68628;
+      font-weight: 600;
+    }
+    .hive-btn-accent:hover {
+      background: #ECCF82;
+    }
+    .hive-btn[aria-pressed="true"] {
+      background: #E8EDE4;
+      color: #2A3326;
+      border-color: #5C6E54;
+      font-weight: 600;
+    }
+    .hive-grid {
+      margin-top: 7px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      min-width: 0;
+    }
+    .canvas-stage-box {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.2));
+      overflow: hidden;
+      background: #F7F5EF;
+    }
+    #hiveCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+    .hive-side {
+      display: none;
+    }
+    .mobile-live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.18));
+      background: var(--card, rgba(252, 251, 248, 0.85));
+      font-size: 12px;
+      min-width: 0;
+    }
+    .mobile-live-tag {
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #F4E3B2;
+      color: #2A3326;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mobile-live-line {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--foreground, #2A3326);
+    }
+    @media (min-width: 640px) {
+      .hive-grid {
+        grid-template-columns: minmax(0, 66%) minmax(0, 34%);
+        gap: 10px;
+      }
+      .canvas-stage-box {
+        height: 356px;
+      }
+      .mobile-live-bar {
+        display: none;
+      }
+      .hive-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 356px;
+        min-width: 0;
+        overflow: hidden;
+        padding-left: 2px;
+      }
+    }
+    .side-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--card-border, rgba(42, 51, 38, 0.14));
+    }
+    .side-heading {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .floor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin: 5px 0;
+    }
+    .floor-chip {
+      appearance: none;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.22));
+      background: var(--card, rgba(252, 251, 248, 0.8));
+      color: var(--foreground, #2A3326);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.15;
+      min-height: 24px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .floor-chip.is-active {
+      background: #2A3326;
+      color: #FCFBF8;
+      border-color: #2A3326;
+      font-weight: 600;
+    }
+    .feed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      overflow: hidden;
+    }
+    .feed-card {
+      padding: 5px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border, rgba(42, 51, 38, 0.16));
+      background: var(--card, rgba(252, 251, 248, 0.88));
+      min-width: 0;
+    }
+    .feed-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .feed-speaker {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feed-floor-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: #EFEAE0;
+      color: #2A3326;
+      flex-shrink: 0;
+    }
+    .feed-msg {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--foreground, #2A3326);
+    }
+    .side-foot {
+      padding-top: 4px;
+      border-top: 1px solid var(--card-border, rgba(42, 51, 38, 0.14));
+      font-size: 12px;
+      line-height: 1.25;
+      color: var(--muted-foreground, #4D5B46);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+  
+    
+    
+    .hive-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+    .hive-title {
+      font-family: "Baskerville", "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      font-size: clamp(19px, 2.4vw, 27px);
+      font-weight: 400;
+    }
+    .colophon-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 5px 0 6px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #DCD6C8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: #7A766D;
+      text-transform: uppercase;
+    }
+    .dispatch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      background: #FCFBF8;
+      border: 1px solid #DCD6C8;
+    }
+    .dispatch-bar select {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid #DCD6C8;
+      background: #F7F5EF;
+      color: #2A3326;
+      min-height: 28px;
+    }
+    .dispatch-lbl {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #4D5B46;
+    }
+    @media (min-width: 640px) {
+      .canvas-stage-box { height: 540px !important; }
+      .hive-side { height: 540px !important; }
+    }
+    .roster-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #DCD6C8;
+    }
+    .roster-hdr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: #7A766D;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 6px;
+    }
+    .bee-card-btn {
+      text-align: left;
+      padding: 7px 9px;
+      background: #FCFBF8;
+      border: 1px solid #DCD6C8;
+      cursor: pointer;
+      color: #2A3326;
+      font-family: inherit;
+    }
+    .bee-card-btn:hover { border-color: #2A3326; background: #E8EDE4; }
+    .bee-card-fl { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #7A766D; }
+    .bee-card-nm { font-size: 12.2px; font-weight: 600; display: block; margin-top: 1px; }
+
+  
+    #beehiveSwarmShowcase .hive-shell {
+      max-width: none;
+      margin: 0;
+      padding: 14px 14px 16px;
+      background: var(--ivory);
+      border: 1px solid var(--sand-line);
+      overflow-x: clip;
+    }
+    #beehiveSwarmShowcase .hive-controls {
+      flex-wrap: wrap;
+    }
+    #beehiveSwarmShowcase .dispatch-bar select {
+      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 140px;
+    }
+    @media (max-width: 520px) {
+      #beehiveSwarmShowcase .hive-shell {
+        padding: 10px 10px 12px;
+      }
+      #beehiveSwarmShowcase .hive-title {
+        white-space: normal;
+        font-size: 17px;
+      }
+      #beehiveSwarmShowcase .dispatch-lbl {
+        margin-left: 0 !important;
+        width: 100%;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1008,6 +1433,7 @@
           <span class="dot-live"></span>
           <span id="hudTokenTxt">⚡ 實時 AI Token：待命（點擊下方風格或改寫即消耗雲端 LLM Token）</span>
         </div>
+        <button type="button" class="btn-linen" id="btnJumpBeehive" style="padding:4px 10px;font-size:11.3px;border-color:#C68628;background:#F4E3B2;color:#2A3326;font-weight:600;">🐝 7 層實時蜂巢櫥窗</button>
       </div>
     </div>
 
@@ -1428,6 +1854,84 @@ def complete_with_failover(api_key, static_rules, user_prompt):
         </div>
       </div>
     </div>
+
+
+    <!-- LIVE 7-TIER MULTI-AGENT SWARM BEEHIVE SHOWCASE -->
+    <section class="hive-showcase-wrap" id="beehiveSwarmShowcase" aria-labelledby="hiveTitle">
+      <div class="hive-showcase-lead">
+        <div class="eyebrow" id="hiveShowEyebrow">Solo Founder AI OS v10.9 &middot; 7 層 13 工蜂實時跨層傳粉與 Exit-2 防護櫥窗</div>
+        <p class="hive-showcase-desc" id="hiveShowDesc">一人公司點樣零冗員跑通全條產線？點擊下方畫布任意工蜂、樓層掣或自選跨層配對，實時觀察 6/F 首席蜂相至 G/F 零 Token 機房蜂經垂直飛行豎井跳 8 字擺尾舞交接花粉收據（內置 24 幕防重洗牌袋與 3/F 赤陶盾 Exit-2 攔截）。</p>
+      </div>
+      <div class="hive-shell" id="hiveApp">
+
+    <header class="hive-topbar">
+      <div class="hive-title-wrap">
+        <h2 class="hive-title" id="hiveTitle">臨海翠嵐閣 7 層實時蜂巢</h2>
+        <span class="hive-meta-pill" id="hiveMetaPill">13 蜂 · 24 幕 · 0 tok</span>
+      </div>
+      <div class="hive-controls" role="group" id="hiveToolbar" aria-label="蜂巢互動控制">
+        <button type="button" class="hive-btn hive-btn-accent" id="btnBurst">✦ 傳粉衝刺</button>
+        <button type="button" class="hive-btn" id="btnWake1F" aria-pressed="false">🔔 喚醒 1/F</button>
+        <button type="button" class="hive-btn" id="btnPause">⏸ 暫停</button>
+      </div>
+    </header>
+
+    <p class="visually-hidden" id="srHiveSummary" aria-live="polite"></p>
+
+        <div class="colophon-bar">
+      <span id="colophonLeft">DWG NO. IRS-HIVE-V1.0 | 60FPS CUBIC-BEZIER &amp; 8-WAGGLE ENGINE | 13 ARTISAN BEES</span>
+      <span id="colophonRight">PINTEREST 62,914-SCORE MOTION EDITION · 0 EXTERNAL CDN</span>
+    </div>
+    <section class="dispatch-bar" aria-label="Custom Bee Flight Dispatcher">
+      <span class="dispatch-lbl" id="dispLbl">指定跨層傳粉傾偈：</span>
+      <select id="selFromBee" aria-label="Visitor Bee"></select>
+      <span class="dispatch-lbl">-&gt;</span>
+      <select id="selToBee" aria-label="Host Bee"></select>
+      <button type="button" class="hive-btn hive-btn-accent" id="btnPairFly">派飛交流</button>
+      <button type="button" class="hive-btn" id="btnTestPoison">紅隊試毒攔截</button>
+      <button type="button" class="hive-btn" id="btnHarvestLive">採集 GitHub / 雲端真花蜜</button>
+      <span class="dispatch-lbl" id="liveHarvestReadout" style="margin-left:auto;">就緒（24 幕防重洗牌袋）</span>
+    </section>
+    <div class="hive-grid">
+      <div class="canvas-stage-box">
+        <canvas id="hiveCanvas" role="img" aria-label="臨海翠嵐閣七層切面蜂巢實時動畫"></canvas>
+      </div>
+
+      <aside class="hive-side" id="hiveSidePanel" aria-label="實時蜂群對話泡泡流">
+        <div>
+          <div class="side-head">
+            <h3 class="side-heading" id="feedHeading">實時蜂群對話泡泡流</h3>
+            <span class="hive-meta-pill" id="bagReadout">S01 · 20/24</span>
+          </div>
+          <div class="floor-strip" id="floorRoster" role="group" aria-label="樓層快捷召喚">
+            <button type="button" class="floor-chip is-active" data-floor="6/F">6/F</button>
+            <button type="button" class="floor-chip" data-floor="5/F">5/F</button>
+            <button type="button" class="floor-chip" data-floor="4/F">4/F</button>
+            <button type="button" class="floor-chip" data-floor="3/F">3/F</button>
+            <button type="button" class="floor-chip" data-floor="2/F">2/F</button>
+            <button type="button" class="floor-chip" data-floor="1/F">1/F</button>
+            <button type="button" class="floor-chip" data-floor="G/F">G/F</button>
+          </div>
+        </div>
+
+        <ul class="feed-list" id="dialogueFeedList" role="list"></ul>
+
+        <div class="side-foot" id="routeFooter">點擊畫布任意蜜蜂即刻跨層飛行交流</div>
+      </aside>
+
+      <div class="mobile-live-bar" id="mobileStatusBar">
+        <span class="mobile-live-tag" id="mobileSpeakerTag">6/F COO</span>
+        <span class="mobile-live-line" id="mobileSpeechLine">私密黑盒倉已經物理斷網，外發署名鎖實囉。</span>
+        <button type="button" class="hive-btn" id="btnMobileStep" aria-label="Next scene">⏭</button>
+      </div>
+    </div>
+    <section class="roster-section">
+      <div class="roster-hdr" id="rosterHdr">13 隻專職工蜂圖鑑（點擊任意工蜂即刻跨層起飛傾偈）</div>
+      <div class="roster-grid" id="beeRosterGrid"></div>
+    </section>
+  
+      </div>
+    </section>
 
     <footer class="atelier-footer">
       <div>
@@ -2796,6 +3300,16 @@ def complete_with_failover(api_key, static_rules, user_prompt):
           ? 'Install Botanical OKLCH Tokens + Free AgentShield + 4-IDE Surgical Diff Hooks:'
           : '將「歐陸韓系 OKLCH + AgentShield + 4-IDE 防偷刪雙鉤子」一鍵裝入 Claude / Cursor / Antigravity / Codex：');
         setTxt_('toastEl', en ? 'Copied' : '已複製');
+        setTxt_('btnJumpBeehive', en ? '🐝 Live 7-Tier Swarm' : '🐝 7 層實時蜂巢櫥窗');
+        setTxt_('hiveShowEyebrow', en
+          ? 'Solo Founder AI OS v10.9 · Live 7-Tier 13-Bee Multi-Agent Swarm Cutaway'
+          : 'Solo Founder AI OS v10.9 · 7 層 13 工蜂實時跨層傳粉與 Exit-2 防護櫥窗');
+        setTxt_('hiveShowDesc', en
+          ? 'How does a solo founder run an entire software house? Click any artisan bee, floor chip, or custom pair flight below to watch 6/F Strategy down to G/F 0-Token Cron bank through vertical shafts in figure-8 waggle handoffs (24-scene non-repeating shuffle bag + 3/F Exit-2 shield).'
+          : '一人公司點樣零冗員跑通全條產線？點擊下方畫布任意工蜂、樓層掣或自選跨層配對，實時觀察 6/F 首席蜂相至 G/F 零 Token 機房蜂經垂直飛行豎井跳 8 字擺尾舞交接花粉收據（內置 24 幕防重洗牌袋與 3/F 赤陶盾 Exit-2 攔截）。');
+        if (window.__ATELIER_SET_HIVE_LANG__) {
+          window.__ATELIER_SET_HIVE_LANG__(l);
+        }
 
         evaluateHarmony(codeInput.value);
         evaluatePostToolHook(document.getElementById('hookDiffInput').value);
@@ -2805,6 +3319,20 @@ def complete_with_failover(api_key, static_rules, user_prompt):
 
       document.getElementById('btnHk').addEventListener('click', function() { setLang('hk'); });
       document.getElementById('btnEn').addEventListener('click', function() { setLang('en'); });
+      var btnJumpHive = document.getElementById('btnJumpBeehive');
+      if (btnJumpHive) {
+        btnJumpHive.addEventListener('click', function() {
+          var sec = document.getElementById('beehiveSwarmShowcase');
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.__ATELIER_HIVE_BURST__) window.__ATELIER_HIVE_BURST__();
+        });
+      }
+      if (window.location.hash && /swarm|beehive|hive/i.test(window.location.hash)) {
+        setTimeout(function() {
+          var sec = document.getElementById('beehiveSwarmShowcase');
+          if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 60);
+      }
       codeInput.addEventListener('input', function() {
         lastRawInput = codeInput.value;
         evaluateHarmony(codeInput.value);
@@ -2829,6 +3357,2567 @@ def complete_with_failover(api_key, static_rules, user_prompt):
         }
       } catch (le) {}
     })();
+  </script>
+
+  <script>
+  (function () {
+
+    "use strict";
+
+    /* 1. Embedded Verified Multi-Turn Dialogue Corpus (24 Scenes · 55 Unique HK + 55 Unique EN Lines) */
+    const BEES_META = [
+      { id: "coo", floor: "6/F", fi: 6, hk: "首席蜂相 COO", en: "Royal Advisor COO", shortHk: "首席蜂相", shortEn: "COO Bee", dormant: false, homeX: 270, homeY: 75, scale: 1.18 },
+      { id: "musk", floor: "5/F", fi: 5, hk: "馬斯克蜂皇主帥", en: "Commander Musk Bee", shortHk: "蜂皇主帥", shortEn: "Musk Bee", dormant: false, homeX: 168, homeY: 124, scale: 1.14 },
+      { id: "yoga", floor: "5/F", fi: 5, hk: "靜心蓮花蜂", en: "Calm Lotus Yoga Bee", shortHk: "靜心蓮花蜂", shortEn: "Yoga Bee", dormant: false, homeX: 364, homeY: 123, scale: 1.00 },
+      { id: "cmo", floor: "4/F", fi: 4, hk: "採蜜策略蜂 CMO", en: "Nectar Strategy CMO", shortHk: "策略蜂 CMO", shortEn: "CMO Bee", dormant: false, homeX: 154, homeY: 173, scale: 1.04 },
+      { id: "tech", floor: "4/F", fi: 4, hk: "機關工蜂 Tech", en: "OKLCH Mechanic Tech", shortHk: "機關蜂 Tech", shortEn: "Tech Bee", dormant: false, homeX: 338, homeY: 173, scale: 1.06 },
+      { id: "copy", floor: "3/F", fi: 3, hk: "毒舌釀蜜總編蜂", en: "Poison-Quill Editor", shortHk: "毒舌總編蜂", shortEn: "Editor Bee", dormant: false, homeX: 160, homeY: 222, scale: 1.04 },
+      { id: "court", floor: "3/F", fi: 3, hk: "紅隊虎頭守衛蜂", en: "Exit-2 Hornet Guard", shortHk: "虎頭守衛蜂", shortEn: "Guard Bee", dormant: false, homeX: 344, homeY: 222, scale: 1.14 },
+      { id: "art", floor: "2/F", fi: 2, hk: "漢南洞雕蠟美術蜂", en: "Hannam Wax Art Bee", shortHk: "雕蠟美術蜂", shortEn: "Art Bee", dormant: false, homeX: 188, homeY: 271, scale: 1.05 },
+      { id: "deck_ccms", floor: "1/F", fi: 1, hk: "寬屏控室封蠟蜂", en: "ISA-101 Screen Bee", shortHk: "控室封蠟蜂", shortEn: "ISA-101 Bee", dormant: true, homeX: 138, homeY: 320, scale: 0.95 },
+      { id: "prop", floor: "1/F", fi: 1, hk: "立面越頂封蠟蜂", en: "7-Tier Clearance Bee", shortHk: "立面封蠟蜂", shortEn: "3D View Bee", dormant: true, homeX: 228, homeY: 320, scale: 0.95 },
+      { id: "bazi", floor: "1/F", fi: 1, hk: "七維反奉承封蠟蜂", en: "7D Anti-Flattery Bee", shortHk: "反奉承封蠟蜂", shortEn: "7D Oracle", dormant: true, homeX: 318, homeY: 320, scale: 0.95 },
+      { id: "cron", floor: "G/F", fi: 0, hk: "零 Token 釀蜜機房蜂", en: "0-Token Cron Bee", shortHk: "零燃耗機房蜂", shortEn: "Cron Bee", dormant: false, homeX: 192, homeY: 368, scale: 1.05 },
+      { id: "quant", floor: "G/F", fi: 0, hk: "爆星雷達偵察蜂", en: "Viral Radar Scout Bee", shortHk: "爆星偵察蜂", shortEn: "Radar Bee", dormant: true, homeX: 342, homeY: 368, scale: 1.05 }
+    ];
+
+    const SCENES_DATA = [
+      {"id": "S01", "req": 0, "v": "coo", "h": "musk", "ff": "6/F", "tf": "5/F", "pkt": "airgap_whitelist_seal", "turns": [{"s": "coo", "f": "5/F", "hk": "私密黑盒倉已經物理斷網，外發署名鎖實囉。", "en": "Air-gap whitelist is sealed, and our public org name stays clean."}, {"s": "musk", "f": "5/F", "hk": "好，零私隱外洩先至可以放手全速衝產線。", "en": "Good. Zero privacy leaks means we ship at full velocity."}]},
+      {"id": "S02", "req": 0, "v": "musk", "h": "coo", "ff": "5/F", "tf": "6/F", "pkt": "trimmed_relay_spec", "turns": [{"s": "musk", "f": "6/F", "hk": "五步工程法第一刀，砍晒三層套娃盒同廢步驟啦。", "en": "Step one of the algorithm: delete triple-nested boxes now."}, {"s": "coo", "f": "6/F", "hk": "砍剩單線直通車，閒置耗電即刻跌到零喎。", "en": "Trimmed to a straight relay, so idle token burn hits zero."}, {"s": "musk", "f": "6/F", "hk": "最勁嘅工序就係根本唔應該存在嘅工序。", "en": "The best process step is the bloated one you deleted."}]},
+      {"id": "S03", "req": 0, "v": "coo", "h": "musk", "ff": "6/F", "tf": "5/F", "pkt": "toc_78_opens_audit", "turns": [{"s": "coo", "f": "5/F", "hk": "互動頁開咗 78 次，樽頸卡喺 $0 試飲蜜糖入口喎。", "en": "78 studio opens logged; our bottleneck sits at the $0 starter."}, {"s": "musk", "f": "5/F", "hk": "擺粒一鍵複製安裝掣上枱面，唔好要人搵囉。", "en": "Put one-click npx copy right up front so builders try it fast."}]},
+      {"id": "S04", "req": 0, "v": "coo", "h": "musk", "ff": "6/F", "tf": "5/F", "pkt": "quota_headroom_25pct", "turns": [{"s": "coo", "f": "5/F", "hk": "五小時配額留足兩成半水位，雙護欄好穩陣㗎。", "en": "Five-hour quota keeps 25% headroom; both buffers stay green."}, {"s": "musk", "f": "5/F", "hk": "粗重巡檢交晒畀 G/F 零燃耗機房做就啱啦。", "en": "Offload routine patrols to G/F zero-token scripts every time."}]},
+      {"id": "S05", "req": 0, "v": "cmo", "h": "musk", "ff": "4/F", "tf": "5/F", "pkt": "beta_2_48_price_lock", "turns": [{"s": "cmo", "f": "5/F", "hk": "Beta(2,48) 未夠樣本，$19/$49 企硬唔劈價。", "en": "Beta(2,48) sample is early; hold $19/$49 steady, no panic cuts."}, {"s": "musk", "f": "5/F", "hk": "胡亂減價只會招惹退錢黨，用真代碼贏口碑啦。", "en": "Panic discounts invite refund drama; earn trust with real code."}, {"s": "cmo", "f": "5/F", "hk": "先試零元指令再買單，爭議率壓低過 0.75% 㗎。", "en": "Verify the $0 CLI first, keeping Stripe disputes below 0.75%."}]},
+      {"id": "S06", "req": 0, "v": "tech", "h": "musk", "ff": "4/F", "tf": "5/F", "pkt": "commit_921c002_bundle", "turns": [{"s": "tech", "f": "5/F", "hk": "v10.9 四端鉤子 921c002 推咗上雲，零外網依賴㗎。", "en": "Shipped v10.9 4-IDE hooks at 921c002 with zero external CDNs."}, {"s": "musk", "f": "5/F", "hk": "斷網照跑無誤先係真功夫，唔使靠外人伺服器。", "en": "Offline-first resilience beats fragile third-party scripts."}]},
+      {"id": "S07", "req": 0, "v": "musk", "h": "tech", "ff": "5/F", "tf": "4/F", "pkt": "protojson_deny_bridge", "turns": [{"s": "musk", "f": "4/F", "hk": "Antigravity 撞非零退出碼會漏招放行，封死未呀？", "en": "Antigravity fails open on Exit 2; did the bridge seal that leak?"}, {"s": "tech", "f": "4/F", "hk": "橋接器吐 {\"decision\":\"deny\"}，零漏網囉。", "en": "Wrapped! It exits 0 and emits camelCase {\"decision\":\"deny\"}."}]},
+      {"id": "S08", "req": 0, "v": "musk", "h": "tech", "ff": "5/F", "tf": "4/F", "pkt": "cursor_v1_hook_spec", "turns": [{"s": "musk", "f": "4/F", "hk": "Cursor 改完檔成日偷偷塞膠味色碼，鉤實咗未？", "en": "Cursor loves sneaking dark slop on edits; is our hook armed?"}, {"s": "tech", "f": "4/F", "hk": "Cursor v1 鎖死 afterFileEdit，落筆即審㗎。", "en": "Cursor v1 afterFileEdit fires our unslop guard on every save."}, {"s": "cmo", "f": "4/F", "hk": "一貼即裝四端防護，開發者試完實會回頭買單。", "en": "One-paste 4-IDE setup turns cold builders into loyal buyers."}]},
+      {"id": "S09", "req": 0, "v": "tech", "h": "court", "ff": "4/F", "tf": "3/F", "pkt": "agentshield_deny_rules", "turns": [{"s": "tech", "f": "3/F", "hk": "閘門攔死 bg-zinc-" + "950 同 Bash(*) 權限漏洞。", "en": "Our pre-write hook now blocks bg-zinc-" + "950 and Bash(*) wildcards."}, {"s": "court", "f": "3/F", "hk": "十二陪審蜂試過晒，違規即鎖赤陶紅牌兼開藥方。", "en": "All 12 jurors tested it: violations latch terracotta plus fixes."}]},
+      {"id": "S10", "req": 0, "v": "court", "h": "tech", "ff": "3/F", "tf": "4/F", "pkt": "codex_agents_md_receipt", "turns": [{"s": "court", "f": "4/F", "hk": "Codex 當 @CLAUDE.md 透明㗎，獨立拆台驗過未？", "en": "Codex ignores @CLAUDE.md imports; did your standalone spec pass?"}, {"s": "tech", "f": "4/F", "hk": "轉咗自足檔，實測 38/38 PASS_EXIT_0 全過！", "en": "Switched to self-contained AGENTS.md: 38/38 PASS_EXIT_0 clean!"}]},
+      {"id": "S11", "req": 0, "v": "copy", "h": "tech", "ff": "3/F", "tf": "4/F", "pkt": "dash_stripper_hex_shield", "turns": [{"s": "copy", "f": "4/F", "hk": "英文稿一出現機械破折號就露晒 AI 底，幫手閘住佢。", "en": "One mechanical dash screams AI slop; strip every dash outbound."}, {"s": "tech", "f": "4/F", "hk": "出街鉤子清零破折號，仲豁免埋 #F7F5EF 色碼標籤。", "en": "Outbound hook strips dashes while exempting #F7F5EF hex codes."}, {"s": "copy", "f": "4/F", "hk": "靚呀，燕麥亞麻色碼唔會再畀濾網誤殺變空括號囉。", "en": "Clean save! Oat Linen hex tags will never get mangled again."}]},
+      {"id": "S12", "req": 0, "v": "court", "h": "musk", "ff": "3/F", "tf": "5/F", "pkt": "chromium_38_38_seal", "turns": [{"s": "court", "f": "5/F", "hk": "實機點擊驗完，38/38 PASS_EXIT_0 零超界！", "en": "Headless 390px click oracle certified 38/38 PASS_EXIT_0 clean."}, {"s": "musk", "f": "5/F", "hk": "零跳過零空心綠燈，呢張真收據夠晒硬淨。", "en": "Zero skipped assertions and zero hollow checks. Ship it live."}]},
+      {"id": "S13", "req": 0, "v": "art", "h": "copy", "ff": "2/F", "tf": "3/F", "pkt": "oklch_1080x1350_plates", "turns": [{"s": "art", "f": "3/F", "hk": "拆咗 10,876 收藏神圖，1080x1350 零圓角出爐。", "en": "Distilled a 10,876-save pin into unboxed 1080x1350 OKLCH plates."}, {"s": "copy", "f": "3/F", "hk": "29,041 分爆款基因配八成留白，隻字即刻有呼吸感喎。", "en": "That 29,041-score layout gives my serif lines room to breathe."}, {"s": "art", "f": "3/F", "hk": "飛走晒膠囊貼紙，純燕麥蜜蠟底色夠晒耐睇㗎。", "en": "Zero pill stickers left, only tactile beeswax and olive ink."}]},
+      {"id": "S14", "req": 0, "v": "art", "h": "yoga", "ff": "2/F", "tf": "5/F", "pkt": "leg4_calm_ux_proof", "turns": [{"s": "art", "f": "5/F", "hk": "第四棒蜜蠟色票排好晒，請蓮花蜂過目收尾體感啦。", "en": "Leg 4 beeswax plates are set; ready for your calm UX check."}, {"s": "yoga", "f": "5/F", "hk": "刪走兩句催買硬銷字，心平氣和擺真貨自然有人賞識。", "en": "Trimmed two pushy sales phrases so builders can read in peace."}]},
+      {"id": "S15", "req": 0, "v": "yoga", "h": "copy", "ff": "5/F", "tf": "3/F", "pkt": "calm_breathing_rhythm", "turns": [{"s": "yoga", "f": "3/F", "hk": "咪寫倒數恐嚇字眼啦，好產品唔使靠製造焦慮賣錢。", "en": "Skip fake urgency timers; strong tools never beg with anxiety."}, {"s": "copy", "f": "3/F", "hk": "放心啦，我淨係寸行內假大空，對真用家好溫柔㗎。", "en": "Agreed. We mock industry bloat, never the builders reading us."}]},
+      {"id": "S16", "req": 0, "v": "copy", "h": "art", "ff": "3/F", "tf": "2/F", "pkt": "track_purity_99pt_audit", "turns": [{"s": "copy", "f": "2/F", "hk": "英文海報半粒中文字都唔准漏，九十九分閘門睇實㗎。", "en": "Zero CJK characters in English slides; my 99-point gate checks."}, {"s": "art", "f": "2/F", "hk": "四張 1080x1350 全純英文，橄欖墨對比仲過埋 12:1。", "en": "All four 1080x1350 plates are pure English at 12:1 AAA contrast."}]},
+      {"id": "S17", "req": 0, "v": "cron", "h": "cmo", "ff": "G/F", "tf": "4/F", "pkt": "ready_to_post_15_jars", "turns": [{"s": "cron", "f": "4/F", "hk": ":12 心跳零燃耗，15 樽 READY_TO_POST 就緒。", "en": "Hourly :12 0-token tick passed; 15 READY_TO_POST jars queued."}, {"s": "cmo", "f": "4/F", "hk": "Threads 同 X 同 IG 三線準時派蜜，唔燒半粒配額。", "en": "Threads, X, and IG ship on schedule with zero LLM tokens spent."}]},
+      {"id": "S18", "req": 0, "v": "cron", "h": "coo", "ff": "G/F", "tf": "6/F", "pkt": "vol36_watchdog_digest", "turns": [{"s": "cron", "f": "6/F", "hk": "機房半小時巡航一次，隔夜 Vol 36 新花粉已經吸收入庫。", "en": "30-min 0-token watchdog is green, and Vol 36 pollen is synced."}, {"s": "coo", "f": "6/F", "hk": "萬一超過七十五分鐘斷跳，識唔識自動敲鐘自癒先？", "en": "If a heartbeat lags past 75 minutes, does self-heal kick in?"}, {"s": "cron", "f": "6/F", "hk": "即刻觸發雲端脈衝補跳，九十秒快取盾仲擋埋流量洪峰。", "en": "Auto-pulse heals it fast, backed by a 90-second cache shield."}]},
+      {"id": "S19", "req": 0, "v": "cmo", "h": "cron", "ff": "4/F", "tf": "G/F", "pkt": "telemetry_98_78_sync", "turns": [{"s": "cmo", "f": "G/F", "hk": "累計派咗 98 樽蜜糖帖，帶動 78 次實機試玩開啟喎。", "en": "98 nectar posts shipped so far, driving 78 live studio opens."}, {"s": "cron", "f": "G/F", "hk": "每條收據寫入兩百格游標環，保證蜂巢永唔重播舊話。", "en": "Logged in our 200-ID cursor ring so no bee repeats stale lines."}]},
+      {"id": "S20", "req": 0, "v": "cron", "h": "copy", "ff": "G/F", "tf": "3/F", "pkt": "vol36_pollen_packet", "turns": [{"s": "cron", "f": "3/F", "hk": "Vol 36 晨早情報提純好啦，交畀三樓釀今日十點毒舌蜜。", "en": "Fresh Vol 36 radar pollen arrived for your 10:00 HKT roast."}, {"s": "copy", "f": "3/F", "hk": "收到，即刻剔走吹水泡沫，釀一樽三層三文治金句出街。", "en": "On it. Trimming the hype into a crisp three-layer builder post."}]},
+      {"id": "S21", "req": 1, "v": "bazi", "h": "musk", "ff": "1/F", "tf": "5/F", "pkt": "anti_flattery_7d_mirror", "turns": [{"s": "bazi", "f": "5/F", "hk": "敲醒封蠟講句真話：終身反奉承，零回報花巧嘢全砍。", "en": "Wax cap unsealed: anti-flattery law says cut zero-ROI gimmicks."}, {"s": "musk", "f": "5/F", "hk": "啱聽，報喜唔報憂最害人，留返真數據做決策。", "en": "Truth over flattery every day. Only hard telemetry earns a vote."}]},
+      {"id": "S22", "req": 1, "v": "prop", "h": "art", "ff": "1/F", "tf": "2/F", "pkt": "seven_tier_sightline", "turns": [{"s": "prop", "f": "2/F", "hk": "七層蜂巢立面越頂驗妥，1/F 同 G/F 分層清清楚楚。", "en": "7-tier comb clearance passed; 1/F and G/F sit on separate slabs."}, {"s": "art", "f": "2/F", "hk": "飛行豎井視線零遮擋，蜜蜂穿梭七層都唔會撞板囉。", "en": "Sightlines stay wide open so bees bank cleanly across all tiers."}]},
+      {"id": "S23", "req": 1, "v": "deck_ccms", "h": "court", "ff": "1/F", "tf": "3/F", "pkt": "isa101_quiet_latch", "turns": [{"s": "deck_ccms", "f": "3/F", "hk": "按 ISA-101 控室紀律，無事全靜音，有事只亮赤陶紅。", "en": "ISA-101 discipline: quiet when green, terracotta only on faults."}, {"s": "court", "f": "3/F", "hk": "零霓虹亂閃，一著赤陶色就知真係撞正 Exit 2 攔截。", "en": "Zero blinking noise, so a terracotta latch always means Exit 2."}]},
+      {"id": "S24", "req": 1, "v": "quant", "h": "coo", "ff": "G/F", "tf": "6/F", "pkt": "pinterest_62k_motion_radar", "turns": [{"s": "quant", "f": "6/F", "hk": "爆星雷達報到：篩出 62,914 分植物動畫同 GitHub 熱榜！", "en": "Viral Radar check: mined a 62,914-score motion pin plus GitHub trends!"}, {"s": "coo", "f": "6/F", "hk": "零 API 費直取高收藏神圖，轉交二樓雕蠟蜂提純 OKLCH。", "en": "Zero-key high-save scouting feeds 2/F straight into OKLCH plates."}, {"s": "quant", "f": "6/F", "hk": "低過萬分門檻寧願繼續封蠟靜守，絕唔塞垃圾入巢。", "en": "Below our 10k-score floor we stay under wax and block noisy slop."}]}
+    ];
+
+    const WAX_CAPS_DATA = {
+      deck_ccms: { scene: "S23", zz: { hk: "zZ 封蠟靜眠中，敲巢喚醒 1/F 先開控室尺。", en: "zZ Sealed in 0-token wax; tap Wake 1/F for ISA-101 audit." } },
+      prop: { scene: "S22", zz: { hk: "zZ 封蠟靜眠中，敲巢喚醒 1/F 先驗七層視線。", en: "zZ Sealed in 0-token wax; tap Wake 1/F for 7-tier check." } },
+      bazi: { scene: "S21", zz: { hk: "zZ 封蠟靜修中，敲巢喚醒 1/F 先開反奉承鏡。", en: "zZ Sealed in 0-token wax; tap Wake 1/F for blunt 7D truth." } },
+      quant: { scene: "S24", zz: { hk: "zZ 雷達封蠟靜守，只篩過萬分爆星圖同真 Commit。", en: "zZ Sealed under 0-token wax, filtering for 10k+ viral pins only." } }
+    };
+
+    const UI_STRINGS = {
+      hk: {
+        htmlLang: "zh-HK",
+        docTitle: "臨海翠嵐閣 7 層實時蜂巢 | IR Sovereign Group",
+        title: "臨海翠嵐閣 7 層實時蜂巢",
+        metaPill: (n) => `13 蜂 · ${n} 幕 · 0 tok`,
+        toolbarAria: "蜂巢互動控制",
+        canvasAria: "臨海翠嵐閣七層切面蜂巢實時動畫",
+        sideAria: "實時蜂群對話泡泡流",
+        floorAria: "樓層快捷召喚",
+        burst: "✦ 傳粉衝刺",
+        wake1f: "🔔 喚醒 1/F",
+        pause: "⏸ 暫停",
+        play: "▶ 繼續",
+        langBtn: "EN",
+        langAria: "Switch to English",
+        feedHeading: "實時蜂群對話泡泡流",
+        nextAria: "下一幕對話",
+        footerRoute: (sid, ff, vName, tf, hName, pkt) => `${sid} · ${ff} ${vName} -> ${tf} ${hName} (${pkt})`,
+        srSummary: (sid, vName, hName, line1, line2, wake) =>
+          `臨海翠嵐閣七層實時蜂巢總覽：共十三隻專職工蜂駐守六樓至地面機房。當前場景 ${sid}，由 ${vName} 飛往 ${hName} 進行八字擺尾傳粉交流。最新對話：${line1} ${line2} 一樓封蠟狀態：${wake ? "已喚醒" : "零燃耗靜眠中"}。`
+      },
+      en: {
+        htmlLang: "en",
+        docTitle: "7-Tier Live Swarm Nest | IR Sovereign Group",
+        title: "7-Tier Live Swarm Nest",
+        metaPill: (n) => `13 Bees · ${n} Scenes · 0 tok`,
+        toolbarAria: "Beehive interactive controls",
+        canvasAria: "7-Tier cutaway botanical beehive live swarm canvas",
+        sideAria: "Live Bee Dialogue Feed",
+        floorAria: "Quick floor flight triggers",
+        burst: "✦ Swarm Relay",
+        wake1f: "🔔 Wake 1/F",
+        pause: "⏸ Pause",
+        play: "▶ Play",
+        langBtn: "粵",
+        langAria: "Switch to Cantonese",
+        feedHeading: "Live Bee Dialogue Feed",
+        nextAria: "Next dialogue scene",
+        footerRoute: (sid, ff, vName, tf, hName, pkt) => `${sid} · ${ff} ${vName} -> ${tf} ${hName} (${pkt})`,
+        srSummary: (sid, vName, hName, line1, line2, wake) =>
+          `7-Tier Live Swarm Nest overview: 13 custom-rigged artisan bees across 6/F Crown Dome down to G/F Extractor Plinth. Active scene ${sid}: ${vName} flying to ${hName} with figure-8 waggle pollen handoff. Dialogue: ${line1} ${line2} 1/F brood pods: ${wake ? "awake and flying" : "sealed in 0-token wax"}.`
+      }
+    };
+
+    /* 2. Logical Stage & Runtime State */
+    const STAGE_W = 520;
+    const STAGE_H = 412;
+    const FLOORS_GEOM = [
+      { floor: "6/F", fi: 6, yTop: 50, yBot: 95, xL: 146, xR: 374 },
+      { floor: "5/F", fi: 5, yTop: 100, yBot: 145, xL: 88, xR: 432 },
+      { floor: "4/F", fi: 4, yTop: 150, yBot: 195, xL: 88, xR: 432 },
+      { floor: "3/F", fi: 3, yTop: 200, yBot: 245, xL: 88, xR: 432 },
+      { floor: "2/F", fi: 2, yTop: 250, yBot: 294, xL: 88, xR: 432 },
+      { floor: "1/F", fi: 1, yTop: 299, yBot: 343, xL: 88, xR: 432 },
+      { floor: "G/F", fi: 0, yTop: 348, yBot: 392, xL: 88, xR: 432 }
+    ];
+
+    const prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let curLang = "hk";
+    let isPaused = prefersReduced;
+    let wake1F = false;
+    let waxOpenAnim = 0; // 0 = sealed, 1 = open
+    let simClock = 0;    // seconds
+    let rafFrameCount = 0;
+    let lastTs = 0;
+    let hoveredBeeId = null;
+
+    const beeMap = Object.create(null);
+    const beesState = BEES_META.map((b, idx) => {
+      const st = {
+        ...b,
+        x: b.homeX,
+        y: b.homeY,
+        vx: 0,
+        vy: 0,
+        facing: idx % 2 === 0 ? 1 : -1,
+        bank: 0,
+        lift: 0,
+        wagglePhase: 0,
+        isFlying: false,
+        isWaggling: false,
+        trail: [],
+        phaseOffset: idx * 0.73
+      };
+      beeMap[b.id] = st;
+      return st;
+    });
+
+    /* 3. Fisher-Yates Ring-Guarded Shuffle-Bag (no_repeat_window: 20) */
+    const NO_REPEAT_WINDOW = 20;
+    let shuffleBag = [];
+    let recentHistory = [];
+
+    function getEligibleScenes() {
+      return wake1F ? SCENES_DATA.slice() : SCENES_DATA.filter((s) => s.req === 0);
+    }
+
+    function refillShuffleBag() {
+      const pool = getEligibleScenes().map((s) => s.id);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      const effW = Math.min(NO_REPEAT_WINDOW, Math.max(1, pool.length - 4));
+      const simHist = recentHistory.slice(-effW);
+      for (let pos = 0; pos < pool.length; pos++) {
+        const win = simHist.slice(-effW);
+        if (win.indexOf(pool[pos]) !== -1) {
+          for (let sw = pos + 1; sw < pool.length; sw++) {
+            if (win.indexOf(pool[sw]) === -1) {
+              const t = pool[pos];
+              pool[pos] = pool[sw];
+              pool[sw] = t;
+              break;
+            }
+          }
+        }
+        simHist.push(pool[pos]);
+      }
+      shuffleBag = pool;
+    }
+
+    function drawNextScene(preferredBeeId, preferredFloor) {
+      const eligible = getEligibleScenes();
+      if (preferredBeeId) {
+        const matches = eligible.filter((s) => s.v === preferredBeeId || s.h === preferredBeeId);
+        if (matches.length > 0) {
+          const unseen = matches.filter((s) => recentHistory.slice(-6).indexOf(s.id) === -1);
+          const pickPool = unseen.length > 0 ? unseen : matches;
+          const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+          recordSceneHistory(chosen.id);
+          return chosen;
+        }
+      }
+      if (preferredFloor) {
+        const fMatches = eligible.filter((s) => s.tf === preferredFloor || s.ff === preferredFloor);
+        if (fMatches.length > 0) {
+          const unseenF = fMatches.filter((s) => recentHistory.slice(-6).indexOf(s.id) === -1);
+          const pickF = unseenF.length > 0 ? unseenF : fMatches;
+          const chosenF = pickF[Math.floor(Math.random() * pickF.length)];
+          recordSceneHistory(chosenF.id);
+          return chosenF;
+        }
+      }
+      if (shuffleBag.length === 0) refillShuffleBag();
+      const nextId = shuffleBag.shift();
+      recordSceneHistory(nextId);
+      return SCENES_DATA.find((s) => s.id === nextId) || eligible[0];
+    }
+
+    function recordSceneHistory(sceneId) {
+      recentHistory.push(sceneId);
+      if (recentHistory.length > 200) recentHistory.shift();
+    }
+
+    /* 4. Flight Director, Pollen Packets, Particles & Spring Speech Bubbles */
+    let activeFlight = null;
+    let activeBubbles = []; // max 2 concurrent bubbles
+    let pollenPackets = [];
+    let motes = [];
+    let ripples = [];
+    let feedEntries = []; // max 4 items shown in right-column feed
+
+    function chooseShaftX(fiA, fiB) {
+      const lo = Math.min(fiA, fiB);
+      if (lo <= 1) return 404; // East Express Shaft reaches 4/F <-> G/F cleanly
+      return 260;              // Central Waggle Atrium connects 6/F <-> 2/F
+    }
+
+    function cubicBezier(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      const mt2 = mt * mt;
+      const t2 = t * t;
+      return {
+        x: mt2 * mt * p0.x + 3 * mt2 * t * p1.x + 3 * mt * t2 * p2.x + t2 * t * p3.x,
+        y: mt2 * mt * p0.y + 3 * mt2 * t * p1.y + 3 * mt * t2 * p2.y + t2 * t * p3.y,
+        dx: 3 * mt2 * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t2 * (p3.x - p2.x),
+        dy: 3 * mt2 * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t2 * (p3.y - p2.y)
+      };
+    }
+
+    function resetPreviousVisitor() {
+      if (activeFlight && activeFlight.visitor) {
+        const v = activeFlight.visitor;
+        v.x = v.homeX;
+        v.y = v.homeY;
+        v.isFlying = false;
+        v.isWaggling = false;
+        v.bank = 0;
+        v.lift = 0;
+        v.trail = [];
+      }
+    }
+
+    function pushFeedTurn(scene, turnObj) {
+      const entry = {
+        key: `${scene.id}-${turnObj.s}-${ feedEntries.length }-${Math.round(simClock * 100)}`,
+        sceneId: scene.id,
+        speakerId: turnObj.s,
+        floor: turnObj.f,
+        hk: turnObj.hk,
+        en: turnObj.en,
+        pkt: scene.pkt
+      };
+      feedEntries.unshift(entry);
+      if (feedEntries.length > 4) feedEntries.length = 4;
+      renderFeedDOM();
+    }
+
+    function spawnSpeechBubble(scene, turnObj, holdDur) {
+      activeBubbles = activeBubbles.filter((b) => b.speakerId !== turnObj.s);
+      while (activeBubbles.length >= 2) {
+        activeBubbles.shift();
+      }
+      activeBubbles.push({
+        sceneId: scene.id,
+        speakerId: turnObj.s,
+        floor: turnObj.f,
+        hk: turnObj.hk,
+        en: turnObj.en,
+        age: 0,
+        hold: holdDur || 2.8,
+        scale: prefersReduced ? 1 : 0.25,
+        vel: 0,
+        rect: { x: 0, y: 0, w: 0, h: 0 }
+      });
+      pushFeedTurn(scene, turnObj);
+    }
+
+    function launchPollenArc(fromX, fromY, toX, toY, targetBeeId) {
+      pollenPackets.push({
+        x0: fromX,
+        y0: fromY,
+        x1: toX,
+        y1: toY,
+        t: 0,
+        dur: 0.46,
+        targetBeeId: targetBeeId || null
+      });
+      for (let i = 0; i < 7; i++) {
+        const ang = (Math.PI * 2 * i) / 7 + Math.random() * 0.4;
+        const spd = 16 + Math.random() * 24;
+        motes.push({
+          x: fromX,
+          y: fromY,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 8,
+          age: 0,
+          life: 0.45 + Math.random() * 0.25,
+          r: 1.6 + Math.random() * 1.4
+        });
+      }
+    }
+
+    function startScene(scene, express) {
+      resetPreviousVisitor();
+      activeBubbles = [];
+
+      const visitor = beeMap[scene.v];
+      const host = beeMap[scene.h];
+      if (!visitor || !host) return;
+
+      const offsetSide = host.homeX > 260 ? -30 : 30;
+      const targetX = Math.max(106, Math.min(414, host.homeX + offsetSide));
+      const targetY = host.homeY - 2;
+      const shaft1 = chooseShaftX(visitor.fi, host.fi);
+      const shaft2 = (visitor.fi >= 2 && host.fi <= 1) ? 404 : shaft1;
+
+      const flightDur = express ? 0.82 : 1.12;
+      activeFlight = {
+        scene: scene,
+        visitor: visitor,
+        host: host,
+        phase: "outbound", // outbound -> waggle -> converse -> return -> cooldown
+        elapsed: 0,
+        flightDur: flightDur,
+        waggleDur: 1.05,
+        returnDur: 0.9,
+        cooldownDur: 0.45,
+        p0: { x: visitor.homeX, y: visitor.homeY },
+        p1: { x: shaft1, y: visitor.homeY },
+        p2: { x: shaft2, y: targetY },
+        p3: { x: targetX, y: targetY },
+        turnIdx: 0,
+        nextTurnAt: 0,
+        pollenSent: false
+      };
+
+      visitor.isFlying = true;
+      visitor.trail = [];
+
+      // Pop Turn 1 right away if express/reduced-motion so immediate feedback is crisp
+      if (express || isPaused) {
+        spawnSpeechBubble(scene, scene.turns[0], 3.1);
+        activeFlight.turnIdx = 1;
+        activeFlight.nextTurnAt = 0.65;
+        if (isPaused) {
+          visitor.x = targetX;
+          visitor.y = targetY;
+          visitor.facing = host.homeX >= visitor.x ? 1 : -1;
+          host.facing = visitor.x >= host.homeX ? 1 : -1;
+          if (scene.turns[1]) {
+            spawnSpeechBubble(scene, scene.turns[1], 3.4);
+            activeFlight.turnIdx = 2;
+          }
+        }
+      }
+
+      highlightFloorChip(scene.tf);
+      updateDOMChrome();
+    }
+
+    function triggerMultiFloorRelayBurst() {
+      const relayPairs = [
+        ["coo", "musk"],
+        ["musk", "tech"],
+        ["tech", "court"],
+        ["art", "cron"]
+      ];
+      relayPairs.forEach((pair, idx) => {
+        const a = beeMap[pair[0]];
+        const b = beeMap[pair[1]];
+        if (a && b) {
+          pollenPackets.push({
+            x0: a.homeX,
+            y0: a.homeY,
+            x1: b.homeX,
+            y1: b.homeY,
+            t: -idx * 0.11,
+            dur: 0.72,
+            targetBeeId: b.id,
+            isRelay: true
+          });
+        }
+      });
+      const nextScene = drawNextScene();
+      startScene(nextScene, true);
+      if (activeFlight && activeFlight.scene.turns.length > 1 && activeBubbles.length < 2) {
+        spawnSpeechBubble(activeFlight.scene, activeFlight.scene.turns[1], 3.2);
+        activeFlight.turnIdx = 2;
+        activeFlight.nextTurnAt = 1.4;
+      }
+    }
+
+    /* 5. Simulation Step (60fps) */
+    function stepSimulation(dt) {
+      simClock += dt;
+
+      const targetWax = wake1F ? 1 : 0;
+      waxOpenAnim += (targetWax - waxOpenAnim) * Math.min(1, dt * 7.5);
+
+      // Update active flight state machine
+      if (activeFlight) {
+        const af = activeFlight;
+        const v = af.visitor;
+        const h = af.host;
+        af.elapsed += dt;
+
+        if (af.phase === "outbound") {
+          const u = Math.min(1, af.elapsed / af.flightDur);
+          const e = u * u * (3 - 2 * u);
+          const pt = cubicBezier(af.p0, af.p1, af.p2, af.p3, e);
+          v.x = pt.x;
+          v.y = pt.y;
+          v.lift = Math.sin(u * Math.PI);
+          if (Math.abs(pt.dx) > 0.4) v.facing = pt.dx >= 0 ? 1 : -1;
+          v.bank = Math.max(-0.46, Math.min(0.46, Math.atan2(pt.dy, Math.abs(pt.dx) + 1) * 0.52));
+
+          v.trail.unshift({ x: v.x, y: v.y });
+          if (v.trail.length > 14) v.trail.length = 14;
+
+          if (u >= 0.72 && af.turnIdx === 0) {
+            spawnSpeechBubble(af.scene, af.scene.turns[0], 2.9);
+            af.turnIdx = 1;
+            af.nextTurnAt = 0.85;
+          }
+
+          if (u >= 1) {
+            af.phase = "waggle";
+            af.elapsed = 0;
+            v.isWaggling = true;
+            v.bank = 0;
+            h.facing = v.x >= h.homeX ? 1 : -1;
+          }
+        } else if (af.phase === "waggle") {
+          const u = Math.min(1, af.elapsed / af.waggleDur);
+          const phi = u * Math.PI * 2;
+          // Authentic Figure-8 Lemniscate of Gerono Waggle Loop
+          v.x = af.p3.x + 11.5 * Math.sin(phi);
+          v.y = af.p3.y + 5.8 * Math.sin(phi) * Math.cos(phi);
+          v.lift = 0.7;
+          v.facing = h.homeX >= v.x ? 1 : -1;
+          v.wagglePhase = Math.sin(simClock * Math.PI * 2 * 16) * 0.24;
+
+          v.trail.unshift({ x: v.x, y: v.y });
+          if (v.trail.length > 14) v.trail.length = 14;
+
+          if (!af.pollenSent && u >= 0.36) {
+            af.pollenSent = true;
+            launchPollenArc(v.x, v.y - 3, h.homeX, h.homeY - 3, h.id);
+          }
+
+          af.nextTurnAt -= dt;
+          if (af.turnIdx < af.scene.turns.length && af.nextTurnAt <= 0) {
+            spawnSpeechBubble(af.scene, af.scene.turns[af.turnIdx], 2.9);
+            af.turnIdx++;
+            af.nextTurnAt = 1.15;
+          }
+
+          if (u >= 1) {
+            af.phase = "converse";
+            af.elapsed = 0;
+            v.isWaggling = false;
+            v.wagglePhase = 0;
+          }
+        } else if (af.phase === "converse") {
+          v.x = af.p3.x;
+          v.y = af.p3.y + Math.sin(simClock * 4) * 1.4;
+          v.lift = 0.45;
+          if (v.trail.length > 0) v.trail.pop();
+
+          af.nextTurnAt -= dt;
+          if (af.turnIdx < af.scene.turns.length && af.nextTurnAt <= 0) {
+            spawnSpeechBubble(af.scene, af.scene.turns[af.turnIdx], 2.7);
+            af.turnIdx++;
+            af.nextTurnAt = 1.25;
+          }
+
+          const holdTarget = af.scene.turns.length > 2 ? 2.2 : 1.5;
+          if (af.elapsed >= holdTarget && af.turnIdx >= af.scene.turns.length) {
+            af.phase = "return";
+            af.elapsed = 0;
+          }
+        } else if (af.phase === "return") {
+          const u = Math.min(1, af.elapsed / af.returnDur);
+          const e = u * u * (3 - 2 * u);
+          const pt = cubicBezier(af.p3, af.p2, af.p1, af.p0, e);
+          v.x = pt.x;
+          v.y = pt.y;
+          v.lift = Math.sin((1 - u) * Math.PI) * 0.8;
+          if (Math.abs(pt.dx) > 0.4) v.facing = pt.dx >= 0 ? 1 : -1;
+          v.bank = Math.max(-0.4, Math.min(0.4, Math.atan2(pt.dy, Math.abs(pt.dx) + 1) * 0.45));
+
+          v.trail.unshift({ x: v.x, y: v.y });
+          if (v.trail.length > 10) v.trail.length = 10;
+
+          if (u >= 1) {
+            v.x = v.homeX;
+            v.y = v.homeY;
+            v.isFlying = false;
+            v.bank = 0;
+            v.lift = 0;
+            v.trail = [];
+            af.phase = "cooldown";
+            af.elapsed = 0;
+          }
+        } else if (af.phase === "cooldown") {
+          if (af.elapsed >= af.cooldownDur) {
+            startScene(drawNextScene(), false);
+          }
+        }
+      }
+
+      // Pollen packets & arrival ripples
+      for (let i = pollenPackets.length - 1; i >= 0; i--) {
+        const pk = pollenPackets[i];
+        pk.t += dt / pk.dur;
+        if (pk.t >= 1) {
+          if (pk.targetBeeId && beeMap[pk.targetBeeId]) {
+            const tb = beeMap[pk.targetBeeId];
+            ripples.push({ x: tb.x, y: tb.y, age: 0, life: 0.55 });
+          }
+          pollenPackets.splice(i, 1);
+        }
+      }
+
+      for (let i = motes.length - 1; i >= 0; i--) {
+        const m = motes[i];
+        m.age += dt;
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        m.vy += 26 * dt;
+        if (m.age >= m.life) motes.splice(i, 1);
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        ripples[i].age += dt;
+        if (ripples[i].age >= ripples[i].life) ripples.splice(i, 1);
+      }
+
+      // Under-damped spring speech bubbles (zeta = 0.58, omega0 = 26)
+      for (let i = activeBubbles.length - 1; i >= 0; i--) {
+        const b = activeBubbles[i];
+        b.age += dt;
+        const zeta = 0.58;
+        const omega = 26;
+        const force = omega * omega * (1 - b.scale) - 2 * zeta * omega * b.vel;
+        b.vel += force * dt;
+        b.scale += b.vel * dt;
+        if (b.age >= b.hold) {
+          activeBubbles.splice(i, 1);
+        }
+      }
+    }
+
+    /* 6. HiDPI Canvas Sizing & Coordinate Transforms */
+    const canvas = document.getElementById("hiveCanvas");
+    const ctx = canvas.getContext("2d");
+    let cssW = 520;
+    let cssH = 356;
+    let dpr = 1;
+    let stageScale = 1;
+    let stageOffX = 0;
+    let stageOffY = 0;
+
+    function syncCanvasMetrics() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (w !== cssW || h !== cssH || nextDpr !== dpr) {
+        cssW = w;
+        cssH = h;
+        dpr = nextDpr;
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+      }
+      stageScale = Math.min(cssW / STAGE_W, cssH / STAGE_H);
+      stageOffX = (cssW - STAGE_W * stageScale) * 0.5;
+      stageOffY = (cssH - STAGE_H * stageScale) * 0.5;
+    }
+
+    function stageToScreen(sx, sy) {
+      return {
+        x: stageOffX + sx * stageScale,
+        y: stageOffY + sy * stageScale
+      };
+    }
+
+    function screenToStage(px, py) {
+      return {
+        x: (px - stageOffX) / stageScale,
+        y: (py - stageOffY) / stageScale
+      };
+    }
+
+    /* 7. Botanical Beeswax 7-Tier Cutaway Architecture Renderer (#76) */
+    function drawHexPath(c, cx, cy, r) {
+      c.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i - Math.PI / 6;
+        const hx = cx + r * Math.cos(a);
+        const hy = cy + r * Math.sin(a);
+        if (i === 0) c.moveTo(hx, hy);
+        else c.lineTo(hx, hy);
+      }
+      c.closePath();
+    }
+
+    function drawExtrudedCombCluster(c, cx, cy, r, countX, countY) {
+      const dx = r * Math.sqrt(3);
+      const dy = r * 1.5;
+      for (let row = 0; row < countY; row++) {
+        for (let col = 0; col < countX; col++) {
+          const hx = cx + col * dx + (row % 2 ? dx * 0.5 : 0);
+          const hy = cy + row * dy;
+          // Recessed amber cavity wall
+          drawHexPath(c, hx, hy, r * 0.92);
+          c.fillStyle = (row + col) % 2 === 0 ? "#E5B452" : "#D49B35";
+          c.fill();
+          // Inner deeper back wall
+          drawHexPath(c, hx + 1.1, hy + 1.3, r * 0.68);
+          c.fillStyle = "#F4E3B2";
+          c.fill();
+          // Ivory front wax bevel highlight
+          drawHexPath(c, hx, hy, r * 0.92);
+          c.strokeStyle = "#FCF8EC";
+          c.lineWidth = 1.1;
+          c.stroke();
+          // Crisp olive micro-outline
+          drawHexPath(c, hx, hy, r * 0.96);
+          c.strokeStyle = "rgba(42, 51, 38, 0.28)";
+          c.lineWidth = 0.65;
+          c.stroke();
+        }
+      }
+    }
+
+    function drawEucalyptusBranch(c, anchorX, anchorY, flipX, swayRad) {
+      c.save();
+      c.translate(anchorX, anchorY);
+      c.scale(flipX, 1);
+      c.rotate(swayRad);
+
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(34, 14, 72, 42);
+      c.stroke();
+
+      const leaves = [
+        { x: 18, y: 7, a: -0.45, rx: 12, ry: 5.2, col: "#7E8F75" },
+        { x: 32, y: 18, a: 0.55, rx: 13, ry: 5.5, col: "#96A68D" },
+        { x: 48, y: 24, a: -0.3, rx: 12.5, ry: 5.0, col: "#7E8F75" },
+        { x: 60, y: 36, a: 0.48, rx: 11, ry: 4.8, col: "#A5B49C" },
+        { x: 74, y: 44, a: 0.1, rx: 10, ry: 4.4, col: "#7E8F75" }
+      ];
+      for (const lf of leaves) {
+        c.save();
+        c.translate(lf.x, lf.y);
+        c.rotate(lf.a);
+        c.fillStyle = lf.col;
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.ellipse(0, 0, lf.rx, lf.ry, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.beginPath();
+        c.moveTo(-lf.rx * 0.75, 0);
+        c.lineTo(lf.rx * 0.75, 0);
+        c.strokeStyle = "rgba(42,51,38,0.45)";
+        c.lineWidth = 0.7;
+        c.stroke();
+        c.restore();
+      }
+      // Cream pollen buds
+      for (const bud of [{ x: 26, y: 4 }, { x: 54, y: 18 }, { x: 68, y: 32 }]) {
+        c.fillStyle = "#FCF8EC";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(bud.x, bud.y, 2.5, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    function drawApiaryArchitecture(c) {
+      const motionSway = isPaused ? 0 : Math.sin(simClock * Math.PI) * 0.038;
+
+      // Flanking swaying 0.5Hz Eucalyptus branches
+      drawEucalyptusBranch(c, 32, 16, 1, motionSway);
+      drawEucalyptusBranch(c, 488, 16, -1, -motionSway * 0.9);
+      drawEucalyptusBranch(c, 22, 82, 1, -motionSway * 0.7);
+      drawEucalyptusBranch(c, 498, 88, -1, motionSway * 0.75);
+
+      // Outer Propolis-Timber Apiary Hull Shadow
+      c.fillStyle = "rgba(42, 51, 38, 0.08)";
+      c.beginPath();
+      c.roundRect(79, 51, 366, 353, 4);
+      c.fill();
+
+      // Main Timber Mullion Frame (#EFEAE0 / #DBD2C2 / #2A3326 1.8px)
+      c.fillStyle = "#EFEAE0";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.rect(78, 48, 364, 346);
+      c.fill();
+      c.stroke();
+
+      // Pitched Propolis-Timber Gable Roof (y: 8..50)
+      c.fillStyle = "#DBD2C2";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.moveTo(62, 50);
+      c.lineTo(260, 8);
+      c.lineTo(458, 50);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Inner gable ceiling triangle (#EFEAE0 + warm skylight glow)
+      c.fillStyle = "#EFEAE0";
+      c.beginPath();
+      c.moveTo(86, 48);
+      c.lineTo(260, 15);
+      c.lineTo(434, 48);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.2;
+      c.stroke();
+
+      // Brass-Hex Roof Oculus Skylight
+      drawHexPath(c, 260, 31, 9.5);
+      c.fillStyle = "#F9D976";
+      c.fill();
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.4;
+      c.stroke();
+
+      // Draw 7 Staggered Chambers (6/F -> G/F)
+      for (const fg of FLOORS_GEOM) {
+        const h = fg.yBot - fg.yTop;
+        const w = fg.xR - fg.xL;
+
+        // Chamber warm beeswax backplate
+        const grad = c.createLinearGradient(fg.xL, fg.yTop, fg.xL, fg.yBot);
+        if (fg.floor === "G/F") {
+          grad.addColorStop(0, "#E9DEC5");
+          grad.addColorStop(1, "#DDD0B3");
+        } else if (fg.floor === "1/F") {
+          grad.addColorStop(0, "#F3E6C3");
+          grad.addColorStop(1, "#E9D5A3");
+        } else {
+          grad.addColorStop(0, "#FAF1D6");
+          grad.addColorStop(1, "#F2DFAA");
+        }
+        c.fillStyle = grad;
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.roundRect(fg.xL, fg.yTop, w, h, 3);
+        c.fill();
+        c.stroke();
+
+        // 2.5D Isometric recessed ceiling bevel
+        c.fillStyle = "rgba(198, 134, 40, 0.22)";
+        c.fillRect(fg.xL + 1.5, fg.yTop + 1.5, w - 3, 5);
+
+        // Left-Mullion Tabular Floor Elevation Badge (pure ASCII: 6/F..G/F)
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.roundRect(45, fg.yTop + h * 0.5 - 8.5, 29, 17, 3);
+        c.fill();
+        c.stroke();
+        c.fillStyle = "#2A3326";
+        c.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(fg.floor, 59.5, fg.yTop + h * 0.5 + 0.5);
+      }
+
+      // 5/F Right Serene Sage-Wax Lotus Alcove (#ECECE2 / #7E8F75)
+      c.fillStyle = "#E8EDE4";
+      c.fillRect(292, 102, 138, 41);
+      c.strokeStyle = "#7E8F75";
+      c.lineWidth = 1;
+      c.strokeRect(292, 102, 138, 41);
+
+      // Extruded 3-Plane Honeycomb Cell Clusters inside chambers
+      drawExtrudedCombCluster(c, 168, 66, 7.2, 3, 2);
+      drawExtrudedCombCluster(c, 326, 66, 7.2, 3, 2);
+      drawExtrudedCombCluster(c, 106, 114, 7.0, 3, 2);
+      drawExtrudedCombCluster(c, 106, 164, 7.0, 3, 2);
+      drawExtrudedCombCluster(c, 306, 164, 7.0, 3, 2);
+      drawExtrudedCombCluster(c, 106, 264, 6.8, 3, 2);
+
+      // Twin Vertical Open Flight Shafts (Central Waggle Atrium 6/F<->2/F + East Express Shaft 4/F<->G/F)
+      // Central Waggle Atrium (x: 234..286, y: 94..294)
+      c.fillStyle = "rgba(252, 248, 236, 0.66)";
+      c.fillRect(234, 94, 52, 200);
+      c.strokeStyle = "rgba(198, 134, 40, 0.55)";
+      c.setLineDash([3, 3]);
+      c.lineWidth = 1.1;
+      c.strokeRect(234, 94, 52, 200);
+
+      // East Express Shaft (x: 386..424, y: 150..392)
+      c.fillStyle = "rgba(252, 248, 236, 0.62)";
+      c.fillRect(386, 150, 38, 242);
+      c.strokeRect(386, 150, 38, 242);
+      c.setLineDash([]);
+
+      // 6/F Skylight Sunbeam Cone + Brass Podium
+      const skyCone = c.createLinearGradient(260, 48, 260, 95);
+      skyCone.addColorStop(0, "rgba(249, 217, 118, 0.45)");
+      skyCone.addColorStop(1, "rgba(249, 217, 118, 0.02)");
+      c.fillStyle = skyCone;
+      c.beginPath();
+      c.moveTo(244, 50);
+      c.lineTo(276, 50);
+      c.lineTo(304, 94);
+      c.lineTo(216, 94);
+      c.closePath();
+      c.fill();
+
+      // 4/F Warm Nectar Pendant Light Cones (Pin #1 cue)
+      for (const lx of [154, 336]) {
+        const lCone = c.createLinearGradient(lx, 150, lx, 194);
+        lCone.addColorStop(0, "rgba(249, 212, 102, 0.44)");
+        lCone.addColorStop(1, "rgba(249, 212, 102, 0.03)");
+        c.fillStyle = lCone;
+        c.beginPath();
+        c.moveTo(lx - 6, 153);
+        c.lineTo(lx + 6, 153);
+        c.lineTo(lx + 28, 194);
+        c.lineTo(lx - 28, 194);
+        c.closePath();
+        c.fill();
+        // Pendant lamp dome
+        c.fillStyle = "#D89B2B";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.arc(lx, 154, 5, Math.PI, 0);
+        c.fill();
+        c.stroke();
+      }
+
+      // 4/F CMO Honey-Chart Easel & Tech OKLCH Workbench
+      c.fillStyle = "#FCFBF8";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.1;
+      c.fillRect(116, 168, 16, 18);
+      c.strokeRect(116, 168, 16, 18);
+      c.fillStyle = "#7E8F75";
+      c.fillRect(119, 179, 3, 5);
+      c.fillStyle = "#E2AD4B";
+      c.fillRect(123, 175, 3, 9);
+      c.fillStyle = "#2A3326";
+      c.fillRect(127, 171, 3, 13);
+
+      // 3/F Left Cantilevered Alighting Porch + Warm Hanging Lantern (Pin #2 cue)
+      c.fillStyle = "#D8C6A5";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(52, 238);
+      c.lineTo(88, 238);
+      c.lineTo(88, 245);
+      c.lineTo(56, 245);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Arched Hive Doorway at 3/F left wall
+      c.fillStyle = "#4A2E1B";
+      c.beginPath();
+      c.arc(88, 229, 8, Math.PI, 0);
+      c.lineTo(96, 244);
+      c.lineTo(80, 244);
+      c.closePath();
+      c.fill();
+      c.stroke();
+
+      // Glowing Porch Lantern
+      const lantGlow = c.createRadialGradient(67, 221, 1, 67, 221, 13);
+      lantGlow.addColorStop(0, "rgba(255, 224, 130, 0.85)");
+      lantGlow.addColorStop(1, "rgba(255, 224, 130, 0)");
+      c.fillStyle = lantGlow;
+      c.beginPath();
+      c.arc(67, 221, 13, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#F9D976";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.1;
+      c.fillRect(63.5, 216, 7, 9);
+      c.strokeRect(63.5, 216, 7, 9);
+
+      // 3/F Terracotta Exit-2 Portcullis Gate (#C85A32 / #9E6752)
+      c.save();
+      c.strokeStyle = "#9E6752";
+      c.fillStyle = "rgba(158, 103, 82, 0.16)";
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.roundRect(306, 203, 74, 39, 4);
+      c.fill();
+      c.stroke();
+      for (let gx = 316; gx <= 370; gx += 18) {
+        c.beginPath();
+        c.moveTo(gx, 203);
+        c.lineTo(gx, 211);
+        c.stroke();
+      }
+      c.restore();
+
+      // 2/F Pinned Botanical Seoul OKLCH Swatch Plates
+      const swatches = ["#F7F5EF", "#EFEAE0", "#7E8F75", "#2A3326"];
+      swatches.forEach((col, idx) => {
+        const sx = 304 + idx * 18;
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.fillRect(sx, 258, 14, 18);
+        c.strokeRect(sx, 258, 14, 18);
+        c.fillStyle = col;
+        c.fillRect(sx + 2, 260, 10, 10);
+      });
+
+      // 1/F Three Recessed Hex Brood Pods (x: 138, 228, 318, y: 320)
+      for (const podX of [138, 228, 318]) {
+        drawHexPath(c, podX, 321, 20);
+        c.fillStyle = "#DFC17B";
+        c.fill();
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.3;
+        c.stroke();
+        // Sage sleeping pillow inside pod
+        c.fillStyle = "#DCE4D7";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.ellipse(podX, 327, 12.5, 4.8, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+
+      // G/F Stepped Propolis-Stone Plinth + Rotating 8-Spoke Brass Honey-Wheel + Viscous Honey Spill
+      c.fillStyle = "#D4C9B4";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.rect(66, 392, 388, 11);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#B9AD96";
+      c.beginPath();
+      c.rect(56, 401, 408, 7);
+      c.fill();
+      c.stroke();
+
+      // Rotating 8-spoke Brass Honey-Wheel (cx: 132, cy: 370, r: 15)
+      const wheelAng = isPaused ? 0.4 : simClock * 1.35;
+      c.save();
+      c.translate(132, 370);
+      c.rotate(wheelAng);
+      c.strokeStyle = "#2A3326";
+      c.fillStyle = "#D69E36";
+      c.lineWidth = 1.3;
+      c.beginPath();
+      c.arc(0, 0, 14.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#FAF1D6";
+      c.beginPath();
+      c.arc(0, 0, 9.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+      for (let sp = 0; sp < 8; sp++) {
+        const a = (Math.PI / 4) * sp;
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.lineTo(Math.cos(a) * 14, Math.sin(a) * 14);
+        c.stroke();
+      }
+      c.fillStyle = "#2A3326";
+      c.beginPath();
+      c.arc(0, 0, 3, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+
+      // Glowing Mullion Nectar Conduits (Left x=83, Right x=437) + Animated Golden Pulses
+      for (const mx of [83, 437]) {
+        c.fillStyle = "rgba(244, 227, 178, 0.75)";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.fillRect(mx - 2.2, 58, 4.4, 330);
+        c.strokeRect(mx - 2.2, 58, 4.4, 330);
+        for (let p = 0; p < 4; p++) {
+          const prog = ((isPaused ? 0.25 : simClock * 0.32) + p * 0.25) % 1;
+          const py = 62 + prog * 318;
+          c.fillStyle = "#F5B83D";
+          c.beginPath();
+          c.roundRect(mx - 1.6, py, 3.2, 11, 1.5);
+          c.fill();
+        }
+      }
+
+      // Viscous Golden Honey Drips Cascading Over Stepped G/F Cutaway Plinth Rim (Pin #2 & #3)
+      const dripWave = isPaused ? 0 : Math.sin(simClock * 2.1) * 1.6;
+      c.fillStyle = "#E2AD4B";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(120, 392);
+      c.quadraticCurveTo(126, 392, 127, 401 + dripWave);
+      c.arc(130, 401 + dripWave, 3.2, Math.PI, 0, true);
+      c.quadraticCurveTo(135, 395, 141, 395);
+      c.quadraticCurveTo(144, 405 - dripWave * 0.7, 147, 405 - dripWave * 0.7);
+      c.arc(149.5, 405 - dripWave * 0.7, 2.8, Math.PI, 0, true);
+      c.quadraticCurveTo(153, 395, 160, 392);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      // Specular ivory highlight on honey drip
+      c.fillStyle = "#FCF8EC";
+      c.beginPath();
+      c.arc(129.5, 400 + dripWave, 1.1, 0, Math.PI * 2);
+      c.arc(149, 404 - dripWave * 0.7, 1.0, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    function draw1FWaxCapsAndZz(c) {
+      const capAlpha = Math.max(0, (1 - waxOpenAnim) * 0.72);
+      if (capAlpha <= 0.02) return;
+
+      const pods = [
+        { x: 138, id: "deck_ccms", off: 0 },
+        { x: 228, id: "prop", off: 1.7 },
+        { x: 318, id: "bazi", off: 3.4 }
+      ];
+      for (const p of pods) {
+        c.save();
+        c.globalAlpha = capAlpha;
+        // Creamy translucent domed wax capping
+        drawHexPath(c, p.x, 321, 19);
+        c.fillStyle = "#FCF8EC";
+        c.fill();
+        c.strokeStyle = "#C68628";
+        c.lineWidth = 1.2;
+        c.stroke();
+        // Specular crescent highlight
+        c.strokeStyle = "#FFFFFF";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(p.x - 3, 317, 9, Math.PI * 1.1, Math.PI * 1.75);
+        c.stroke();
+        c.restore();
+
+        // Rising 0.35Hz serif zZ motes
+        const zProg = isPaused ? 0.45 : ((simClock * 0.35 + p.off) % 1);
+        const zy = 307 - zProg * 12;
+        const zx = p.x + 11 + Math.sin(zProg * Math.PI * 2) * 2.5;
+        c.save();
+        c.globalAlpha = (1 - waxOpenAnim) * Math.sin(zProg * Math.PI) * 0.92;
+        c.fillStyle = "#9E6752";
+        c.font = "italic 700 10px Georgia, serif";
+        c.textAlign = "center";
+        c.fillText("zZ", zx, zy);
+        c.restore();
+      }
+    }
+
+    /* 8. All 13 Distinct Custom-Rigged Bees Renderer (#79 Blueprint) */
+    function drawClippedStripedOval(c, cx, cy, rx, ry, rot, baseCol, stripeCol, extraCol) {
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(rot);
+      c.beginPath();
+      c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      c.fillStyle = baseCol;
+      c.fill();
+      c.clip();
+
+      c.fillStyle = stripeCol;
+      c.fillRect(-rx * 0.55, -ry - 2, rx * 0.34, ry * 2 + 4);
+      c.fillRect(rx * 0.08, -ry - 2, rx * 0.34, ry * 2 + 4);
+      if (extraCol) {
+        c.fillStyle = extraCol;
+        c.fillRect(-rx * 0.21, -ry - 2, rx * 0.16, ry * 2 + 4);
+      }
+      c.restore();
+
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(rot);
+      c.beginPath();
+      c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.35;
+      c.stroke();
+      c.restore();
+    }
+
+    function drawWingsPair(c, style, flapAngle) {
+      c.save();
+      c.fillStyle = "rgba(252, 251, 248, 0.84)";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 0.95;
+
+      // Hindwing
+      c.save();
+      c.translate(-2, -5);
+      c.rotate(-0.45 - flapAngle * 0.85);
+      c.beginPath();
+      if (style === "delta") {
+        c.moveTo(0, 0);
+        c.lineTo(-11, -5);
+        c.lineTo(-4, -9);
+        c.closePath();
+      } else if (style === "diamond") {
+        c.moveTo(0, 0);
+        c.lineTo(-6, -8);
+        c.lineTo(-12, -4);
+        c.lineTo(-6, 1);
+        c.closePath();
+      } else {
+        c.ellipse(-5, -4, 7.5, 3.4, -0.25, 0, Math.PI * 2);
+      }
+      c.fill();
+      c.stroke();
+      c.restore();
+
+      // Forewing
+      c.save();
+      c.translate(1, -6);
+      c.rotate(-0.25 + flapAngle);
+      c.beginPath();
+      if (style === "delta") {
+        c.moveTo(0, 0);
+        c.lineTo(-14, -7);
+        c.lineTo(-5, -12);
+        c.closePath();
+      } else if (style === "hex") {
+        c.moveTo(0, 0);
+        c.lineTo(-5, -9);
+        c.lineTo(-12, -9);
+        c.lineTo(-14, -4);
+        c.lineTo(-8, 1);
+        c.closePath();
+      } else if (style === "lancet") {
+        c.ellipse(-7, -4, 11.5, 3.2, -0.22, 0, Math.PI * 2);
+      } else if (style === "diamond") {
+        c.moveTo(0, 0);
+        c.lineTo(-7, -10);
+        c.lineTo(-14, -5);
+        c.lineTo(-7, 1);
+        c.closePath();
+      } else {
+        c.ellipse(-6, -5, 10.2, 4.4, -0.28, 0, Math.PI * 2);
+      }
+      c.fill();
+      c.stroke();
+      // Inner vein loop
+      c.strokeStyle = style === "royal" ? "rgba(216,162,59,0.65)" : "rgba(42,51,38,0.32)";
+      c.lineWidth = 0.65;
+      c.beginPath();
+      c.moveTo(-1, -1);
+      c.quadraticCurveTo(-7, -6, -10, -4);
+      c.stroke();
+      c.restore();
+
+      c.restore();
+    }
+
+    function drawSleepingCurledBee(c, bee) {
+      c.save();
+      c.translate(bee.x, bee.y);
+      c.scale(bee.scale, bee.scale);
+
+      const pal = bee.id === "deck_ccms"
+        ? ["#DFC478", "#2A3326", "#6E807A"]
+        : bee.id === "prop"
+          ? ["#E5DEC9", "#2A3326", "#C99A3B"]
+          : ["#C89B48", "#2A3326", "#F2EBDC"];
+
+      // C-curled striped sleeping ball (Pin #1 sleeping pose)
+      drawClippedStripedOval(c, 0, 1, 9.2, 7.6, -0.2, pal[0], pal[1], pal[2]);
+
+      // Tucked folded wing
+      c.fillStyle = "rgba(252,251,248,0.82)";
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 0.9;
+      c.beginPath();
+      c.ellipse(-1, -5.2, 6.8, 2.7, -0.1, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // Curled head + peaceful closed crescent eyelid
+      c.fillStyle = "#2A3326";
+      c.beginPath();
+      c.arc(6.8, -0.5, 4.8, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = "#FCFBF8";
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.arc(7.8, -0.2, 1.8, 0.15 * Math.PI, 0.85 * Math.PI);
+      c.stroke();
+
+      // Role headgear/prop even while napping
+      if (bee.id === "deck_ccms") {
+        // 16:9 slide plate tucked beside cushion
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.fillRect(4, 5, 9.5, 5.5);
+        c.strokeRect(4, 5, 9.5, 5.5);
+        c.fillStyle = "#7E8F75";
+        c.fillRect(5.5, 7, 6, 1.8);
+      } else if (bee.id === "prop") {
+        // Ribbed brass architect hardhat over brow + drafting triangle
+        c.fillStyle = "#E6B84D";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(6.8, -4.2, 4.6, Math.PI, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else if (bee.id === "bazi") {
+        // Scholar cap w/ brass top-knot + octagonal Luopan disc
+        c.fillStyle = "#2A3326";
+        c.beginPath();
+        c.arc(6.8, -4.5, 4.2, Math.PI, 0);
+        c.fill();
+        c.fillStyle = "#D8A23B";
+        c.beginPath();
+        c.arc(6.8, -8.8, 1.5, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#E6B84D";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 0.9;
+        c.beginPath();
+        c.arc(5, 6.2, 4.0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+      c.restore();
+    }
+
+    function drawSingleBee(c, bee) {
+      // Dormant 1/F curled sleeping render when sealed
+      if ((bee.id === "deck_ccms" || bee.id === "prop" || bee.id === "bazi") && !wake1F && !bee.isFlying) {
+        drawSleepingCurledBee(c, bee);
+        return;
+      }
+
+      const hoverBob = isPaused
+        ? 0
+        : Math.sin(simClock * (bee.id === "yoga" ? 2.2 : 5.2) + bee.phaseOffset) * (bee.id === "yoga" ? 2.3 : 1.5);
+      const drawX = bee.x;
+      const drawY = bee.y + hoverBob;
+
+      // Inverse-height chamber floor contact shadow
+      const shadowScale = Math.max(0.45, 1 - 0.25 * bee.lift);
+      c.fillStyle = "rgba(42, 51, 38, 0.14)";
+      c.beginPath();
+      c.ellipse(drawX, bee.homeY + 13, 8.8 * bee.scale * shadowScale, 2.3 * shadowScale, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Hover dashed focus halo
+      if (hoveredBeeId === bee.id) {
+        c.save();
+        c.strokeStyle = "#D4952A";
+        c.lineWidth = 1.3;
+        c.setLineDash([3, 2.5]);
+        c.beginPath();
+        c.arc(drawX, drawY, 18, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      }
+
+      c.save();
+      c.translate(drawX, drawY);
+      c.scale(bee.facing * bee.scale, bee.scale);
+      c.rotate(bee.bank + bee.wagglePhase);
+
+      const wingFreq = bee.isFlying || bee.isWaggling ? 28 : 9;
+      const flap = isPaused ? 0.18 : Math.sin(simClock * Math.PI * 2 * wingFreq + bee.phaseOffset) * (bee.isFlying ? 0.58 : 0.24);
+
+      // Special archetype: 5/F Yoga Zen Lotus Bee (upright meditating posture)
+      if (bee.id === "yoga" && !bee.isFlying) {
+        // Dashed sage halo
+        c.save();
+        c.strokeStyle = "rgba(126, 143, 117, 0.55)";
+        c.lineWidth = 1;
+        c.setLineDash([2.5, 2.5]);
+        c.beginPath();
+        c.arc(0, -2, 15.5, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+
+        // Symmetrical butterfly-rest wings
+        c.fillStyle = "rgba(252,251,248,0.84)";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 0.9;
+        c.beginPath();
+        c.ellipse(-9.5, -2, 7.5, 3.6, -0.25 + flap * 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.beginPath();
+        c.ellipse(9.5, -2, 7.5, 3.6, 0.25 - flap * 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // 5-petal lotus cushion underneath
+        for (let lp = -2; lp <= 2; lp++) {
+          c.fillStyle = "#EFEAE0";
+          c.strokeStyle = "#7E8F75";
+          c.lineWidth = 1;
+          c.beginPath();
+          c.ellipse(lp * 3.8, 10.5 - Math.abs(lp) * 0.4, 3.6, 2.2, lp * 0.2, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+        }
+
+        // Upright torso
+        drawClippedStripedOval(c, 0, 2, 7.6, 9.2, Math.PI * 0.5, "#F2DFA8", "#7E8F75", "#F7F5EF");
+
+        // Head + serene closed U-eyes + rosy cheeks
+        c.fillStyle = "#2A3326";
+        c.beginPath();
+        c.arc(0, -8.5, 5.2, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = "#FCFBF8";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.arc(-2, -8.3, 1.3, 0.1 * Math.PI, 0.9 * Math.PI);
+        c.stroke();
+        c.beginPath();
+        c.arc(2, -8.3, 1.3, 0.1 * Math.PI, 0.9 * Math.PI);
+        c.stroke();
+        c.fillStyle = "#D99B84";
+        c.beginPath();
+        c.arc(-3.3, -6.8, 1.0, 0, Math.PI * 2);
+        c.arc(3.3, -6.8, 1.0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+        return;
+      }
+
+      // Dangling fine legs
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(-2, 6);
+      c.lineTo(-4, 10.5);
+      c.moveTo(2, 6);
+      c.lineTo(1, 10.5);
+      c.stroke();
+
+      // Archetype palette & geometry selection
+      let abRx = 9.8, abRy = 6.8, abRot = -0.22, col1 = "#E6B84D", col2 = "#2A3326", col3 = null;
+      let wingStyle = "std";
+      if (bee.id === "coo") {
+        abRx = 11.2; abRy = 7.2; abRot = -0.26; col1 = "#D8A23B"; col2 = "#2A3326"; col3 = "#FCFBF8"; wingStyle = "royal";
+      } else if (bee.id === "musk") {
+        abRx = 11.6; abRy = 6.5; abRot = 0.12; col1 = "#E8AD38"; col2 = "#232B20"; wingStyle = "delta";
+      } else if (bee.id === "cmo") {
+        abRx = 9.6; abRy = 6.8; col1 = "#E5B546"; col2 = "#4A2E1B";
+      } else if (bee.id === "tech") {
+        abRx = 10.2; abRy = 7.8; col1 = "#DDA63A"; col2 = "#2A3326"; col3 = "#7E8F75"; wingStyle = "hex";
+      } else if (bee.id === "copy") {
+        abRx = 9.2; abRy = 5.4; abRot = -0.18; col1 = "#F4EFE2"; col2 = "#1F261C"; col3 = "#D9A441"; wingStyle = "lancet";
+      } else if (bee.id === "court") {
+        abRx = 11.0; abRy = 8.4; abRot = -0.08; col1 = "#E2A83B"; col2 = "#2A3326"; col3 = "#9E6752";
+      } else if (bee.id === "art") {
+        abRx = 9.8; abRy = 7.6; col1 = "#E6B84D"; col2 = "#2A3326"; col3 = "#7E8F75";
+      } else if (bee.id === "cron") {
+        abRx = 9.8; abRy = 7.8; col1 = "#C99632"; col2 = "#2A3326"; col3 = "#7E8F75";
+      } else if (bee.id === "quant") {
+        abRx = 10.4; abRy = 7.0; col1 = "#DFAC3E"; col2 = "#2A3326"; col3 = "#6F8A67"; wingStyle = "diamond";
+      } else if (bee.id === "deck_ccms") {
+        col1 = "#DFC478"; col2 = "#2A3326"; col3 = "#6E807A";
+      } else if (bee.id === "prop") {
+        col1 = "#E5DEC9"; col2 = "#2A3326"; col3 = "#C99A3B";
+      } else if (bee.id === "bazi") {
+        col1 = "#C89B48"; col2 = "#2A3326"; col3 = "#F2EBDC";
+      }
+
+      // Pointed stinger for copy/court
+      if (bee.id === "copy" || bee.id === "court") {
+        c.fillStyle = "#2A3326";
+        c.beginPath();
+        c.moveTo(-13, 2);
+        c.lineTo(-17.5, 3.2);
+        c.lineTo(-13, 4.5);
+        c.closePath();
+        c.fill();
+      }
+
+      // Abdomen
+      const abX = bee.id === "copy" ? -6.8 : -4.8;
+      drawClippedStripedOval(c, abX, 2.2, abRx, abRy, abRot, col1, col2, col3);
+
+      // Fluffy Cream/Oat Thorax Ruff (or spiky 8-point fur collar for 3/F court guard!)
+      if (bee.id === "court") {
+        c.fillStyle = "#E2A83B";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        for (let sp = 0; sp < 12; sp++) {
+          const a = (Math.PI * 2 * sp) / 12;
+          const rad = sp % 2 === 0 ? 8.5 : 5.6;
+          const sx = 2 + Math.cos(a) * rad;
+          const sy = 0 + Math.sin(a) * rad;
+          if (sp === 0) c.moveTo(sx, sy);
+          else c.lineTo(sx, sy);
+        }
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else {
+        c.fillStyle = bee.id === "art" ? "#EFEAE0" : "#EFE6D0";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.ellipse(2.2, 0.4, 5.8, 6.4, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+
+      // Double translucent wings
+      drawWingsPair(c, wingStyle, flap);
+
+      // Dorsal props behind head (Musk twin boosters / Cron clockwork gear)
+      if (bee.id === "musk") {
+        c.fillStyle = "#2A3326";
+        c.strokeStyle = "#B88428";
+        c.lineWidth = 1;
+        c.fillRect(-5, -6.5, 6.5, 3.2);
+        c.strokeRect(-5, -6.5, 6.5, 3.2);
+        // Decaying golden-terracotta booster sparks
+        c.fillStyle = "#E8AD38";
+        c.beginPath();
+        c.arc(-7.5, -5, 1.7, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#9E6752";
+        c.beginPath();
+        c.arc(-10.5, -4.6, 1.2, 0, Math.PI * 2);
+        c.fill();
+      } else if (bee.id === "cron") {
+        c.save();
+        c.translate(-1, -7.2);
+        c.rotate(isPaused ? 0 : simClock * 2.5);
+        c.fillStyle = "#C99632";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        for (let g = 0; g < 12; g++) {
+          const ga = (Math.PI * 2 * g) / 12;
+          const gr = g % 2 === 0 ? 5.8 : 4.1;
+          if (g === 0) c.moveTo(Math.cos(ga) * gr, Math.sin(ga) * gr);
+          else c.lineTo(Math.cos(ga) * gr, Math.sin(ga) * gr);
+        }
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+
+      // Head + Expressive Eyes + Antennae
+      c.fillStyle = "#2A3326";
+      c.beginPath();
+      c.arc(8.2, -1.2, 5.2, 0, Math.PI * 2);
+      c.fill();
+
+      // Antennae (Bull-horn U-antennae for quant, tall V-antennae for cmo, ball-tip default)
+      c.strokeStyle = "#2A3326";
+      c.lineWidth = 1.1;
+      if (bee.id === "quant") {
+        c.beginPath();
+        c.moveTo(7, -5.5);
+        c.quadraticCurveTo(4, -11, 9, -11.5);
+        c.moveTo(10, -5.5);
+        c.quadraticCurveTo(14, -11, 16, -9.5);
+        c.stroke();
+      } else {
+        const antH = bee.id === "cmo" ? -11.5 : -9.5;
+        c.beginPath();
+        c.moveTo(7.5, -5.5);
+        c.quadraticCurveTo(8.5, antH, 11.5, antH);
+        c.moveTo(9.8, -5.2);
+        c.quadraticCurveTo(11.5, antH + 0.8, 14.2, antH + 1.2);
+        c.stroke();
+        c.fillStyle = "#E6B84D";
+        c.beginPath();
+        c.arc(11.5, antH, 1.2, 0, Math.PI * 2);
+        c.arc(14.2, antH + 1.2, 1.2, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Eye + 11-o'clock white crescent highlight
+      c.fillStyle = "#FCFBF8";
+      c.beginPath();
+      c.arc(10.2, -1.4, 2.0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#2A3326";
+      c.beginPath();
+      c.arc(10.6, -1.3, 1.1, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#FFFFFF";
+      c.beginPath();
+      c.arc(10.1, -1.9, 0.55, 0, Math.PI * 2);
+      c.fill();
+
+      // Fierce V-brow for court guard
+      if (bee.id === "court") {
+        c.strokeStyle = "#FCFBF8";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(8.5, -3.8);
+        c.lineTo(12.0, -2.5);
+        c.stroke();
+      }
+
+      // Role-Specific Signature Headgear & External Foreground Props (#79)
+      if (bee.id === "coo") {
+        // Tilted 3-pt Sovereign Brass Crown + Hanging Astrolabe Compass
+        c.fillStyle = "#D8A23B";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(4.5, -5.8);
+        c.lineTo(5.2, -11.2);
+        c.lineTo(7.8, -8.2);
+        c.lineTo(9.6, -12.0);
+        c.lineTo(11.2, -8.0);
+        c.lineTo(13.2, -10.5);
+        c.lineTo(12.2, -5.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Hanging Brass Astrolabe Compass
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#C8922A";
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.arc(6.5, 6.8, 4.4, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.strokeStyle = "#9E6752";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(6.5, 4.0);
+        c.lineTo(6.5, 9.5);
+        c.stroke();
+      } else if (bee.id === "musk") {
+        // Brass Aviator Goggles on forehead
+        c.fillStyle = "#D9ECF2";
+        c.strokeStyle = "#B88428";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(8.2, -5.2, 2.4, 0, Math.PI * 2);
+        c.arc(11.6, -4.8, 2.2, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      } else if (bee.id === "cmo") {
+        // Sage scout visor + cross-body leather satchel w/ 3-bar chart
+        c.fillStyle = "#7E8F75";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(7, -5.2);
+        c.quadraticCurveTo(14.5, -5.8, 15.2, -3.5);
+        c.lineTo(9, -3.8);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Satchel
+        c.fillStyle = "#EFEAE0";
+        c.strokeStyle = "#8C583A";
+        c.lineWidth = 1.2;
+        c.fillRect(-2.5, 3.8, 8.2, 6.4);
+        c.strokeRect(-2.5, 3.8, 8.2, 6.4);
+        c.fillStyle = "#7E8F75";
+        c.fillRect(-1.2, 7.2, 1.5, 2.2);
+        c.fillStyle = "#D8A23B";
+        c.fillRect(1.0, 6.0, 1.5, 3.4);
+        c.fillStyle = "#2A3326";
+        c.fillRect(3.2, 4.8, 1.5, 4.6);
+      } else if (bee.id === "tech") {
+        // Jeweler's loupe visor + spanner wrench + floating faceted OKLCH prism crystal
+        c.fillStyle = "#7E8F75";
+        c.strokeStyle = "#EFEAE0";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(10.8, -4.6, 2.4, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        // Open-end wrench
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(5, 4.5);
+        c.lineTo(11, 6.5);
+        c.stroke();
+        c.beginPath();
+        c.arc(12.4, 6.8, 2.0, 0.4, Math.PI * 1.6);
+        c.stroke();
+        // Floating OKLCH prism diamond
+        c.fillStyle = "#7E8F75";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 0.95;
+        c.beginPath();
+        c.moveTo(16.5, -5.5);
+        c.lineTo(19.8, -1.5);
+        c.lineTo(16.5, 2.5);
+        c.lineTo(13.2, -1.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else if (bee.id === "copy") {
+        // Half-rim wire spectacles + diagonal goose-feather ink quill
+        c.strokeStyle = "#FCFBF8";
+        c.lineWidth = 1;
+        c.strokeRect(8.8, -2.2, 3.8, 2.2);
+        // Diagonal feather quill
+        c.strokeStyle = "#2A3326";
+        c.fillStyle = "#FCFBF8";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(3, 5.5);
+        c.quadraticCurveTo(10, -2, 16, -7.5);
+        c.quadraticCurveTo(14, 0, 7, 4.5);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else if (bee.id === "court") {
+        // Roman crest helm + Hexagonal Fault-Terracotta EXIT-2 Shield
+        c.fillStyle = "#9E6752";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(8.0, -5.2, 4.5, Math.PI, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        // Hexagonal Terracotta Shield
+        drawHexPath(c, 12.0, 2.5, 5.8);
+        c.fillStyle = "#9E6752";
+        c.fill();
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.2;
+        c.stroke();
+        c.strokeStyle = "#FCFBF8";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(9.5, 2.5);
+        c.lineTo(14.5, 2.5);
+        c.moveTo(12.0, 0);
+        c.lineTo(12.0, 5.0);
+        c.stroke();
+      } else if (bee.id === "art") {
+        // Tilted Deep-Olive French Beret + Wooden Palette w/ 3 OKLCH pigment dabs
+        c.save();
+        c.translate(7.2, -6.2);
+        c.rotate(-0.3);
+        c.fillStyle = "#2A3326";
+        c.beginPath();
+        c.ellipse(0, 0, 6.2, 2.6, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+        // Wooden palette
+        c.fillStyle = "#EFEAE0";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.ellipse(8.8, 5.2, 5.0, 3.6, 0.2, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        const dabs = [["#7E8F75", 7.2, 4.5], ["#9E6752", 9.2, 4.2], ["#E6B84D", 10.4, 5.8]];
+        for (const d of dabs) {
+          c.fillStyle = d[0];
+          c.beginPath();
+          c.arc(d[1], d[2], 1.0, 0, Math.PI * 2);
+          c.fill();
+        }
+      } else if (bee.id === "cron") {
+        // Engineer cap + sealed golden honey jar
+        c.fillStyle = "#7E8F75";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(8.4, -4.8, 4.4, Math.PI, 0);
+        c.fill();
+        c.stroke();
+        c.fillStyle = "#E8B23C";
+        c.fillRect(6.2, 3.8, 5.8, 6.6);
+        c.strokeRect(6.2, 3.8, 5.8, 6.6);
+        c.fillStyle = "#EFEAE0";
+        c.fillRect(5.8, 2.8, 6.6, 2.0);
+        c.strokeRect(5.8, 2.8, 6.6, 2.0);
+      } else if (bee.id === "quant") {
+        // Gold-rimmed 3.5-sigma monocle + mini green/terracotta candlestick slate
+        c.strokeStyle = "#D8A23B";
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(10.4, -1.3, 2.9, 0, Math.PI * 2);
+        c.stroke();
+        // Candlestick slate
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.fillRect(6.0, 3.2, 7.6, 8.2);
+        c.strokeRect(6.0, 3.2, 7.6, 8.2);
+        c.fillStyle = "#7E8F75";
+        c.fillRect(7.6, 5.0, 1.8, 3.8);
+        c.fillStyle = "#9E6752";
+        c.fillRect(10.4, 6.0, 1.8, 3.2);
+      } else if (bee.id === "deck_ccms") {
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.fillRect(6, 3.5, 8.8, 5.2);
+        c.strokeRect(6, 3.5, 8.8, 5.2);
+      } else if (bee.id === "prop") {
+        c.fillStyle = "#E6B84D";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(8.2, -4.8, 4.6, Math.PI, 0);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else if (bee.id === "bazi") {
+        c.fillStyle = "#E6B84D";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(8.5, 5.5, 3.8, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+
+      c.restore();
+    }
+
+    /* 9. Flight Ribbons, Golden Pollen Packets & Non-Overlapping Spring Speech Bubbles (#78) */
+    function drawFlightTrailsAndPollen(c) {
+      // (1 - i/14)^1.6 Golden Flight Ribbon
+      for (const b of beesState) {
+        if (b.trail.length > 1) {
+          for (let i = 0; i < b.trail.length - 1; i++) {
+            const pA = b.trail[i];
+            const pB = b.trail[i + 1];
+            const falloff = Math.pow(1 - i / 14, 1.6);
+            c.strokeStyle = `rgba(226, 173, 75, ${(0.72 * falloff).toFixed(3)})`;
+            c.lineWidth = Math.max(0.8, 4.4 * falloff);
+            c.lineCap = "round";
+            c.beginPath();
+            c.moveTo(pA.x, pA.y);
+            c.lineTo(pB.x, pB.y);
+            c.stroke();
+          }
+        }
+      }
+
+      // Arrival golden ripples
+      for (const rp of ripples) {
+        const u = rp.age / rp.life;
+        c.strokeStyle = `rgba(226, 173, 75, ${(1 - u) * 0.85})`;
+        c.lineWidth = 1.8 * (1 - u);
+        c.beginPath();
+        c.arc(rp.x, rp.y, 6 + u * 15, 0, Math.PI * 2);
+        c.stroke();
+      }
+
+      // Tangential pollen motes
+      for (const m of motes) {
+        const alpha = Math.max(0, 1 - m.age / m.life);
+        c.fillStyle = `rgba(244, 196, 78, ${alpha.toFixed(3)})`;
+        c.beginPath();
+        c.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Travelling Golden Pollen Packets (quadratic -12px arc + radial glow)
+      for (const pk of pollenPackets) {
+        if (pk.t < 0) continue;
+        const u = Math.min(1, pk.t);
+        const arcH = pk.isRelay ? -18 : -11;
+        const px = pk.x0 + (pk.x1 - pk.x0) * u;
+        const py = pk.y0 + (pk.y1 - pk.y0) * u + Math.sin(u * Math.PI) * arcH;
+
+        if (pk.isRelay) {
+          c.strokeStyle = "rgba(226, 173, 75, 0.48)";
+          c.lineWidth = 2.2;
+          c.setLineDash([3, 3]);
+          c.beginPath();
+          c.moveTo(pk.x0, pk.y0);
+          c.quadraticCurveTo((pk.x0 + pk.x1) * 0.5, (pk.y0 + pk.y1) * 0.5 + arcH, px, py);
+          c.stroke();
+          c.setLineDash([]);
+        }
+
+        const glow = c.createRadialGradient(px, py, 1, px, py, 11);
+        glow.addColorStop(0, "rgba(255, 243, 176, 0.95)");
+        glow.addColorStop(0.45, "rgba(226, 173, 75, 0.7)");
+        glow.addColorStop(1, "rgba(226, 173, 75, 0)");
+        c.fillStyle = glow;
+        c.beginPath();
+        c.arc(px, py, 11, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = "#FFF3B0";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(px, py, 4.2, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+    }
+
+    function wrapBubbleLines(c, text, maxInnerW) {
+      if (curLang === "hk") {
+        const lines = [];
+        let cur = "";
+        for (const ch of text) {
+          if (c.measureText(cur + ch).width > maxInnerW && cur.length > 0) {
+            lines.push(cur);
+            cur = ch;
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines.slice(0, 3);
+      } else {
+        const words = text.split(" ");
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+          const cand = cur ? cur + " " + w : w;
+          if (c.measureText(cand).width > maxInnerW && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = cand;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines.slice(0, 3);
+      }
+    }
+
+    function drawSpeechBubblesScreenSpace(c) {
+      if (activeBubbles.length === 0) return;
+
+      c.save();
+      c.font = "500 12px -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang HK', sans-serif";
+      const maxBubbleW = Math.min(232, cssW - 20);
+      const padX = 9;
+      const padY = 7;
+      const lineH = 15;
+      const topSafe = 13; // room for tilted top-left role pill
+      const botSafe = 10; // room for bottom pointer tail
+
+      const layouts = activeBubbles.map((b, idx) => {
+        const bee = beeMap[b.speakerId] || beesState[0];
+        const anchor = stageToScreen(bee.x, bee.y - 14);
+        const text = curLang === "hk" ? b.hk : b.en;
+        const lines = wrapBubbleLines(c, text, maxBubbleW - padX * 2);
+        let textW = 90;
+        for (const ln of lines) {
+          textW = Math.max(textW, c.measureText(ln).width);
+        }
+        const roleLabel = `${b.floor} ${curLang === "hk" ? bee.shortHk : bee.shortEn}`;
+        const pillW = Math.max(62, c.measureText(roleLabel).width + 12);
+        const w = Math.min(maxBubbleW, Math.max(pillW + 14, Math.ceil(textW + padX * 2)));
+        const h = lines.length * lineH + padY * 2 + 2;
+
+        // Place first bubble above anchor, second bubble offset below/opposite if close
+        let x = Math.round(anchor.x - w * (idx === 0 ? 0.55 : 0.45));
+        let y = idx === 0 ? Math.round(anchor.y - h - 10) : Math.round(anchor.y + 22);
+
+        x = Math.max(6, Math.min(cssW - w - 6, x));
+        y = Math.max(topSafe, Math.min(cssH - h - botSafe, y));
+
+        return { b, bee, anchor, lines, roleLabel, pillW, x, y, w, h };
+      });
+
+      // Deterministic AABB Non-Overlap Solver for 2 concurrent bubbles
+      if (layouts.length === 2) {
+        const A = layouts[0];
+        const B = layouts[1];
+        const minGap = 12;
+        const overlapX = A.x < B.x + B.w + 4 && A.x + A.w + 4 > B.x;
+        const overlapY = A.y - 8 < B.y + B.h + 6 && A.y + A.h + 6 > B.y - 8;
+        if (overlapX && overlapY) {
+          // Try horizontal side-by-side separation on wide screens first
+          if (cssW >= A.w + B.w + 24) {
+            const leftL = A.anchor.x <= B.anchor.x ? A : B;
+            const rightL = leftL === A ? B : A;
+            leftL.x = Math.max(6, Math.min(leftL.x, Math.floor(cssW * 0.5 - leftL.w - 4)));
+            rightL.x = Math.min(cssW - rightL.w - 6, Math.max(rightL.x, leftL.x + leftL.w + 8));
+          } else {
+            // Vertical separation on narrow 390px viewports
+            const upper = A.anchor.y <= B.anchor.y ? A : B;
+            const lower = upper === A ? B : A;
+            upper.y = Math.max(topSafe, Math.min(upper.y, cssH - upper.h - lower.h - minGap - botSafe));
+            lower.y = Math.min(cssH - lower.h - botSafe, upper.y + upper.h + minGap);
+            if (lower.y < upper.y + upper.h + 8) {
+              upper.y = Math.max(topSafe, lower.y - upper.h - 10);
+            }
+          }
+        }
+      }
+
+      for (const L of layouts) {
+        L.b.rect = { x: L.x, y: L.y, w: L.w, h: L.h };
+        const sc = Math.max(0.2, Math.min(1.12, L.b.scale));
+        const cx = L.x + L.w * 0.5;
+        const cy = L.y + L.h * 0.5;
+
+        c.save();
+        c.translate(cx, cy);
+        c.scale(sc, sc);
+        c.translate(-cx, -cy);
+
+        // Soft olive drop shadow
+        c.fillStyle = "rgba(42, 51, 38, 0.13)";
+        c.beginPath();
+        c.roundRect(L.x + 1.5, L.y + 2.5, L.w, L.h, 8);
+        c.fill();
+
+        // Botanical paper card (#FCFBF8 + 1.5px #2A3326 border)
+        c.fillStyle = "#FCFBF8";
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.roundRect(L.x, L.y, L.w, L.h, 8);
+        c.fill();
+        c.stroke();
+
+        // Dynamic tracking triangular pointer tail
+        const tailBaseX = Math.max(L.x + 14, Math.min(L.x + L.w - 14, L.anchor.x));
+        const pointDown = L.anchor.y >= L.y + L.h * 0.5;
+        const tailEdgeY = pointDown ? L.y + L.h : L.y;
+        const tipY = pointDown ? tailEdgeY + 6.5 : tailEdgeY - 6.5;
+        const tipX = Math.max(L.x + 10, Math.min(L.x + L.w - 10, tailBaseX + (L.anchor.x - tailBaseX) * 0.25));
+
+        c.fillStyle = "#FCFBF8";
+        c.beginPath();
+        c.moveTo(tailBaseX - 4.5, tailEdgeY + (pointDown ? -1 : 1));
+        c.lineTo(tipX, tipY);
+        c.lineTo(tailBaseX + 4.5, tailEdgeY + (pointDown ? -1 : 1));
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = "#2A3326";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(tailBaseX - 4.5, tailEdgeY);
+        c.lineTo(tipX, tipY);
+        c.lineTo(tailBaseX + 4.5, tailEdgeY);
+        c.stroke();
+
+        // Tilted -2.2 deg Role Pill Badge Top-Left (Speech-Bubble Ref #1)
+        c.save();
+        c.translate(L.x + 8, L.y - 1);
+        c.rotate(-0.038);
+        c.fillStyle = L.b.speakerId === "court" ? "#9E6752" : "#2A3326";
+        c.beginPath();
+        c.roundRect(0, -8.5, L.pillW, 14, 4);
+        c.fill();
+        c.fillStyle = "#FCFBF8";
+        c.font = "600 10.5px -apple-system, BlinkMacSystemFont, 'Inter', sans-serif";
+        c.textAlign = "left";
+        c.textBaseline = "middle";
+        c.fillText(L.roleLabel, 6, -1.2);
+        c.restore();
+
+        // Crisp 12px Dialogue Lines
+        c.fillStyle = "#2A3326";
+        c.font = "500 12px -apple-system, BlinkMacSystemFont, 'Inter', 'PingFang HK', sans-serif";
+        c.textAlign = "left";
+        c.textBaseline = "top";
+        L.lines.forEach((ln, lIdx) => {
+          c.fillText(ln, L.x + padX, L.y + padY + 1 + lIdx * lineH);
+        });
+
+        c.restore();
+      }
+      c.restore();
+    }
+
+    /* 10. Master Canvas Render Frame */
+    function renderCanvas() {
+      syncCanvasMetrics();
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Oat Linen Botanical Plate Background (#F7F5EF)
+      ctx.fillStyle = "#F7F5EF";
+      ctx.fillRect(0, 0, cssW, cssH);
+
+      // Subtle outer drafting datum ticks on wide viewports
+      ctx.strokeStyle = "rgba(42, 51, 38, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gy = 36; gy < cssH; gy += 48) {
+        ctx.beginPath();
+        ctx.moveTo(8, gy);
+        ctx.lineTo(20, gy);
+        ctx.moveTo(cssW - 20, gy);
+        ctx.lineTo(cssW - 8, gy);
+        ctx.stroke();
+      }
+
+      // Enter Isotropic 520x412 Logical Stage
+      ctx.save();
+      ctx.translate(stageOffX, stageOffY);
+      ctx.scale(stageScale, stageScale);
+
+      drawApiaryArchitecture(ctx);
+      drawFlightTrailsAndPollen(ctx);
+
+      // Draw stationary bees first, then active flying bee on top
+      for (const b of beesState) {
+        if (!b.isFlying) drawSingleBee(ctx, b);
+      }
+      draw1FWaxCapsAndZz(ctx);
+      for (const b of beesState) {
+        if (b.isFlying) drawSingleBee(ctx, b);
+      }
+
+      ctx.restore();
+
+      // Render crisp 12px Speech Bubbles in 1:1 CSS screen space
+      drawSpeechBubblesScreenSpace(ctx);
+
+      ctx.restore();
+
+      // Publish live verification telemetry for headless CDP assertions
+      window.__HIVE_STATE__ = {
+        lang: curLang,
+        paused: isPaused,
+        wake1F: wake1F,
+        rafFrameCount: rafFrameCount,
+        simClock: Number(simClock.toFixed(3)),
+        canvasW: cssW,
+        canvasH: cssH,
+        activeSceneId: activeFlight ? activeFlight.scene.id : null,
+        shuffleHistoryLen: recentHistory.length,
+        beesCount: beesState.length,
+        scenesTotal: SCENES_DATA.length,
+        activeBubbles: activeBubbles.map((b) => ({
+          speaker: b.speakerId,
+          floor: b.floor,
+          text: curLang === "hk" ? b.hk : b.en,
+          x: b.rect.x,
+          y: b.rect.y,
+          w: b.rect.w,
+          h: b.rect.h
+        }))
+      };
+    }
+
+    /* 11. DOM Feed, Bilingual Chrome & Interactive Events */
+    const elTitle = document.getElementById("hiveTitle");
+    const elMetaPill = document.getElementById("hiveMetaPill");
+    const elToolbar = document.getElementById("hiveToolbar");
+    const elSide = document.getElementById("hiveSidePanel");
+    const elFloorRoster = document.getElementById("floorRoster");
+    const elFeedHeading = document.getElementById("feedHeading");
+    const elBagReadout = document.getElementById("bagReadout");
+    const elFeedList = document.getElementById("dialogueFeedList");
+    const elRouteFooter = document.getElementById("routeFooter");
+    const elMobileTag = document.getElementById("mobileSpeakerTag");
+    const elMobileLine = document.getElementById("mobileSpeechLine");
+    const elSrSummary = document.getElementById("srHiveSummary");
+
+    const btnBurst = document.getElementById("btnBurst");
+    const btnWake1F = document.getElementById("btnWake1F");
+    const btnPause = document.getElementById("btnPause");
+    const btnLang = document.getElementById("btnLang");
+    const btnMobileStep = document.getElementById("btnMobileStep");
+
+    function highlightFloorChip(floorStr) {
+      const chips = elFloorRoster.querySelectorAll(".floor-chip");
+      chips.forEach((ch) => {
+        ch.classList.toggle("is-active", ch.getAttribute("data-floor") === floorStr);
+      });
+    }
+
+    function renderFeedDOM() {
+      const t = UI_STRINGS[curLang];
+      elFeedList.innerHTML = "";
+      feedEntries.slice(0, 7).forEach((item) => {
+        const bee = beeMap[item.speakerId] || BEES_META[0];
+        const li = document.createElement("li");
+        li.className = "feed-card";
+
+        const top = document.createElement("div");
+        top.className = "feed-card-top";
+
+        const sp = document.createElement("span");
+        sp.className = "feed-speaker";
+        sp.textContent = curLang === "hk" ? bee.hk : bee.en;
+
+        const fl = document.createElement("span");
+        fl.className = "feed-floor-badge";
+        fl.textContent = `${item.floor} · ${item.sceneId}`;
+
+        top.appendChild(sp);
+        top.appendChild(fl);
+
+        const p = document.createElement("p");
+        p.className = "feed-msg";
+        p.textContent = curLang === "hk" ? item.hk : item.en;
+
+        li.appendChild(top);
+        li.appendChild(p);
+        elFeedList.appendChild(li);
+      });
+
+      if (feedEntries.length > 0) {
+        const latest = feedEntries[0];
+        const spBee = beeMap[latest.speakerId] || BEES_META[0];
+        elMobileTag.textContent = `${latest.floor} ${curLang === "hk" ? spBee.shortHk : spBee.shortEn}`;
+        elMobileLine.textContent = curLang === "hk" ? latest.hk : latest.en;
+      }
+
+      if (activeFlight) {
+        const s = activeFlight.scene;
+        const vName = curLang === "hk" ? activeFlight.visitor.shortHk : activeFlight.visitor.shortEn;
+        const hName = curLang === "hk" ? activeFlight.host.shortHk : activeFlight.host.shortEn;
+        const poolLen = getEligibleScenes().length;
+        elBagReadout.textContent = `${s.id} · ${poolLen}/24`;
+        elRouteFooter.textContent = t.footerRoute(s.id, s.ff, vName, s.tf, hName, s.pkt);
+
+        const l1 = s.turns[0] ? (curLang === "hk" ? s.turns[0].hk : s.turns[0].en) : "";
+        const l2 = s.turns[1] ? (curLang === "hk" ? s.turns[1].hk : s.turns[1].en) : "";
+        elSrSummary.textContent = t.srSummary(s.id, vName, hName, l1, l2, wake1F);
+      }
+    }
+
+    function updateDOMChrome() {
+      const t = UI_STRINGS[curLang];
+      /* host owns html.lang */
+      /* host owns document.title */
+      elTitle.textContent = t.title;
+      elMetaPill.textContent = t.metaPill(getEligibleScenes().length);
+      elToolbar.setAttribute("aria-label", t.toolbarAria);
+      canvas.setAttribute("aria-label", t.canvasAria);
+      elSide.setAttribute("aria-label", t.sideAria);
+      elFloorRoster.setAttribute("aria-label", t.floorAria);
+      elFeedHeading.textContent = t.feedHeading;
+
+      btnBurst.textContent = t.burst;
+      btnWake1F.textContent = t.wake1f;
+      btnWake1F.setAttribute("aria-pressed", wake1F ? "true" : "false");
+
+      // Modern Web Guidance: label toggles between Pause and Play without aria-pressed
+      btnPause.textContent = isPaused ? t.play : t.pause;
+      btnPause.removeAttribute("aria-pressed");
+
+      if (btnLang) { btnLang.textContent = t.langBtn; }
+      btnMobileStep.setAttribute("aria-label", t.nextAria);
+
+      renderFeedDOM();
+    }
+
+    /* Controls & Canvas Hit-Testing */
+    btnBurst.addEventListener("click", () => {
+      triggerMultiFloorRelayBurst();
+      renderCanvas();
+    });
+
+    btnWake1F.addEventListener("click", () => {
+      wake1F = !wake1F;
+      refillShuffleBag();
+      if (wake1F) {
+        const s1f = SCENES_DATA.find((s) => s.id === "S21") || drawNextScene(null, "1/F");
+        recordSceneHistory(s1f.id);
+        startScene(s1f, true);
+      } else {
+        updateDOMChrome();
+      }
+      renderCanvas();
+    });
+
+    btnPause.addEventListener("click", () => {
+      isPaused = !isPaused;
+      lastTs = 0;
+      updateDOMChrome();
+      renderCanvas();
+    });
+
+    if (btnLang) {
+      btnLang.addEventListener("click", () => {
+        curLang = curLang === "hk" ? "en" : "hk";
+        updateDOMChrome();
+        renderCanvas();
+      });
+    }
+
+    btnMobileStep.addEventListener("click", () => {
+      startScene(drawNextScene(), true);
+      renderCanvas();
+    });
+
+    elFloorRoster.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".floor-chip");
+      if (!btn) return;
+      const fl = btn.getAttribute("data-floor");
+      if (fl === "1/F" && !wake1F) {
+        wake1F = true;
+        refillShuffleBag();
+      }
+      startScene(drawNextScene(null, fl), true);
+      renderCanvas();
+    });
+
+    function findBeeAtPoint(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const st = screenToStage(clientX - rect.left, clientY - rect.top);
+      let best = null;
+      let bestDist = 25;
+      for (const b of beesState) {
+        const d = Math.hypot(b.x - st.x, b.y - st.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = b;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener("pointermove", (ev) => {
+      const hit = findBeeAtPoint(ev.clientX, ev.clientY);
+      hoveredBeeId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? "pointer" : "default";
+      if (isPaused) renderCanvas();
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      hoveredBeeId = null;
+      canvas.style.cursor = "default";
+      if (isPaused) renderCanvas();
+    });
+
+    canvas.addEventListener("click", (ev) => {
+      const hit = findBeeAtPoint(ev.clientX, ev.clientY);
+      if (!hit) return;
+      if ((hit.floor === "1/F" || hit.id === "quant") && !wake1F) {
+        wake1F = true;
+        refillShuffleBag();
+      }
+      startScene(drawNextScene(hit.id, null), true);
+      renderCanvas();
+    });
+
+    window.addEventListener("resize", () => {
+      renderCanvas();
+    });
+
+    window.addEventListener("themechange", () => {
+      renderCanvas();
+    });
+
+
+    /* Full-Page Standalone Pair Dispatcher, Red-Team Poison Test, Live Nectar Sync & 13-Bee Roster */
+    const selFrom = document.getElementById("selFromBee");
+    const selTo = document.getElementById("selToBee");
+    const btnPairFly = document.getElementById("btnPairFly");
+    const btnTestPoison = document.getElementById("btnTestPoison");
+    const btnHarvestLive = document.getElementById("btnHarvestLive");
+    const elDispLbl = document.getElementById("dispLbl");
+    const elLiveReadout = document.getElementById("liveHarvestReadout");
+    const elRosterHdr = document.getElementById("rosterHdr");
+    const elRosterGrid = document.getElementById("beeRosterGrid");
+    let customSeq = 1;
+    const seenLiveIds = [];
+
+    function rebuildStandaloneControls() {
+      const en = curLang === "en";
+      const prevF = selFrom.value || "musk";
+      const prevT = selTo.value || "art";
+      selFrom.innerHTML = "";
+      selTo.innerHTML = "";
+      BEES_META.forEach((b) => {
+        const o1 = document.createElement("option");
+        o1.value = b.id;
+        o1.textContent = `${b.floor} · ${en ? b.en : b.hk}`;
+        selFrom.appendChild(o1);
+        const o2 = document.createElement("option");
+        o2.value = b.id;
+        o2.textContent = `${b.floor} · ${en ? b.en : b.hk}`;
+        selTo.appendChild(o2);
+      });
+      selFrom.value = prevF;
+      selTo.value = prevT === prevF ? "court" : prevT;
+
+      elDispLbl.textContent = en ? "DIRECT PAIR FLIGHT:" : "指定跨層傳粉傾偈：";
+      btnPairFly.textContent = en ? "Fly & Chat" : "派飛交流";
+      btnTestPoison.textContent = en ? "Test 3/F Exit-2 Block" : "紅隊試毒攔截";
+      if (btnHarvestLive) {
+        btnHarvestLive.textContent = en ? "Harvest GitHub / Cloud Nectar" : "採集 GitHub / 雲端真花蜜";
+      }
+      if (elLiveReadout.getAttribute("data-custom")) {
+        elLiveReadout.textContent = elLiveReadout.getAttribute(en ? "data-en" : "data-hk") || "";
+      } else {
+        elLiveReadout.textContent = en ? "Ready (24-scene shuffle bag)" : "就緒（24 幕防重洗牌袋）";
+      }
+      elRosterHdr.textContent = en
+        ? "13 ARTISAN BEE ARCHETYPES (CLICK ANY BEE TO TRIGGER EXPRESS FLIGHT & WAGGLE CHAT)"
+        : "13 隻專職工蜂圖鑑（點擊任意工蜂即刻跨層起飛傾偈）";
+
+      elRosterGrid.innerHTML = "";
+      BEES_META.forEach((b) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "bee-card-btn";
+        card.innerHTML = `<span class="bee-card-fl">${b.floor}${b.dormant && !wake1F ? " · zZ" : " · ACTIVE"}</span><span class="bee-card-nm">${en ? b.en : b.hk}</span>`;
+        card.addEventListener("click", () => {
+          if (b.dormant && !wake1F) {
+            wake1F = true;
+            refillShuffleBag();
+          }
+          startScene(drawNextScene(b.id, null), true);
+          rebuildStandaloneControls();
+          renderCanvas();
+        });
+        elRosterGrid.appendChild(card);
+      });
+    }
+
+    const __origUpdateChrome = updateDOMChrome;
+    updateDOMChrome = function () {
+      __origUpdateChrome();
+      rebuildStandaloneControls();
+    };
+
+    btnPairFly.addEventListener("click", () => {
+      const fId = selFrom.value || "musk";
+      let tId = selTo.value || "tech";
+      if (tId === fId) tId = fId === "coo" ? "musk" : "coo";
+      const fb = beeMap[fId] || BEES_META[0];
+      const tb = beeMap[tId] || BEES_META[1];
+      if ((fb.dormant || tb.dormant) && !wake1F) {
+        wake1F = true;
+        refillShuffleBag();
+      }
+      // Check if an authored pair scene exists first
+      const authored = SCENES_DATA.find((s) => (s.v === fId && s.h === tId) || (s.v === tId && s.h === fId));
+      if (authored && authored.v === fId && authored.h === tId) {
+        startScene(authored, true);
+      } else {
+        const sc = {
+          id: "P" + String(customSeq++).padStart(2, "0"),
+          req: 0,
+          v: fId,
+          h: tId,
+          ff: fb.floor,
+          tf: tb.floor,
+          pkt: "direct_nectar_sync",
+          turns: [
+            {
+              s: fId,
+              f: tb.floor,
+              hk: `${fb.shortHk}飛落 ${tb.floor} 交接最新花粉收據，請核對！`,
+              en: `${fb.shortEn} banked to ${tb.floor} with fresh verified pollen!`
+            },
+            {
+              s: tId,
+              f: tb.floor,
+              hk: `${tb.shortHk}收到，八字擺尾驗妥零漏網，即刻接棒！`,
+              en: `${tb.shortEn} confirmed via waggle check: zero leaks, advancing!`
+            }
+          ]
+        };
+        startScene(sc, true);
+      }
+      renderCanvas();
+    });
+
+    btnTestPoison.addEventListener("click", () => {
+      const poisonScene = {
+        id: "EXIT2",
+        req: 0,
+        v: "tech",
+        h: "court",
+        ff: "4/F",
+        tf: "3/F",
+        pkt: "corrupted_slop_pollen",
+        turns: [
+          {
+            s: "tech",
+            f: "3/F",
+            hk: "截獲外來毒花粉：夾帶 bg-zinc-" + "950 同 Bash(*) 萬能權限！",
+            en: "Intercepted tainted pollen carrying bg-zinc-" + "950 and Bash(*)!"
+          },
+          {
+            s: "court",
+            f: "3/F",
+            hk: "虎頭守衛舉赤陶紅盾封閘：EXIT CODE 2 即場處決兼開藥方！",
+            en: "Terracotta shield raised: EXIT CODE 2 latched with clean fix!"
+          }
+        ]
+      };
+      startScene(poisonScene, true);
+      elLiveReadout.setAttribute("data-custom", "1");
+      elLiveReadout.setAttribute("data-en", "3/F EXIT-2 BLOCKED TAINTED POLLEN");
+      elLiveReadout.setAttribute("data-hk", "3/F 已舉赤陶盾攔截毒花粉（EXIT 2）");
+      elLiveReadout.textContent = curLang === "en" ? "3/F EXIT-2 BLOCKED TAINTED POLLEN" : "3/F 已舉赤陶盾攔截毒花粉（EXIT 2）";
+      renderCanvas();
+    });
+
+    let harvestingLiveLock = false;
+    btnHarvestLive.addEventListener("click", () => {
+      if (harvestingLiveLock) return;
+      harvestingLiveLock = true;
+      let added = 0;
+      const ghUrl = "https://api.github.com/users/irsovereigngroup/events/public?per_page=6";
+      const cloudUrl = "https://script.google.com/macros/s/AKfycbyP9wuL4duBDKpmMidysRrjckR7EeelsCe5B59ciV0mfYB6_2NeiFvfJNCDIfvA0bl0VA/exec?mode=office_feed";
+
+      const pGh = fetch(ghUrl)
+        .then((r) => (Number(r.headers.get("x-ratelimit-remaining") || "60") <= 5 ? [] : r.json()))
+        .then((arr) => {
+          if (!Array.isArray(arr)) return null;
+          for (const ev of arr) {
+            if (!ev || !ev.id || seenLiveIds.includes("gh:" + ev.id)) continue;
+            seenLiveIds.push("gh:" + ev.id);
+            added++;
+            const repoName = ev.repo && ev.repo.name ? ev.repo.name.split("/").pop().slice(0, 22) : "repo";
+            return {
+              id: "GH",
+              req: 0,
+              v: "tech",
+              h: "musk",
+              ff: "4/F",
+              tf: "5/F",
+              pkt: "live_github_nectar",
+              turns: [
+                { s: "tech", f: "5/F", hk: `新蜜入巢！GitHub 實時事件 ${ev.type} 落袋（${repoName}）。`, en: `Fresh GitHub nectar! Live ${ev.type} verified on ${repoName}.` },
+                { s: "musk", f: "5/F", hk: "真 Commit 先係真資產，寫入去重游標繼續衝！", en: "Shipped commits beat talk. Logged once, zero duplicate noise." }
+              ]
+            };
+          }
+          return null;
+        })
+        .catch(() => null);
+
+      const pCloud = fetch(cloudUrl)
+        .then((r) => r.json())
+        .then((d) => {
+          if (!d || !d.kpis) return null;
+          const hb = String(d.kpis.LAST_ZERO_TOKEN_HEARTBEAT_UTC || "").slice(11, 16);
+          const qn = String(d.kpis.REMAINING_READY_SOCIAL_POSTS || "15");
+          const vw = String(d.kpis.ZERO_GATE_SLIDER_VIEWS || "78");
+          const key = "hb:" + hb + ":" + qn + ":" + vw;
+          if (!seenLiveIds.includes(key)) {
+            seenLiveIds.push(key);
+            added++;
+          }
+          return {
+            id: "LIVE",
+            req: 0,
+            v: "cron",
+            h: "cmo",
+            ff: "G/F",
+            tf: "4/F",
+            pkt: "cloud_heartbeat_nectar",
+            turns: [
+              { s: "cron", f: "4/F", hk: `雲端真花蜜到：心跳 ${hb || "OK"} UTC，${qn} 樽待發、${vw} 次試玩！`, en: `Live cloud nectar: tick ${hb || "OK"} UTC, ${qn} queued, ${vw} opens!` },
+              { s: "cmo", f: "4/F", hk: "零燃耗全自動派蜜正常，三線排程穩如泰山！", en: "Zero-token autopilot running hot across all 3 builder channels!" }
+            ]
+          };
+        })
+        .catch(() => null);
+
+      Promise.all([pGh, pCloud]).then(([ghScene, clScene]) => {
+        harvestingLiveLock = false;
+        const pick = clScene || ghScene;
+        if (pick) startScene(pick, true);
+        elLiveReadout.setAttribute("data-custom", "1");
+        elLiveReadout.setAttribute("data-en", `Harvested ${added} live nectar event(s) (0 repeats)`);
+        elLiveReadout.setAttribute("data-hk", `已採集 ${added} 團雲端真花蜜（0 舊話重播）`);
+        rebuildStandaloneControls();
+        renderCanvas();
+      });
+    });
+
+    /* 12. Boot & 60fps requestAnimationFrame Loop */
+    refillShuffleBag();
+    // Seed initial feed with S02 context so 4-item feed starts populated and alive
+    const seedScene = SCENES_DATA[1];
+    pushFeedTurn(seedScene, seedScene.turns[0]);
+    pushFeedTurn(seedScene, seedScene.turns[1]);
+    // Launch first live shuffle-bag flight immediately
+    startScene(drawNextScene(), false);
+    if (activeFlight && activeFlight.scene.turns[0] && activeBubbles.length === 0) {
+      spawnSpeechBubble(activeFlight.scene, activeFlight.scene.turns[0], 3.1);
+      activeFlight.turnIdx = 1;
+      activeFlight.nextTurnAt = 0.85;
+    }
+    updateDOMChrome();
+    renderCanvas();
+
+    function onRaf(ts) {
+      if (!isPaused) {
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+        rafFrameCount++;
+        stepSimulation(dt);
+        renderCanvas();
+      } else {
+        lastTs = ts;
+      }
+      
+    window.__ATELIER_SET_HIVE_LANG__ = function (lang) {
+      curLang = lang === "en" ? "en" : "hk";
+      updateDOMChrome();
+      renderCanvas();
+    };
+    window.__ATELIER_HIVE_BURST__ = function () {
+      triggerMultiFloorRelayBurst();
+      renderCanvas();
+    };
+    if (document.documentElement.lang === "en") {
+      curLang = "en";
+      updateDOMChrome();
+      renderCanvas();
+    }
+
+    window.requestAnimationFrame(onRaf);
+    }
+    window.requestAnimationFrame(onRaf);
+  
+  })();
   </script>
 </body>
 </html>
